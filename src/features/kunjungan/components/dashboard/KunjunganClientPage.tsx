@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { JadwalKunjunganDTO } from "../types/kunjungan.types";
+import { JadwalKunjunganDTO } from "../../types/kunjungan.types";
 import { KunjunganStatsCards } from "./KunjunganStatsCards";
 import {
   KunjunganFilterBar,

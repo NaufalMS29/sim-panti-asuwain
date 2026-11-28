@@ -102,29 +102,33 @@ export function RegisterForm() {
   };
 
   const inputBaseClass =
-    "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm !text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600";
+    "w-full rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6]/70 px-3.5 py-2.5 text-sm !text-[#13201C] transition placeholder:text-[#5A6B65]/70 focus:border-[#1F4A3D] focus:bg-white focus:ring-4 focus:ring-[#1F4A3D]/10 focus:outline-none";
 
   return (
-    <div className="w-full max-w-lg bg-white border border-gray-200 rounded-2xl shadow-sm p-8 space-y-6">
-      <div className="text-center space-y-1">
-        <h1 className="text-2xl font-bold text-gray-900">
+    <div className="w-full space-y-6">
+      <div className="space-y-2">
+        <span className="block h-[2px] w-12 bg-[#C9A24A]" />
+        <p className="text-[11px] font-bold tracking-widest text-[#8A6A1F] uppercase">
+          Keanggotaan Donatur
+        </p>
+        <h1 className="font-editorial text-3xl leading-tight font-semibold text-[#13201C] sm:text-4xl">
           {step === "form" ? "Registrasi Donatur" : "Verifikasi Email OTP"}
         </h1>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-[#5A6B65]">
           {step === "form"
-            ? "Bergabung menjadi sahabat Panti Asuhan Asuwain Timor"
+            ? "Lengkapi data diri Anda untuk bergabung sebagai sahabat panti."
             : `Masukkan 6 digit kode yang dikirim ke ${form.email}`}
         </p>
       </div>
 
       {errorMsg && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs text-[#B42318]">
           {errorMsg}
         </div>
       )}
 
       {infoMsg && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-[#1F7A4D]">
           {infoMsg}
         </div>
       )}
@@ -132,7 +136,7 @@ export function RegisterForm() {
       {step === "form" && (
         <form onSubmit={handleRegisterSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
               Nama Lengkap / Instansi
             </label>
             <input
@@ -147,9 +151,9 @@ export function RegisterForm() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+              <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
                 Email Aktif (Penerima OTP)
               </label>
               <input
@@ -162,7 +166,7 @@ export function RegisterForm() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+              <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
                 No. Telepon / WhatsApp
               </label>
               <input
@@ -179,7 +183,7 @@ export function RegisterForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
               Alamat Lengkap
             </label>
             <textarea
@@ -192,9 +196,9 @@ export function RegisterForm() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+              <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
                 Komitmen Donatur
               </label>
               <select
@@ -210,10 +214,10 @@ export function RegisterForm() {
                 }}
                 className={inputBaseClass}
               >
-                <option value="tidak_tetap" className="text-gray-900 bg-white">
+                <option value="tidak_tetap" className="bg-white text-[#13201C]">
                   Donatur Tidak Tetap (Insidental)
                 </option>
-                <option value="tetap" className="text-gray-900 bg-white">
+                <option value="tetap" className="bg-white text-[#13201C]">
                   Donatur Tetap (Rutin)
                 </option>
               </select>
@@ -221,7 +225,7 @@ export function RegisterForm() {
 
             {form.tipe_donatur === "tetap" && (
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
                   Frekuensi Donasi Rutin
                 </label>
                 <select
@@ -235,16 +239,16 @@ export function RegisterForm() {
                   }
                   className={inputBaseClass}
                 >
-                  <option value="bulanan" className="text-gray-900 bg-white">
+                  <option value="bulanan" className="bg-white text-[#13201C]">
                     Setiap Bulan
                   </option>
-                  <option value="3_bulanan" className="text-gray-900 bg-white">
+                  <option value="3_bulanan" className="bg-white text-[#13201C]">
                     Setiap 3 Bulan
                   </option>
-                  <option value="6_bulanan" className="text-gray-900 bg-white">
+                  <option value="6_bulanan" className="bg-white text-[#13201C]">
                     Setiap 6 Bulan
                   </option>
-                  <option value="tahunan" className="text-gray-900 bg-white">
+                  <option value="tahunan" className="bg-white text-[#13201C]">
                     Setiap Tahun
                   </option>
                 </select>
@@ -252,13 +256,13 @@ export function RegisterForm() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+              <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
                 Password Akun
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
                 <input
                   type={showPassword ? "text" : "password"}
                   required
@@ -268,7 +272,7 @@ export function RegisterForm() {
                   onChange={(e) =>
                     setForm({ ...form, password: e.target.value })
                   }
-                  className="w-full pl-9 pr-10 py-2 border border-gray-300 rounded-lg text-sm !text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6]/70 py-2.5 pr-10 pl-10 text-sm !text-[#13201C] transition placeholder:text-[#5A6B65]/70 focus:border-[#1F4A3D] focus:bg-white focus:ring-4 focus:ring-[#1F4A3D]/10 focus:outline-none"
                 />
                 <button
                   type="button"
@@ -276,23 +280,23 @@ export function RegisterForm() {
                   aria-label={
                     showPassword ? "Sembunyikan password" : "Lihat password"
                   }
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-800 cursor-pointer z-10"
+                  className="absolute inset-y-0 right-0 z-10 flex cursor-pointer items-center pr-3.5 text-[#5A6B65] transition hover:text-[#13201C]"
                 >
                   {showPassword ? (
-                    <EyeOff className="w-4 h-4" />
+                    <EyeOff className="h-4 w-4" />
                   ) : (
-                    <Eye className="w-4 h-4" />
+                    <Eye className="h-4 w-4" />
                   )}
                 </button>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+              <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
                 Konfirmasi Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
                 <input
                   type={showConfirmPassword ? "text" : "password"}
                   required
@@ -302,10 +306,10 @@ export function RegisterForm() {
                   onChange={(e) =>
                     setForm({ ...form, confirm_password: e.target.value })
                   }
-                  className={`w-full pl-9 pr-10 py-2 border rounded-lg text-sm !text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 ${
+                  className={`w-full rounded-2xl border bg-[#F5F7F6]/70 py-2.5 pr-10 pl-10 text-sm !text-[#13201C] transition placeholder:text-[#5A6B65]/70 focus:bg-white focus:ring-4 focus:outline-none ${
                     isPasswordMismatch
-                      ? "border-red-400 focus:ring-red-500"
-                      : "border-gray-300 focus:ring-blue-600"
+                      ? "border-red-400 focus:ring-red-500/20"
+                      : "border-[#E2E8E5] focus:border-[#1F4A3D] focus:ring-[#1F4A3D]/10"
                   }`}
                 />
                 <button
@@ -316,12 +320,12 @@ export function RegisterForm() {
                       ? "Sembunyikan konfirmasi password"
                       : "Lihat konfirmasi password"
                   }
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-800 cursor-pointer z-10"
+                  className="absolute inset-y-0 right-0 z-10 flex cursor-pointer items-center pr-3.5 text-[#5A6B65] transition hover:text-[#13201C]"
                 >
                   {showConfirmPassword ? (
-                    <EyeOff className="w-4 h-4" />
+                    <EyeOff className="h-4 w-4" />
                   ) : (
-                    <Eye className="w-4 h-4" />
+                    <Eye className="h-4 w-4" />
                   )}
                 </button>
               </div>
@@ -329,7 +333,7 @@ export function RegisterForm() {
           </div>
 
           {isPasswordMismatch && (
-            <p className="text-xs text-red-600">
+            <p className="text-xs text-[#B42318]">
               Konfirmasi password belum sama dengan password di atas.
             </p>
           )}
@@ -337,9 +341,11 @@ export function RegisterForm() {
           <button
             type="submit"
             disabled={loading || isPasswordMismatch}
-            className="w-full flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-medium py-2.5 rounded-lg text-sm transition cursor-pointer"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1F4A3D] px-6 text-sm font-bold text-white transition-all duration-200 hover:bg-[#2B5E4E] active:scale-[0.99] disabled:opacity-60"
           >
-            {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+            {loading && (
+              <Loader2 className="h-4 w-4 animate-spin text-[#E2C47A]" />
+            )}
             Daftar & Kirim Kode OTP
           </button>
         </form>
@@ -347,8 +353,8 @@ export function RegisterForm() {
 
       {step === "otp" && (
         <form onSubmit={handleVerifyOtpSubmit} className="space-y-4">
-          <div className="flex flex-col items-center justify-center p-4 bg-blue-50 rounded-xl text-blue-800 text-xs text-center gap-1.5">
-            <MailCheck className="w-6 h-6 text-blue-700" />
+          <div className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6] p-4 text-center text-xs text-[#13201C]">
+            <MailCheck className="h-6 w-6 text-[#8A6A1F]" />
             <span>
               Periksa kotak masuk (Inbox) atau folder Spam pada email{" "}
               <strong>{form.email}</strong>.
@@ -356,11 +362,11 @@ export function RegisterForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
               Kode OTP (6 Digit Angka)
             </label>
             <div className="relative">
-              <KeyRound className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <KeyRound className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
               <input
                 type="text"
                 inputMode="numeric"
@@ -369,7 +375,7 @@ export function RegisterForm() {
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
                 placeholder="123456"
-                className="w-full pl-9 pr-3 py-2.5 border border-gray-300 rounded-lg text-base !text-gray-900 bg-white placeholder:text-gray-400 tracking-[0.4em] font-mono text-center focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6]/70 py-2.5 pr-3.5 pl-10 text-center font-mono text-base tracking-[0.4em] !text-[#13201C] transition placeholder:text-[#5A6B65]/70 focus:border-[#1F4A3D] focus:bg-white focus:ring-4 focus:ring-[#1F4A3D]/10 focus:outline-none"
               />
             </div>
           </div>
@@ -377,13 +383,15 @@ export function RegisterForm() {
           <button
             type="submit"
             disabled={loading || otpCode.length !== 6}
-            className="w-full flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-medium py-2.5 rounded-lg text-sm transition cursor-pointer"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1F4A3D] px-6 text-sm font-bold text-white transition-all duration-200 hover:bg-[#2B5E4E] active:scale-[0.99] disabled:opacity-60"
           >
-            {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+            {loading && (
+              <Loader2 className="h-4 w-4 animate-spin text-[#E2C47A]" />
+            )}
             Verifikasi & Aktifkan Akun
           </button>
 
-          <div className="flex items-center justify-between text-xs pt-1">
+          <div className="flex items-center justify-between pt-1 text-xs">
             <button
               type="button"
               onClick={() => {
@@ -392,7 +400,7 @@ export function RegisterForm() {
                 setErrorMsg(null);
                 setInfoMsg(null);
               }}
-              className="text-gray-500 hover:text-gray-800 underline cursor-pointer"
+              className="cursor-pointer text-[#5A6B65] underline transition hover:text-[#13201C]"
             >
               Ganti alamat email
             </button>
@@ -401,7 +409,7 @@ export function RegisterForm() {
               type="button"
               disabled={loading || cooldown > 0}
               onClick={handleResendOtp}
-              className="text-blue-700 font-semibold hover:underline disabled:text-gray-400 cursor-pointer"
+              className="cursor-pointer font-bold text-[#1F4A3D] transition hover:text-[#8A6A1F] hover:underline disabled:text-[#5A6B65]/60"
             >
               {cooldown > 0
                 ? `Kirim ulang (${cooldown}d)`
@@ -411,11 +419,11 @@ export function RegisterForm() {
         </form>
       )}
 
-      <p className="text-center text-xs text-gray-600">
+      <p className="text-center text-xs text-[#5A6B65]">
         Sudah punya akun aktif?{" "}
         <Link
           href="/login"
-          className="text-blue-700 font-semibold hover:underline"
+          className="font-bold text-[#1F4A3D] transition hover:text-[#8A6A1F] hover:underline"
         >
           Masuk di sini
         </Link>

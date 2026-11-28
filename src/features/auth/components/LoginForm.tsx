@@ -45,71 +45,79 @@ export function LoginForm({ oauthError }: LoginFormProps) {
   };
 
   return (
-    <div className="w-full max-w-md bg-white border border-gray-200 rounded-2xl shadow-sm p-8 space-y-6">
-      <div className="text-center space-y-1">
-        <h1 className="text-2xl font-bold text-gray-900">Masuk ke Sistem</h1>
-        <p className="text-sm text-gray-500">Panti Asuhan Asuwain Timor</p>
+    <div className="w-full space-y-6">
+      <div className="space-y-2">
+        <span className="block h-[2px] w-12 bg-[#C9A24A]" />
+        <p className="text-[11px] font-bold tracking-widest text-[#8A6A1F] uppercase">
+          Akses Portal
+        </p>
+        <h1 className="font-editorial text-3xl leading-tight font-semibold text-[#13201C] sm:text-4xl">
+          Masuk ke Sistem
+        </h1>
+        <p className="text-sm text-[#5A6B65]">
+          Silakan masuk menggunakan akun Donatur atau Pengurus Panti Anda.
+        </p>
       </div>
 
       {isJustVerified && !errorMsg && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-[#1F7A4D]">
           Verifikasi OTP berhasil! Silakan masuk menggunakan email dan password
           Anda.
         </div>
       )}
 
       {isJustReset && !errorMsg && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-[#1F7A4D]">
           Password berhasil diperbarui! Silakan masuk menggunakan password baru
           Anda.
         </div>
       )}
 
       {errorMsg && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs text-[#B42318]">
           {errorMsg}
         </div>
       )}
 
       <form onSubmit={handleCredentialsSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">
+          <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
             Username atau Email
           </label>
           <div className="relative">
-            <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
             <input
               type="text"
               required
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="nama@gmail.com"
-              className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm !text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6]/70 py-2.5 pr-3.5 pl-10 text-sm !text-[#13201C] transition placeholder:text-[#5A6B65]/70 focus:border-[#1F4A3D] focus:bg-white focus:ring-4 focus:ring-[#1F4A3D]/10 focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <div className="flex items-center justify-between mb-1">
-            <label className="block text-xs font-semibold text-gray-700">
+          <div className="mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-bold text-[#13201C]">
               Password
             </label>
             <Link
               href="/forgot-password"
-              className="text-xs text-blue-700 hover:underline font-medium"
+              className="text-xs font-bold text-[#1F4A3D] transition hover:text-[#8A6A1F] hover:underline"
             >
               Lupa password?
             </Link>
           </div>
           <div className="relative">
-            <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
             <input
               type={showPassword ? "text" : "password"}
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full pl-9 pr-10 py-2 border border-gray-300 rounded-lg text-sm !text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6]/70 py-2.5 pr-10 pl-10 text-sm !text-[#13201C] transition placeholder:text-[#5A6B65]/70 focus:border-[#1F4A3D] focus:bg-white focus:ring-4 focus:ring-[#1F4A3D]/10 focus:outline-none"
             />
             <button
               type="button"
@@ -117,12 +125,12 @@ export function LoginForm({ oauthError }: LoginFormProps) {
               aria-label={
                 showPassword ? "Sembunyikan password" : "Lihat password"
               }
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-800 cursor-pointer z-10"
+              className="absolute inset-y-0 right-0 z-10 flex cursor-pointer items-center pr-3.5 text-[#5A6B65] transition hover:text-[#13201C]"
             >
               {showPassword ? (
-                <EyeOff className="w-4 h-4" />
+                <EyeOff className="h-4 w-4" />
               ) : (
-                <Eye className="w-4 h-4" />
+                <Eye className="h-4 w-4" />
               )}
             </button>
           </div>
@@ -131,28 +139,30 @@ export function LoginForm({ oauthError }: LoginFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-medium py-2.5 rounded-lg text-sm transition cursor-pointer"
+          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1F4A3D] px-6 text-sm font-bold text-white transition-all duration-200 hover:bg-[#2B5E4E] active:scale-[0.99] disabled:opacity-60"
         >
-          {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+          {loading && (
+            <Loader2 className="h-4 w-4 animate-spin text-[#E2C47A]" />
+          )}
           Masuk
         </button>
       </form>
 
-      <div className="relative flex py-1 items-center">
-        <div className="grow border-t border-gray-200" />
-        <span className="shrink mx-3 text-xs text-gray-400">
+      <div className="relative flex items-center py-1">
+        <div className="grow border-t border-[#E2E8E5]" />
+        <span className="mx-3 shrink-0 text-xs text-[#5A6B65]">
           atau khusus Donatur
         </span>
-        <div className="grow border-t border-gray-200" />
+        <div className="grow border-t border-[#E2E8E5]" />
       </div>
 
       <GoogleSignInButton />
 
-      <p className="text-center text-xs text-gray-600">
+      <p className="text-center text-xs text-[#5A6B65]">
         Belum memiliki akun donatur?{" "}
         <Link
           href="/register"
-          className="text-blue-700 font-semibold hover:underline"
+          className="font-bold text-[#1F4A3D] transition hover:text-[#8A6A1F] hover:underline"
         >
           Daftar sebagai Donatur
         </Link>

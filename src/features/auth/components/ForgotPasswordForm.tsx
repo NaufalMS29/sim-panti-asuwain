@@ -105,13 +105,20 @@ export function ForgotPasswordForm() {
     setInfoMsg(res.message);
   };
 
+  const inputBaseClass =
+    "w-full rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6]/70 py-2.5 text-sm !text-[#13201C] transition placeholder:text-[#5A6B65]/70 focus:border-[#1F4A3D] focus:bg-white focus:ring-4 focus:ring-[#1F4A3D]/10 focus:outline-none";
+
   return (
-    <div className="w-full max-w-md bg-white border border-gray-200 rounded-2xl shadow-sm p-8 space-y-6">
-      <div className="text-center space-y-1">
-        <h1 className="text-2xl font-bold text-gray-900">
+    <div className="w-full max-w-md space-y-6 rounded-3xl border border-[#13201C]/8 bg-white p-8 shadow-[0_24px_64px_-28px_rgba(14,31,26,0.22)]">
+      <div className="space-y-2 text-center">
+        <span className="mx-auto block h-[2px] w-12 bg-[#C9A24A]" />
+        <p className="text-[11px] font-bold tracking-widest text-[#8A6A1F] uppercase">
+          Pemulihan Akun
+        </p>
+        <h1 className="font-editorial text-3xl font-semibold text-[#13201C]">
           {step === "request" ? "Lupa Password" : "Buat Password Baru"}
         </h1>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-[#5A6B65]">
           {step === "request"
             ? "Masukkan email akun Donatur Anda untuk menerima kode OTP pemulihan"
             : `Masukkan kode OTP dari ${email} dan sandi baru Anda`}
@@ -119,13 +126,13 @@ export function ForgotPasswordForm() {
       </div>
 
       {errorMsg && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-3 text-xs text-[#B42318]">
           {errorMsg}
         </div>
       )}
 
       {infoMsg && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-[#1F7A4D]">
           {infoMsg}
         </div>
       )}
@@ -133,18 +140,18 @@ export function ForgotPasswordForm() {
       {step === "request" && (
         <form onSubmit={handleRequestSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
               Email Akun Donatur
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@gmail.com"
-                className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm !text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className={`${inputBaseClass} pr-3.5 pl-10`}
               />
             </div>
           </div>
@@ -152,9 +159,11 @@ export function ForgotPasswordForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-medium py-2.5 rounded-lg text-sm transition cursor-pointer"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1F4A3D] px-6 text-sm font-bold text-white transition-all duration-200 hover:bg-[#2B5E4E] active:scale-[0.99] disabled:opacity-60"
           >
-            {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+            {loading && (
+              <Loader2 className="h-4 w-4 animate-spin text-[#E2C47A]" />
+            )}
             Kirim Kode OTP Pemulihan
           </button>
         </form>
@@ -162,8 +171,8 @@ export function ForgotPasswordForm() {
 
       {step === "reset" && (
         <form onSubmit={handleResetSubmit} className="space-y-4">
-          <div className="flex flex-col items-center justify-center p-3.5 bg-blue-50 rounded-xl text-blue-800 text-xs text-center gap-1">
-            <MailCheck className="w-5 h-5 text-blue-700" />
+          <div className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6] p-3.5 text-center text-xs text-[#13201C]">
+            <MailCheck className="h-5 w-5 text-[#8A6A1F]" />
             <span>
               Periksa Inbox atau folder Spam pada <strong>{email}</strong>{" "}
               (berlaku 5 menit).
@@ -171,11 +180,11 @@ export function ForgotPasswordForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
               Kode OTP (6 Digit Angka)
             </label>
             <div className="relative">
-              <KeyRound className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <KeyRound className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
               <input
                 type="text"
                 inputMode="numeric"
@@ -184,17 +193,17 @@ export function ForgotPasswordForm() {
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                 placeholder="123456"
-                className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-base !text-gray-900 bg-white placeholder:text-gray-400 tracking-[0.4em] font-mono text-center focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className={`${inputBaseClass} pr-3.5 pl-10 text-center font-mono text-base tracking-[0.4em]`}
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
               Password Baru
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
               <input
                 type={showNewPassword ? "text" : "password"}
                 required
@@ -202,7 +211,7 @@ export function ForgotPasswordForm() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Minimal 6 karakter"
-                className="w-full pl-9 pr-10 py-2 border border-gray-300 rounded-lg text-sm !text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className={`${inputBaseClass} pr-10 pl-10`}
               />
               <button
                 type="button"
@@ -210,23 +219,23 @@ export function ForgotPasswordForm() {
                 aria-label={
                   showNewPassword ? "Sembunyikan password" : "Lihat password"
                 }
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-800 cursor-pointer z-10"
+                className="absolute inset-y-0 right-0 z-10 flex cursor-pointer items-center pr-3.5 text-[#5A6B65] transition hover:text-[#13201C]"
               >
                 {showNewPassword ? (
-                  <EyeOff className="w-4 h-4" />
+                  <EyeOff className="h-4 w-4" />
                 ) : (
-                  <Eye className="w-4 h-4" />
+                  <Eye className="h-4 w-4" />
                 )}
               </button>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <label className="mb-1.5 block text-xs font-bold text-[#13201C]">
               Konfirmasi Password Baru
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
               <input
                 type={showConfirmNewPassword ? "text" : "password"}
                 required
@@ -234,10 +243,10 @@ export function ForgotPasswordForm() {
                 value={confirmNewPassword}
                 onChange={(e) => setConfirmNewPassword(e.target.value)}
                 placeholder="Ulangi password baru"
-                className={`w-full pl-9 pr-10 py-2 border rounded-lg text-sm !text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 ${
+                className={`w-full rounded-2xl border bg-[#F5F7F6]/70 py-2.5 pr-10 pl-10 text-sm !text-[#13201C] transition placeholder:text-[#5A6B65]/70 focus:bg-white focus:ring-4 focus:outline-none ${
                   isPasswordMismatch
-                    ? "border-red-400 focus:ring-red-500"
-                    : "border-gray-300 focus:ring-blue-600"
+                    ? "border-red-400 focus:ring-red-500/20"
+                    : "border-[#E2E8E5] focus:border-[#1F4A3D] focus:ring-[#1F4A3D]/10"
                 }`}
               />
               <button
@@ -248,17 +257,17 @@ export function ForgotPasswordForm() {
                     ? "Sembunyikan konfirmasi password"
                     : "Lihat konfirmasi password"
                 }
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-800 cursor-pointer z-10"
+                className="absolute inset-y-0 right-0 z-10 flex cursor-pointer items-center pr-3.5 text-[#5A6B65] transition hover:text-[#13201C]"
               >
                 {showConfirmNewPassword ? (
-                  <EyeOff className="w-4 h-4" />
+                  <EyeOff className="h-4 w-4" />
                 ) : (
-                  <Eye className="w-4 h-4" />
+                  <Eye className="h-4 w-4" />
                 )}
               </button>
             </div>
             {isPasswordMismatch && (
-              <p className="text-xs text-red-600 mt-1">
+              <p className="mt-1 text-xs text-[#B42318]">
                 Konfirmasi password baru belum sama.
               </p>
             )}
@@ -267,13 +276,15 @@ export function ForgotPasswordForm() {
           <button
             type="submit"
             disabled={loading || otp.length !== 6 || isPasswordMismatch}
-            className="w-full flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-medium py-2.5 rounded-lg text-sm transition cursor-pointer"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1F4A3D] px-6 text-sm font-bold text-white transition-all duration-200 hover:bg-[#2B5E4E] active:scale-[0.99] disabled:opacity-60"
           >
-            {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+            {loading && (
+              <Loader2 className="h-4 w-4 animate-spin text-[#E2C47A]" />
+            )}
             Simpan Password Baru
           </button>
 
-          <div className="flex items-center justify-between text-xs pt-1">
+          <div className="flex items-center justify-between pt-1 text-xs">
             <button
               type="button"
               onClick={() => {
@@ -284,7 +295,7 @@ export function ForgotPasswordForm() {
                 setErrorMsg(null);
                 setInfoMsg(null);
               }}
-              className="text-gray-500 hover:text-gray-800 underline cursor-pointer"
+              className="cursor-pointer text-[#5A6B65] underline transition hover:text-[#13201C]"
             >
               Ganti email
             </button>
@@ -293,7 +304,7 @@ export function ForgotPasswordForm() {
               type="button"
               disabled={loading || cooldown > 0}
               onClick={handleResendOtp}
-              className="text-blue-700 font-semibold hover:underline disabled:text-gray-400 cursor-pointer"
+              className="cursor-pointer font-bold text-[#1F4A3D] transition hover:text-[#8A6A1F] hover:underline disabled:text-[#5A6B65]/60"
             >
               {cooldown > 0
                 ? `Kirim ulang (${cooldown}d)`
@@ -303,12 +314,12 @@ export function ForgotPasswordForm() {
         </form>
       )}
 
-      <div className="text-center pt-1">
+      <div className="pt-1 text-center">
         <Link
           href="/login"
-          className="inline-flex items-center gap-1.5 text-xs text-gray-600 hover:text-blue-700 font-medium"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5A6B65] transition hover:text-[#1F4A3D]"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft className="h-3.5 w-3.5 text-[#8A6A1F]" />
           Kembali ke halaman Login
         </Link>
       </div>

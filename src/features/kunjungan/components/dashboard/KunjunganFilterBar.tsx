@@ -1,7 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { StatusKunjunganType } from "../types/kunjungan.types";
+import { StatusKunjunganType } from "../../types/kunjungan.types";
 
 export type KunjunganFilterStatus = "all" | StatusKunjunganType;
 

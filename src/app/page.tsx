@@ -1,69 +1,119 @@
-import Image from "next/image";
+import { getCmsProfilPanti } from "@/features/cms/services/profil.service";
+import { getAllCmsStruktur } from "@/features/cms/services/struktur.service";
+import { getAllCmsKebutuhan } from "@/features/cms/services/kebutuhan.service";
+import { getKegiatanByKategori } from "@/features/kegiatan/services/kegiatan.service";
+import { PublicNavbar } from "@/components/layout/PublicNavbar";
+import { PublicFooter } from "@/components/layout/PublicFooter";
+import { LandingHeroSection } from "@/features/landing/components/LandingHeroSection";
+import { LandingTentangSection } from "@/features/landing/components/LandingTentangSection";
+import { LandingStrukturSection } from "@/features/landing/components/LandingStrukturSection";
+import { LandingKebutuhanSection } from "@/features/landing/components/LandingKebutuhanSection";
+import { LandingKunjunganSection } from "@/features/landing/components/LandingKunjunganSection";
+import { LandingBeritaSection } from "@/features/landing/components/LandingBeritaSection";
+import { LandingKegiatanSection } from "@/features/landing/components/LandingKegiatanSection";
+import { LandingDonasiSection } from "@/features/landing/components/LandingDonasiSection";
 
-export default function Home() {
+interface LandingPageProps {
+  searchParams: Promise<{ tiket?: string }>;
+}
+
+export const dynamic = "force-dynamic";
+
+function buildWhatsAppUrl(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (!digits) return "#donasi";
+  const normalized = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
+  return `https://wa.me/${normalized}`;
+}
+
+export default async function LandingPage({ searchParams }: LandingPageProps) {
+  const resolvedParams = await searchParams;
+  const initialTicketCode =
+    typeof resolvedParams?.tiket === "string" ? resolvedParams.tiket : "";
+
+  const [profil, strukturList, kebutuhanList, kegiatanList, beritaList] =
+    await Promise.all([
+      getCmsProfilPanti(),
+      getAllCmsStruktur(),
+      getAllCmsKebutuhan(),
+      getKegiatanByKategori("kegiatan"),
+      getKegiatanByKategori("berita"),
+    ]);
+
+  const namaPanti = profil?.nama_panti || "Panti Asuhan Asuwain Timor";
+  const sejarah =
+    profil?.sejarah ||
+    "Panti Asuhan Asuwain Timor hadir sebagai rumah pengasuhan, pendidikan, dan pembinaan karakter bagi anak-anak yatim, piatu, dan kurang mampu agar tumbuh mandiri serta berdaya guna bagi masyarakat.";
+  const visiMisi =
+    profil?.visi_misi ||
+    "Mewujudkan generasi anak asuh yang berakhlak mulia, berpendidikan tinggi, sehat, dan mandiri melalui pengasuhan penuh kasih sayang serta tata kelola lembaga yang transparan.";
+  const alamat =
+    profil?.alamat || "Alamat lengkap panti dapat diperbarui melalui menu CMS.";
+  const emailResmi = profil?.email_resmi || "panti@asuwaintimor.my.id";
+  const noWaResmi = profil?.no_wa_resmi || "081234567890";
+  const noRekeningBank = profil?.no_rekening_bank || "";
+  const qrCodeQris = profil?.qr_code_qris || null;
+  const waUrl = buildWhatsAppUrl(noWaResmi);
+
+  const featuredKegiatan = kegiatanList.find((item) =>
+    Boolean(item.foto_banner),
+  );
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen w-full bg-white text-[#13201C]">
+      <PublicNavbar namaPanti={namaPanti} />
+
+      <main className="w-full">
+        <LandingHeroSection
+          namaPanti={namaPanti}
+          alamat={alamat}
+          kebutuhanCount={kebutuhanList.length}
+          kegiatanCount={kegiatanList.length}
+          featuredImage={featuredKegiatan?.foto_banner ?? null}
+          featuredCaption={featuredKegiatan?.judul_kegiatan ?? null}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* 1. Tentang Kami */}
+        <LandingTentangSection
+          namaPanti={namaPanti}
+          sejarah={sejarah}
+          visiMisi={visiMisi}
+        />
+
+        {/* 2. Struktur */}
+        <LandingStrukturSection
+          namaPanti={namaPanti}
+          strukturList={strukturList}
+        />
+
+        {/* 3. Kebutuhan */}
+        <LandingKebutuhanSection items={kebutuhanList} />
+
+        {/* 4. Kunjungan */}
+        <LandingKunjunganSection initialTicketCode={initialTicketCode} />
+
+        {/* 5. Berita */}
+        <LandingBeritaSection beritaList={beritaList} />
+
+        {/* 6. Donasi */}
+        <LandingDonasiSection
+          namaPanti={namaPanti}
+          noRekeningBank={noRekeningBank}
+          qrCodeQris={qrCodeQris}
+          waUrl={waUrl}
+        />
+
+        {/* 7. Kegiatan */}
+        <LandingKegiatanSection kegiatanList={kegiatanList} />
       </main>
+
+      <PublicFooter
+        namaPanti={namaPanti}
+        alamat={alamat}
+        emailResmi={emailResmi}
+        noWaResmi={noWaResmi}
+        waUrl={waUrl}
+      />
     </div>
   );
 }

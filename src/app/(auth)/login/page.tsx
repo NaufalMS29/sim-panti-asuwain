@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { AuthSplitLayout } from "@/features/auth/components/AuthSplitLayout";
 import { LoginForm } from "@/features/auth/components/LoginForm";
 
 interface LoginPageProps {
@@ -5,11 +7,13 @@ interface LoginPageProps {
 }
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
-  const params = await searchParams;
+  const resolvedParams = await searchParams;
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-12">
-      <LoginForm oauthError={params.error} />
-    </main>
+    <AuthSplitLayout maxWidthClass="max-w-md">
+      <Suspense fallback={null}>
+        <LoginForm oauthError={resolvedParams?.error} />
+      </Suspense>
+    </AuthSplitLayout>
   );
 }

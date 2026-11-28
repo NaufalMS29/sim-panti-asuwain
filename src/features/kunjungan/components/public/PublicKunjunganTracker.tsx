@@ -1,12 +1,18 @@
 "use client";
 
 import React, { useEffect, useState, useTransition } from "react";
-import { CheckCircle2, Clock, Printer, Search, XCircle } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import {
+  CheckCircle2,
+  Clock,
+  Loader2,
+  Printer,
+  Search,
+  XCircle,
+} from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { AlertBanner } from "@/components/ui/AlertBanner";
-import { cekStatusKunjunganAction } from "../actions/kunjungan.actions";
-import { JadwalKunjunganDTO } from "../types/kunjungan.types";
+import { cekStatusKunjunganAction } from "../../actions/kunjungan.actions";
+import { JadwalKunjunganDTO } from "../../types/kunjungan.types";
 
 interface PublicKunjunganTrackerProps {
   initialCode?: string;
@@ -63,6 +69,8 @@ export function PublicKunjunganTracker({
     });
   }
 
+  const isSearching = isPending || isInitialLoading;
+
   return (
     <div className="space-y-5">
       <form
@@ -74,18 +82,21 @@ export function PublicKunjunganTracker({
           required
           value={searchCode}
           onChange={(e) => setSearchCode(e.target.value.toUpperCase())}
-          placeholder="Masukkan Kode Tiket (contoh: KNJ-20261127-A1B2)"
-          className="flex-1 rounded-xl border border-gray-300 bg-white px-4 py-2.5 font-mono text-sm text-gray-900 uppercase placeholder:text-gray-400 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+          placeholder="Masukkan Kode Tiket (contoh: KNJ-20261128-A1B2)"
+          className="flex-1 rounded-xl border border-stone-300 bg-white px-4 py-3 font-mono text-sm text-stone-900 uppercase placeholder:text-stone-400 focus:border-teal-800 focus:ring-2 focus:ring-teal-800/20 focus:outline-none"
         />
-        <Button
+        <button
           type="submit"
-          variant="primary"
-          size="md"
-          loading={isPending || isInitialLoading}
-          icon={<Search className="h-4 w-4" />}
+          disabled={isSearching}
+          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:pointer-events-none disabled:opacity-60"
         >
-          Cek Status
-        </Button>
+          {isSearching ? (
+            <Loader2 className="h-4 w-4 animate-spin text-amber-300" />
+          ) : (
+            <Search className="h-4 w-4 text-amber-300" />
+          )}
+          <span>Cek Status</span>
+        </button>
       </form>
 
       {errorMessage && (
@@ -97,13 +108,13 @@ export function PublicKunjunganTracker({
       )}
 
       {ticket && (
-        <div className="space-y-4 rounded-2xl border border-gray-200 bg-gray-50/70 p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-4">
+        <div className="space-y-4 rounded-2xl border border-stone-200 bg-[#FAF8F5] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
             <div>
-              <span className="text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+              <span className="text-[11px] font-semibold tracking-wider text-stone-500 uppercase">
                 Kode Tiket Kunjungan
               </span>
-              <h3 className="font-mono text-xl font-bold text-blue-800">
+              <h3 className="font-mono text-xl font-bold text-teal-900">
                 {ticket.kode_tiket}
               </h3>
             </div>
@@ -130,32 +141,34 @@ export function PublicKunjunganTracker({
 
           <dl className="grid gap-4 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-xs text-gray-500">Nama Penanggung Jawab</dt>
-              <dd className="font-semibold text-gray-900">
+              <dt className="text-xs text-stone-500">Nama Penanggung Jawab</dt>
+              <dd className="font-semibold text-stone-900">
                 {ticket.nama_pengunjung}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-gray-500">Instansi / Organisasi</dt>
-              <dd className="font-semibold text-gray-900">
+              <dt className="text-xs text-stone-500">Instansi / Organisasi</dt>
+              <dd className="font-semibold text-stone-900">
                 {ticket.instansi_organisasi || "Perorangan / Keluarga"}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-gray-500">Tanggal & Jam Kunjungan</dt>
-              <dd className="font-semibold text-gray-900">
+              <dt className="text-xs text-stone-500">
+                Tanggal & Jam Kunjungan
+              </dt>
+              <dd className="font-semibold text-stone-900">
                 {ticket.tanggal_rencana} &bull; Pukul {ticket.jam_rencana} WIB
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-gray-500">Jumlah Rombongan</dt>
-              <dd className="font-semibold text-gray-900">
+              <dt className="text-xs text-stone-500">Jumlah Rombongan</dt>
+              <dd className="font-semibold text-stone-900">
                 {ticket.jumlah_rombongan} orang
               </dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="text-xs text-gray-500">Tujuan Kunjungan</dt>
-              <dd className="mt-0.5 text-gray-800">
+              <dt className="text-xs text-stone-500">Tujuan Kunjungan</dt>
+              <dd className="mt-0.5 text-stone-800">
                 {ticket.tujuan_kunjungan}
               </dd>
             </div>
@@ -169,15 +182,15 @@ export function PublicKunjunganTracker({
           )}
 
           {ticket.status_kunjungan === "disetujui" && (
-            <div className="flex justify-end border-t border-gray-200 pt-4 print:hidden">
-              <Button
-                variant="primary"
-                size="sm"
-                icon={<Printer className="h-4 w-4" />}
+            <div className="flex justify-end border-t border-stone-200 pt-4 print:hidden">
+              <button
+                type="button"
                 onClick={() => window.print()}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-teal-900 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-teal-800"
               >
-                Cetak / Simpan PDF E-Tiket
-              </Button>
+                <Printer className="h-4 w-4 text-amber-300" />
+                <span>Cetak / Simpan PDF E-Tiket</span>
+              </button>
             </div>
           )}
         </div>

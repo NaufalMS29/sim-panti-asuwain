@@ -13,7 +13,7 @@ import {
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { EmptyTableRow } from "@/components/ui/EmptyTableRow";
-import { JadwalKunjunganDTO } from "../types/kunjungan.types";
+import { JadwalKunjunganDTO } from "../../types/kunjungan.types";
 
 interface KunjunganTableProps {
   items: JadwalKunjunganDTO[];

@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarDays, Clock, CheckCircle2, XCircle } from "lucide-react";
-import { JadwalKunjunganDTO } from "../types/kunjungan.types";
+import { JadwalKunjunganDTO } from "../../types/kunjungan.types";
 
 interface KunjunganStatsCardsProps {
   data: JadwalKunjunganDTO[];

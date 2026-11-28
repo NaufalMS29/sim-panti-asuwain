@@ -17,9 +17,9 @@ export function GoogleSignInButton() {
       type="button"
       onClick={handleGoogleLogin}
       disabled={isPending}
-      className="w-full flex items-center justify-center gap-2.5 border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-60 text-gray-800 font-medium py-2.5 px-4 rounded-lg text-sm transition cursor-pointer"
+      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#E2E8E5] bg-[#F5F7F6] px-5 text-sm font-bold text-[#13201C] transition-all duration-200 hover:border-[#1F4A3D] hover:bg-white active:scale-[0.99] disabled:opacity-60"
     >
-      <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+      <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
         <path
           fill="#4285F4"
           d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"

@@ -18,6 +18,7 @@ import {
   Building2,
   GraduationCap,
   FileText,
+  Scale,
 } from "lucide-react";
 import { NavMenuItem, SidebarIconKey } from "@/lib/rbac";
 import { RoleName } from "@/features/auth/types/auth.types";
@@ -39,6 +40,8 @@ const ICON_MAP: Record<
   berita: Newspaper,
   profil: UserCircle,
   berkas: FileText,
+  cms: Building2,
+  legalitas: Scale,
 };
 
 interface SidebarProps {

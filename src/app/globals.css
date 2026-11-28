@@ -1,38 +1,105 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
+  --malam: #0e1f1a;
+  --malam-2: #142a23;
+  --tarum: #1f4a3d;
+  --tarum-2: #2b5e4e;
+  --tarum-tint: #eaf1ee;
+  --emas: #c9a24a;
+  --emas-2: #e2c47a;
+  --emas-teks: #8a6a1f;
+  --tinta: #13201c;
+  --tanah: #5a6b65;
+  --kabut: #b4c6be;
+  --garis: #e2e8e5;
+  --abu: #f5f7f6;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
-@layer base {
-  html,
-  body {
-    background-color: #f9fafb;
-    color: #111827;
-  }
+html {
+  scroll-behavior: smooth;
+}
 
-  input,
-  textarea,
-  select,
-  option {
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
-    background-color: #ffffff !important;
-  }
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
 
-  input::placeholder,
-  textarea::placeholder {
-    color: #9ca3af !important;
-    -webkit-text-fill-color: #9ca3af !important;
-  }
+.font-ui {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
 
-  input:-webkit-autofill,
-  input:-webkit-autofill:hover,
-  input:-webkit-autofill:focus,
-  textarea:-webkit-autofill,
-  select:-webkit-autofill {
-    -webkit-text-fill-color: #111827 !important;
-    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
-    transition: background-color 5000s ease-in-out 0s;
+@keyframes weave {
+  to {
+    transform: translateX(-112px);
   }
+}
+
+.ikat-strip {
+  position: relative;
+  height: 28px;
+  background-color: var(--tarum);
+  overflow: hidden;
+}
+
+.ikat-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0 -112px 0 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cpath d='M28 4 43 14 28 24 13 14Z' fill='none' stroke='%23C9A24A' stroke-width='1.8'/%3E%3Cpath d='M28 9.5 34 14 28 18.5 22 14Z' fill='%23ffffff' fill-opacity='.85'/%3E%3Cpath d='M0 14h8M48 14h8' stroke='%23C9A24A' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: 0 center;
+  animation: weave 14s linear infinite;
+}
+
+.btn-gold-shine {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--emas);
+  color: var(--malam);
+  transition:
+    background-color 0.25s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.btn-gold-shine:hover {
+  background-color: var(--emas-2);
+}
+
+.btn-gold-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease);
+}
+
+.btn-gold-shine:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ikat-strip::before,
+  .btn-gold-shine::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import { Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 import { FormInput } from "@/components/ui/FormInput";
 import { FormTextarea } from "@/components/ui/FormTextarea";
 import { AlertBanner } from "@/components/ui/AlertBanner";
-import { Button } from "@/components/ui/Button";
-import { submitKunjunganPublicAction } from "../actions/kunjungan.actions";
-import { JadwalKunjunganDTO } from "../types/kunjungan.types";
+import { submitKunjunganPublicAction } from "../../actions/kunjungan.actions";
+import { JadwalKunjunganDTO } from "../../types/kunjungan.types";
 import { PublicKunjunganSuccessCard } from "./PublicKunjunganSuccessCard";
 
 interface PublicKunjunganFormProps {
@@ -215,16 +214,22 @@ export function PublicKunjunganForm({
       />
 
       <div className="pt-2">
-        <Button
+        <button
           type="submit"
-          variant="primary"
-          size="md"
-          loading={isPending}
-          icon={<Send className="h-4 w-4" />}
-          className="w-full"
+          disabled={isPending}
+          className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-900 px-6 py-3.5 text-sm font-semibold text-white shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-teal-800 hover:shadow-sm disabled:pointer-events-none disabled:opacity-60"
         >
-          Kirim Pengajuan Jadwal Kunjungan
-        </Button>
+          {isPending ? (
+            <Loader2 className="h-4 w-4 animate-spin text-amber-300" />
+          ) : (
+            <Send className="h-4 w-4 text-amber-300 transition-transform duration-300 group-hover:translate-x-0.5" />
+          )}
+          <span>
+            {isPending
+              ? "Mengirim Pengajuan..."
+              : "Kirim Pengajuan Jadwal Kunjungan"}
+          </span>
+        </button>
       </div>
     </form>
   );

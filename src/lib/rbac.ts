@@ -34,7 +34,10 @@ export type Permission =
   // Profil Pribadi
   | "profil:view_own"
   // Berkas Anak Panti
-  | "berkas:view_own";
+  | "berkas:view_own"
+  // cms panti
+  | "cms:manage"
+  | "legalitas:manage";
 
 const ROLE_PERMISSIONS: Record<RoleName, Permission[]> = {
   Admin: [
@@ -62,6 +65,8 @@ const ROLE_PERMISSIONS: Record<RoleName, Permission[]> = {
     "berita:view",
     "berita:manage",
     "profil:view_own",
+    "cms:manage",
+    "legalitas:manage",
   ],
   "Pengurus Panti": [
     "pengurus:view",
@@ -84,6 +89,8 @@ const ROLE_PERMISSIONS: Record<RoleName, Permission[]> = {
     "berita:view",
     "berita:manage",
     "profil:view_own",
+    "cms:manage",
+    "legalitas:manage",
   ],
   "Anak Panti": [
     "kegiatan:view",
@@ -136,6 +143,8 @@ export type SidebarIconKey =
   | "inventaris"
   | "kegiatan"
   | "berita"
+  | "cms"
+  | "legalitas"
   | "profil"
   | "berkas";
 
@@ -200,6 +209,12 @@ const ALL_DASHBOARD_MENUS: NavMenuItem[] = [
     permission: "anak_panti:view",
   },
   {
+    label: "Dokumen Legalitas",
+    href: "/dashboard/legalitas",
+    icon: "legalitas",
+    permission: "legalitas:manage",
+  },
+  {
     label: "Data Donatur",
     href: "/dashboard/data-donatur",
     icon: "donatur",
@@ -248,10 +263,10 @@ const ALL_DASHBOARD_MENUS: NavMenuItem[] = [
     permission: "berita:view",
   },
   {
-    label: "Berkas Saya",
-    href: "/dashboard/berkas-saya",
-    icon: "berkas",
-    permission: "berkas:view_own",
+    label: "Profil & CMS Panti",
+    href: "/dashboard/cms-panti",
+    icon: "cms",
+    permission: "cms:manage",
   },
   {
     label: "Profil Saya",

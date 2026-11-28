@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { FormTextarea } from "@/components/ui/FormTextarea";
 import { AlertBanner } from "@/components/ui/AlertBanner";
-import { verifyKunjunganAction } from "../actions/kunjungan.actions";
-import { JadwalKunjunganDTO } from "../types/kunjungan.types";
+import { verifyKunjunganAction } from "../../actions/kunjungan.actions";
+import { JadwalKunjunganDTO } from "../../types/kunjungan.types";
 
 interface KunjunganVerifyModalProps {
   item: JadwalKunjunganDTO | null;
