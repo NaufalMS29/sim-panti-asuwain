@@ -22,8 +22,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl \
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Dummy URL hanya untuk kebutuhan static analysis saat proses build
-ENV DATABASE_URL="mysql://root:@localhost:3306/db_panti_asuwain"
+# URL dummy hanya untuk generate Prisma Client dan proses build.
+ENV DATABASE_URL="mysql://build:build@127.0.0.1:3306/db_panti_asuwain"
 ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN npx prisma generate
@@ -43,8 +43,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# Pastikan direktori uploads tersedia di dalam container
-RUN mkdir -p /app/public/uploads
+# Pastikan direktori penyimpanan tersedia di dalam container.
+RUN mkdir -p /app/public/uploads /app/private-uploads/berkas-anak
 
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./

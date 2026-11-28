@@ -9,3 +9,6 @@ build
 npm-debug.log*
 public/uploads/*
 !public/uploads/.gitkeep
+private-uploads/
+/mysql-data/
+/db-data/
