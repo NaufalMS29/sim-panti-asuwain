@@ -204,7 +204,7 @@ export async function registerDonaturWithOtp(input: RegisterDonaturInput) {
     return {
       success: false as const,
       message:
-        "Konfigurasi role belum tersedia. Jalankan /api/init-system terlebih dahulu.",
+        "Konfigurasi role belum tersedia. Jalankan npx prisma db seed terlebih dahulu.",
     };
   }
 

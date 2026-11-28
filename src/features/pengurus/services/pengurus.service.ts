@@ -61,7 +61,7 @@ export async function createPengurusWithAccount(input: PengurusInput) {
 
   if (!rolePengurus) {
     throw new Error(
-      "Role 'Pengurus Panti' belum tersedia. Jalankan /api/init-system terlebih dahulu.",
+      "Role 'Pengurus Panti' belum tersedia. Jalankan npx prisma db seed terlebih dahulu.",
     );
   }
 
