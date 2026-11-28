@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { Info, Search, ShieldCheck } from "lucide-react";
 import { Badge, FormSelect } from "@/components/ui";
-import { BerkasAnakItem, OwnBerkasSummary } from "../types/berkas-anak.types";
+import type {
+  BerkasAnakItem,
+  OwnBerkasSummary,
+} from "../types/berkas-anak.types";
 import {
   formatEnumLabel,
   IDENTITAS_CATEGORIES,
@@ -29,13 +32,13 @@ export function BerkasSayaClientPage({
   if (!data) {
     return (
       <div className="max-w-3xl space-y-4">
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
           Berkas Dokumen Saya
         </h1>
-        <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3 text-xs leading-relaxed">
-          <Info className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 rounded-2xl border border-[#E2C47A] bg-[#FFF4DE] p-5 text-xs leading-relaxed text-[#8A5A00]">
+          <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#8A5A00]" />
           <div>
-            <p className="font-bold text-sm">
+            <p className="text-sm font-bold">
               Akun Belum Terhubung dengan Biodata Anak Panti
             </p>
             <p className="mt-1">
@@ -68,22 +71,24 @@ export function BerkasSayaClientPage({
   ).length;
 
   return (
-    <div className="space-y-6 max-w-5xl">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="max-w-5xl space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
             Berkas Dokumen Saya
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="mt-2 text-sm leading-relaxed text-[#5A6B65]">
             Arsip dokumen kependudukan, rapor, ijazah, dan sertifikat atas nama{" "}
-            <strong className="text-gray-800">{data.nama_anak}</strong>.
+            <strong className="font-semibold text-[#13201C]">
+              {data.nama_anak}
+            </strong>
           </p>
         </div>
 
         <Badge
           variant="emerald"
           icon={<ShieldCheck className="w-4 h-4" />}
-          className="px-3 py-1.5 rounded-xl w-fit"
+          className="w-fit px-3 py-1.5"
         >
           Mode Lihat & Unduh
         </Badge>
@@ -95,8 +100,8 @@ export function BerkasSayaClientPage({
         pendidikanCount={pendidikanCount}
       />
 
-      <div className="p-4 rounded-2xl bg-blue-50/80 border border-blue-200 text-blue-900 flex items-start gap-3 text-xs leading-relaxed">
-        <Info className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+      <div className="flex items-start gap-3 rounded-2xl border border-[#1F4A3D]/15 bg-[#EAF1EE] p-4 text-xs leading-relaxed text-[#1F4A3D]">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4A3D]" />
         <p>
           Pengunggahan dan pembaruan berkas digital dikelola oleh{" "}
           <strong>Pengurus Panti</strong>. Apabila terdapat berkas baru (seperti
@@ -105,15 +110,16 @@ export function BerkasSayaClientPage({
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#E2E8E5] bg-white p-4 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            aria-label="Cari berkas dokumen"
             placeholder="Cari nama dokumen atau kategori berkas..."
-            className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900! bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full rounded-full border border-[#E2E8E5] bg-[#F5F7F6] py-2.5 pl-9 pr-4 text-sm text-[#13201C] placeholder:text-[#5A6B65] focus:border-[#1F4A3D]/40 focus:outline-none focus:ring-4 focus:ring-[#1F4A3D]/10"
           />
         </div>
 
@@ -123,11 +129,11 @@ export function BerkasSayaClientPage({
             onChange={(e) => setKategoriFilter(e.target.value)}
             aria-label="Filter Kategori Berkas"
           >
-            <option value="semua" className="text-gray-900 bg-white">
+            <option value="semua">
               Semua Kategori ({data.berkas.length})
             </option>
             {jenisBerkasOptions.map((opt) => (
-              <option key={opt} value={opt} className="text-gray-900 bg-white">
+              <option key={opt} value={opt}>
                 {formatEnumLabel(opt)}
               </option>
             ))}

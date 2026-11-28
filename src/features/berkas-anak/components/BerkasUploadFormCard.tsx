@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Upload } from "lucide-react";
 import { Button, FormFileInput, FormInput, FormSelect } from "@/components/ui";
-import { BerkasAnakActionResponse } from "../types/berkas-anak.types";
+import type { BerkasAnakActionResponse } from "../types/berkas-anak.types";
 import { uploadBerkasAnakAction } from "../actions/berkas-anak.actions";
 import { formatEnumLabel } from "../utils/berkas-anak.utils";
 
@@ -70,10 +70,12 @@ export function BerkasUploadFormCard({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl p-5 space-y-4 h-fit shadow-2xs">
-      <div className="border-b border-gray-100 pb-3">
-        <h2 className="text-sm font-bold text-gray-900">Unggah Berkas Baru</h2>
-        <p className="text-xs text-gray-500 mt-0.5">
+    <div className="h-fit space-y-4 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-sm">
+      <div className="border-b border-[#E2E8E5] pb-3">
+        <h2 className="font-editorial text-xl font-semibold text-[#13201C]">
+          Unggah Berkas Baru
+        </h2>
+        <p className="mt-1 text-xs text-[#5A6B65]">
           Format PDF, JPG, PNG, atau WEBP (maks. 5 MB).
         </p>
       </div>
@@ -85,7 +87,7 @@ export function BerkasUploadFormCard({
           onChange={(e) => setJenisBerkas(e.target.value)}
         >
           {jenisBerkasOptions.map((opt) => (
-            <option key={opt} value={opt} className="text-gray-900 bg-white">
+            <option key={opt} value={opt}>
               {formatEnumLabel(opt)}
             </option>
           ))}
@@ -109,7 +111,7 @@ export function BerkasUploadFormCard({
             onChange={(e) => setNamaFile(e.target.value)}
           />
           {isJenisLainnya && (
-            <p className="text-[11px] text-amber-700 mt-1">
+            <p className="mt-1 text-[11px] text-[#8A5A00]">
               Kategori Lainnya mewajibkan Anda menuliskan nama spesifik dokumen.
             </p>
           )}

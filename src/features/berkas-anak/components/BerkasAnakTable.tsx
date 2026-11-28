@@ -2,7 +2,7 @@
 
 import { Eye, FolderOpen, Trash2 } from "lucide-react";
 import { Badge, Button } from "@/components/ui";
-import { BerkasAnakItem } from "../types/berkas-anak.types";
+import type { BerkasAnakItem } from "../types/berkas-anak.types";
 import { formatEnumLabel } from "../utils/berkas-anak.utils";
 
 interface BerkasAnakTableProps {
@@ -24,15 +24,15 @@ export function BerkasAnakTable({
     <div
       className={`${
         canManage ? "lg:col-span-2" : "lg:col-span-3"
-      } bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs`}
+      } overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm`}
     >
       {berkasList.length === 0 ? (
         <div className="p-10 text-center space-y-2">
-          <FolderOpen className="w-8 h-8 text-gray-400 mx-auto" />
-          <p className="text-sm font-semibold text-gray-700">
+          <FolderOpen className="mx-auto h-8 w-8 text-[#5A6B65]" />
+          <p className="text-sm font-semibold text-[#13201C]">
             Belum ada berkas dokumen
           </p>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs leading-relaxed text-[#5A6B65]">
             Unggah KK, Akta Kelahiran, Ijazah, KTP, atau Rapor anak pada form di
             samping.
           </p>
@@ -41,21 +41,21 @@ export function BerkasAnakTable({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-600 uppercase">
+              <tr className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold uppercase tracking-wide text-[#5A6B65]">
                 <th className="py-3 px-4">Jenis Berkas</th>
                 <th className="py-3 px-4">Nama / Keterangan</th>
                 <th className="py-3 px-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200 text-sm">
+            <tbody className="divide-y divide-[#E2E8E5] text-sm">
               {berkasList.map((item) => (
-                <tr key={item.id_berkas} className="hover:bg-gray-50/70">
+                <tr key={item.id_berkas} className="transition-colors hover:bg-[#F5F7F6]">
                   <td className="py-3 px-4">
-                    <Badge variant="slate" className="rounded-md">
+                    <Badge variant="slate">
                       {formatEnumLabel(item.jenis_berkas)}
                     </Badge>
                   </td>
-                  <td className="py-3 px-4 text-xs font-medium text-gray-900">
+                  <td className="px-4 py-3 text-xs font-medium text-[#13201C]">
                     {item.nama_file}
                   </td>
                   <td className="py-3 px-4 text-right whitespace-nowrap">
@@ -63,11 +63,11 @@ export function BerkasAnakTable({
                       <Button
                         variant="outline-blue"
                         size="sm"
-                        className="px-2.5 py-1.5"
+                        className="px-3 py-2"
                         icon={<Eye className="w-3.5 h-3.5" />}
                         onClick={() => onPreview(item)}
                       >
-                        Preview
+                        Pratinjau
                       </Button>
 
                       {canManage && (

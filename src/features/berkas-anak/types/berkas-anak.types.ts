@@ -3,7 +3,9 @@ export interface BerkasAnakItem {
   id_anak: number;
   jenis_berkas: string;
   nama_file: string;
-  file_path: string;
+  file_url: string;
+  mime_type: string;
+  uploaded_at: string;
 }
 
 export interface AnakBerkasDetail {

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlertBanner, ConfirmModal } from "@/components/ui";
-import {
+import type {
   AnakBerkasDetail,
   BerkasAnakActionResponse,
   BerkasAnakItem,
@@ -100,7 +100,7 @@ export function BerkasAnakDetailClient({
           deleteTarget && (
             <>
               Hapus dokumen{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {deleteTarget.nama_file}
               </span>{" "}
               secara permanen? File yang telah dihapus tidak dapat dipulihkan.

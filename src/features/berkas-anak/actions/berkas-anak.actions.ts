@@ -20,6 +20,8 @@ async function requireAnakUpdateRole() {
 function revalidateBerkasPaths(id_anak: number) {
   revalidatePath("/dashboard/data-anak-panti");
   revalidatePath(`/dashboard/data-anak-panti/${id_anak}`);
+  revalidatePath("/dashboard/anak");
+  revalidatePath("/dashboard/berkas-saya");
 }
 
 export async function uploadBerkasAnakAction(

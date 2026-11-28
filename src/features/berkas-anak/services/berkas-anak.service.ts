@@ -1,10 +1,14 @@
-import { mkdir, unlink, writeFile } from "fs/promises";
-import path from "path";
+import { mkdir, stat, unlink, writeFile } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
 import { JenisBerkas } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { AnakBerkasDetail, OwnBerkasSummary } from "../types/berkas-anak.types";
-
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "berkas-anak");
+import {
+  BERKAS_ANAK_STORAGE_DIR,
+  BERKAS_ANAK_STORAGE_KEY_PREFIX,
+  getBerkasAnakAccessUrl,
+  resolveBerkasAnakStorageFile,
+} from "../utils/berkas-storage.utils";
 
 const ALLOWED_MIME_TYPES = new Set([
   "application/pdf",
@@ -12,8 +16,23 @@ const ALLOWED_MIME_TYPES = new Set([
   "image/png",
   "image/webp",
 ]);
+const EXTENSION_BY_MIME_TYPE: Record<string, string> = {
+  "application/pdf": ".pdf",
+  "image/jpeg": ".jpg",
+  "image/png": ".png",
+  "image/webp": ".webp",
+};
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+function isMissingFile(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "ENOENT"
+  );
+}
 
 function formatDateIndo(dateVal: Date | string): string {
   const d = new Date(dateVal);
@@ -22,15 +41,8 @@ function formatDateIndo(dateVal: Date | string): string {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "Asia/Jakarta",
   });
-}
-
-function sanitizeFileName(raw: string): string {
-  return raw
-    .toLowerCase()
-    .replace(/[^a-z0-9.-]+/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
 }
 
 export async function getAnakWithBerkas(
@@ -67,7 +79,9 @@ export async function getAnakWithBerkas(
       id_anak: b.id_anak,
       jenis_berkas: String(b.jenis_berkas),
       nama_file: b.nama_berkas,
-      file_path: b.file_path,
+      file_url: getBerkasAnakAccessUrl(b.id_berkas),
+      mime_type: resolveBerkasAnakStorageFile(b.file_path).contentType,
+      uploaded_at: formatDateIndo(b.uploaded_at),
     })),
     alumni: anak.alumni
       ? {
@@ -110,7 +124,9 @@ export async function getOwnBerkasByUserId(
       id_anak: b.id_anak,
       jenis_berkas: String(b.jenis_berkas),
       nama_file: b.nama_berkas,
-      file_path: b.file_path,
+      file_url: getBerkasAnakAccessUrl(b.id_berkas),
+      mime_type: resolveBerkasAnakStorageFile(b.file_path).contentType,
+      uploaded_at: formatDateIndo(b.uploaded_at),
     })),
   };
 }
@@ -146,14 +162,17 @@ export async function uploadBerkasAnakRecord(params: {
     throw new Error("Ukuran file wajib antara 1 KB hingga maksimal 5 MB.");
   }
 
-  await mkdir(UPLOAD_DIR, { recursive: true });
+  const extension = EXTENSION_BY_MIME_TYPE[file.type];
+  if (!extension) {
+    throw new Error("Format file tidak didukung.");
+  }
 
-  const ext = path.extname(file.name) || ".pdf";
-  const baseName = sanitizeFileName(path.basename(file.name, ext)) || "dokumen";
-  const storedFileName = `anak-${id_anak}-${Date.now()}-${baseName}${ext.toLowerCase()}`;
-  const diskPath = path.join(UPLOAD_DIR, storedFileName);
-  const publicUrlPath = `/uploads/berkas-anak/${storedFileName}`;
+  await mkdir(BERKAS_ANAK_STORAGE_DIR, { recursive: true });
 
+  const storedFileName = `anak-${id_anak}-${Date.now()}-${randomBytes(8).toString("hex")}${extension}`;
+  const storageKey = `${BERKAS_ANAK_STORAGE_KEY_PREFIX}${storedFileName}`;
+  const { absolutePath: diskPath } =
+    resolveBerkasAnakStorageFile(storageKey);
   const buffer = Buffer.from(await file.arrayBuffer());
   await writeFile(diskPath, buffer);
 
@@ -167,7 +186,7 @@ export async function uploadBerkasAnakRecord(params: {
       id_anak,
       jenis_berkas: jenis_berkas as JenisBerkas,
       nama_berkas: displayNamaBerkas,
-      file_path: publicUrlPath,
+      file_path: storageKey,
     },
   });
 }
@@ -181,19 +200,24 @@ export async function deleteBerkasAnakRecord(id_berkas: number) {
     throw new Error("Berkas dokumen tidak ditemukan.");
   }
 
-  await prisma.berkas_anak.delete({
-    where: { id_berkas },
-  });
-
-  if (berkas.file_path.startsWith("/uploads/berkas-anak/")) {
-    const fileName = path.basename(berkas.file_path);
-    const diskPath = path.join(UPLOAD_DIR, fileName);
-    try {
-      await unlink(diskPath);
-    } catch {
-      // Abaikan jika file fisik sudah tidak ada di disk
+  const { absolutePath } = resolveBerkasAnakStorageFile(berkas.file_path);
+  let fileStat;
+  try {
+    fileStat = await stat(absolutePath);
+  } catch (error) {
+    if (isMissingFile(error)) {
+      throw new Error(
+        "File berkas tidak ditemukan di penyimpanan privat. Jalankan migrasi berkas lama sebelum menghapusnya.",
+      );
     }
+    throw error;
   }
+  if (!fileStat.isFile()) {
+    throw new Error("File berkas anak tidak valid.");
+  }
+
+  await prisma.berkas_anak.delete({ where: { id_berkas } });
+  await unlink(absolutePath);
 
   return berkas.id_anak;
 }
