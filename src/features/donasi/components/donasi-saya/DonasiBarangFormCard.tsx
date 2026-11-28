@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Package } from "lucide-react";
 import { Button, FormFileInput, FormInput, FormSelect } from "@/components/ui";
-import { KategoriBarangDonasiType } from "../../types/donasi.types";
+import type { KategoriBarangDonasiType } from "../../types/donasi.types";
 
 interface DonasiBarangFormCardProps {
   defaultNamaPengirim: string;
@@ -65,7 +65,7 @@ export function DonasiBarangFormCard({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5 p-6 sm:p-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <FormInput
           label="Nama Pengirim"
@@ -166,14 +166,14 @@ export function DonasiBarangFormCard({
         onChange={(e) => setBarangFile(e.target.files?.[0] ?? null)}
       />
 
-      <label className="flex items-center gap-2 text-xs text-gray-700 cursor-pointer">
+      <label className="flex cursor-pointer items-center gap-2 text-sm text-[#5A6B65]">
         <input
           type="checkbox"
           checked={barangForm.is_anonim}
           onChange={(e) =>
             setBarangForm({ ...barangForm, is_anonim: e.target.checked })
           }
-          className="rounded border-gray-300"
+          className="rounded border-[#E2E8E5] accent-[#1F4A3D]"
         />
         Sembunyikan nama saya pada laporan publik (tampilkan sebagai{" "}
         <strong>Hamba Allah</strong>)

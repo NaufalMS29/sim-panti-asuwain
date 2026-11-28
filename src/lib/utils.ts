@@ -17,6 +17,10 @@ export function formatTanggalIndo(date: Date | string): string {
   }).format(d);
 }
 
+export function isPdfFile(filePath: string): boolean {
+  return filePath.toLowerCase().split("?")[0].endsWith(".pdf");
+}
+
 export function generateKodeUnik(prefix: string): string {
   const now = new Date();
   const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(

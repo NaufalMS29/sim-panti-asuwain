@@ -11,10 +11,10 @@ import {
   AlertTriangle,
   Eye,
   EyeOff,
-  Loader2,
   ShieldCheck,
 } from "lucide-react";
-import { UserProfilData } from "../types/profil.types";
+import { Button } from "@/components/ui";
+import type { UserProfilData } from "../types/profil.types";
 import {
   changeOwnPasswordAction,
   updateOwnProfilAction,
@@ -106,16 +106,18 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
   };
 
   const inputClass =
-    "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm !text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600";
+    "w-full rounded-xl border border-[#E2E8E5] bg-white px-3 py-2 text-sm text-[#13201C] placeholder:text-[#5A6B65]/70 focus:border-[#1F4A3D] focus:outline-none focus:ring-2 focus:ring-[#1F4A3D]/10";
 
   const readOnlyClass =
-    "w-full px-3 py-2 border border-gray-200 rounded-lg text-sm !text-gray-600 bg-gray-50 cursor-not-allowed";
+    "w-full cursor-not-allowed rounded-xl border border-[#E2E8E5] bg-[#F5F7F6] px-3 py-2 text-sm text-[#5A6B65]";
 
   return (
-    <div className="space-y-6 max-w-5xl">
+    <div className="max-w-5xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Profil Saya</h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
+          Profil Saya
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-[#5A6B65]">
           Kelola informasi akun pribadi, kontak pemulihan, dan keamanan kata
           sandi Anda.
         </p>
@@ -123,10 +125,10 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
 
       {/* Peringatan jika masih memakai password bawaan asuwain123 */}
       {profil.is_default_password && (
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 rounded-2xl border border-[#E2C47A] bg-[#FFF4DE] p-4 text-[#8A5A00]">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#8A5A00]" />
           <div className="text-xs leading-relaxed">
-            <p className="font-bold text-sm text-amber-950">
+            <p className="text-sm font-bold text-[#13201C]">
               Anda Masih Menggunakan Password Bawaan Sistem
             </p>
             <p className="mt-0.5">
@@ -139,43 +141,43 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Kolom Kiri: Kartu Ringkasan Akun */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 space-y-5 h-fit shadow-2xs">
+        <div className="h-fit space-y-5 rounded-2xl border border-[#E2E8E5] bg-white p-6 shadow-sm">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#1F4A3D]/15 bg-[#EAF1EE] text-[#1F4A3D]">
               <UserCircle className="w-7 h-7" />
             </div>
             <div className="min-w-0">
-              <p className="font-bold text-gray-900 truncate">
+              <p className="truncate font-semibold text-[#13201C]">
                 {profil.pengurus?.nama_pengurus ||
                   profil.anak_panti?.nama_anak ||
                   profil.donatur?.nama_donatur ||
                   profil.username}
               </p>
-              <span className="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-[#1F4A3D]/15 bg-[#EAF1EE] px-2.5 py-0.5 text-xs font-semibold text-[#1F4A3D]">
                 <ShieldCheck className="w-3 h-3" />
                 {profil.role}
               </span>
             </div>
           </div>
 
-          <div className="border-t border-gray-100 pt-4 space-y-3 text-xs">
+          <div className="space-y-3 border-t border-[#E2E8E5] pt-4 text-xs">
             <div className="flex justify-between gap-2">
-              <span className="text-gray-500">Username</span>
-              <span className="font-mono font-semibold text-gray-900">
+              <span className="text-[#5A6B65]">Username</span>
+              <span className="font-mono font-semibold text-[#13201C]">
                 {profil.username}
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-gray-500">Email Terdaftar</span>
-              <span className="font-medium text-gray-900 truncate max-w-[170px]">
+              <span className="text-[#5A6B65]">Email Terdaftar</span>
+              <span className="max-w-[170px] truncate font-medium text-[#13201C]">
                 {profil.email || "Belum diatur"}
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-gray-500">Metode Login</span>
-              <span className="font-medium text-gray-900">
+              <span className="text-[#5A6B65]">Metode Login</span>
+              <span className="font-medium text-[#13201C]">
                 {[
                   profil.has_password ? "Password" : null,
                   profil.has_google ? "Google" : null,
@@ -185,8 +187,8 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-gray-500">Terdaftar Sejak</span>
-              <span className="font-medium text-gray-900">
+              <span className="text-[#5A6B65]">Terdaftar Sejak</span>
+              <span className="font-medium text-[#13201C]">
                 {profil.created_at}
               </span>
             </div>
@@ -194,24 +196,24 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
         </div>
 
         {/* Kolom Kanan: Form Biodata & Form Password */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="space-y-6 lg:col-span-2">
           {/* Card 1: Informasi Akun & Biodata */}
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 space-y-5 shadow-2xs">
-            <div className="border-b border-gray-100 pb-3">
-              <h2 className="text-base font-bold text-gray-900">
+          <div className="space-y-5 rounded-2xl border border-[#E2E8E5] bg-white p-6 shadow-sm">
+            <div className="border-b border-[#E2E8E5] pb-3">
+              <h2 className="font-editorial text-2xl font-semibold text-[#13201C]">
                 Informasi Akun & Biodata
               </h2>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="mt-0.5 text-xs text-[#5A6B65]">
                 Email digunakan untuk menerima kode OTP saat lupa password.
               </p>
             </div>
 
             {profilBanner && (
               <div
-                className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 ${
+                className={`flex items-start gap-2.5 rounded-2xl border p-3.5 text-xs ${
                   profilBanner.type === "success"
-                    ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                    : "bg-red-50 border-red-200 text-red-700"
+                    ? "border-[#1F7A4D]/20 bg-[#EAF1EE] text-[#1F7A4D]"
+                    : "border-[#B42318]/20 bg-[#FEF3F2] text-[#B42318]"
                 }`}
               >
                 {profilBanner.type === "success" ? (
@@ -226,7 +228,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
             <form onSubmit={handleProfilSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                     Username Login
                   </label>
                   {profil.role === "Admin" ? (
@@ -253,7 +255,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                     Alamat Email (Opsional)
                   </label>
                   <input
@@ -271,9 +273,9 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
               {/* Form Khusus Pengurus Panti */}
               {profil.role === "Pengurus Panti" && profil.pengurus && (
                 <>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+                  <div className="grid grid-cols-1 gap-4 border-t border-[#E2E8E5] pt-2 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                      <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                         Nama Lengkap Pengurus
                       </label>
                       <input
@@ -290,7 +292,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                      <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                         Jabatan (Ditetapkan Admin)
                       </label>
                       <input
@@ -303,7 +305,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                       Nomor Telepon / WhatsApp
                     </label>
                     <input
@@ -321,7 +323,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                       Alamat Lengkap
                     </label>
                     <textarea
@@ -342,14 +344,14 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
 
               {/* Data Read-Only Khusus Anak Panti */}
               {profil.role === "Anak Panti" && profil.anak_panti && (
-                <div className="pt-2 border-t border-gray-100 space-y-4">
-                  <p className="text-xs text-gray-500">
+                <div className="space-y-4 border-t border-[#E2E8E5] pt-2">
+                  <p className="text-xs text-[#5A6B65]">
                     Biodata kependudukan di bawah dikelola oleh pengurus panti.
                     Hubungi pengurus jika terdapat kesalahan penulisan.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                      <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                         Nama Lengkap
                       </label>
                       <input
@@ -360,7 +362,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                      <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                         NIK
                       </label>
                       <input
@@ -371,7 +373,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                      <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                         Tempat, Tanggal Lahir
                       </label>
                       <input
@@ -382,7 +384,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                      <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                         Jenis Kelamin & Status
                       </label>
                       <input
@@ -401,9 +403,9 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
               {/* Form Khusus Donatur */}
               {isDonatur && profil.donatur && (
                 <>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+                  <div className="grid grid-cols-1 gap-4 border-t border-[#E2E8E5] pt-2 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                      <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                         Nama Lengkap / Instansi Donatur
                       </label>
                       <input
@@ -420,7 +422,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                      <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                         Nomor Telepon / WhatsApp
                       </label>
                       <input
@@ -439,7 +441,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                       Alamat Domisili
                     </label>
                     <textarea
@@ -459,33 +461,31 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
               )}
 
               <div className="flex justify-end pt-2">
-                <button
+                <Button
                   type="submit"
-                  disabled={savingProfil}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold disabled:opacity-60 cursor-pointer"
+                  variant="primary"
+                  size="md"
+                  loading={savingProfil}
+                  icon={<Save className="h-4 w-4" />}
+                  className="text-xs font-semibold"
                 >
-                  {savingProfil ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Save className="w-4 h-4" />
-                  )}
                   Simpan Perubahan Profil
-                </button>
+                </Button>
               </div>
             </form>
           </div>
 
           {/* Card 2: Keamanan & Ganti Password */}
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 space-y-5 shadow-2xs">
-            <div className="flex items-center gap-2.5 border-b border-gray-100 pb-3">
-              <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center">
+          <div className="space-y-5 rounded-2xl border border-[#E2E8E5] bg-white p-6 shadow-sm">
+            <div className="flex items-center gap-2.5 border-b border-[#E2E8E5] pb-3">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#E2C47A] bg-[#FFF4DE] text-[#8A6A1F]">
                 <Lock className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-gray-900">
+                <h2 className="font-editorial text-2xl font-semibold text-[#13201C]">
                   Keamanan & Ganti Password
                 </h2>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-[#5A6B65]">
                   {profil.has_password
                     ? "Gunakan kombinasi huruf dan angka minimal 6 karakter."
                     : "Akun Anda login via Google. Anda dapat menambahkan password cadangan di bawah ini."}
@@ -495,10 +495,10 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
 
             {passwordBanner && (
               <div
-                className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 ${
+                className={`flex items-start gap-2.5 rounded-2xl border p-3.5 text-xs ${
                   passwordBanner.type === "success"
-                    ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                    : "bg-red-50 border-red-200 text-red-700"
+                    ? "border-[#1F7A4D]/20 bg-[#EAF1EE] text-[#1F7A4D]"
+                    : "border-[#B42318]/20 bg-[#FEF3F2] text-[#B42318]"
                 }`}
               >
                 {passwordBanner.type === "success" ? (
@@ -513,7 +513,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
             <form onSubmit={handlePasswordSubmit} className="space-y-4">
               {profil.has_password && (
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                     Password Saat Ini
                   </label>
                   <div className="relative">
@@ -533,7 +533,12 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                     <button
                       type="button"
                       onClick={() => setShowCurrentPw(!showCurrentPw)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 cursor-pointer"
+                      aria-label={
+                        showCurrentPw
+                          ? "Sembunyikan password saat ini"
+                          : "Tampilkan password saat ini"
+                      }
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[#5A6B65] transition-colors hover:bg-[#EAF1EE] hover:text-[#13201C]"
                     >
                       {showCurrentPw ? (
                         <EyeOff className="w-4 h-4" />
@@ -547,7 +552,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                     Password Baru
                   </label>
                   <div className="relative">
@@ -568,7 +573,12 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                     <button
                       type="button"
                       onClick={() => setShowNewPw(!showNewPw)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 cursor-pointer"
+                      aria-label={
+                        showNewPw
+                          ? "Sembunyikan password baru"
+                          : "Tampilkan password baru"
+                      }
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[#5A6B65] transition-colors hover:bg-[#EAF1EE] hover:text-[#13201C]"
                     >
                       {showNewPw ? (
                         <EyeOff className="w-4 h-4" />
@@ -580,7 +590,7 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-[#13201C]">
                     Ulangi Password Baru
                   </label>
                   <input
@@ -601,18 +611,16 @@ export function ProfilClientPage({ profil }: ProfilClientPageProps) {
               </div>
 
               <div className="flex justify-end pt-2">
-                <button
+                <Button
                   type="submit"
-                  disabled={savingPassword}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold disabled:opacity-60 cursor-pointer"
+                  variant="primary"
+                  size="md"
+                  loading={savingPassword}
+                  icon={<KeyRound className="h-4 w-4" />}
+                  className="text-xs font-semibold"
                 >
-                  {savingPassword ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <KeyRound className="w-4 h-4" />
-                  )}
                   Perbarui Password
-                </button>
+                </Button>
               </div>
             </form>
           </div>

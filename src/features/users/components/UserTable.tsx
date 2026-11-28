@@ -1,8 +1,9 @@
 "use client";
 
 import { Pencil, KeyRound, Trash2, Mail, Globe, Lock } from "lucide-react";
-import { Badge, BadgeVariant, Button, EmptyTableRow } from "@/components/ui";
-import { UserManagementItem } from "../types/users.types";
+import { Badge, Button, EmptyTableRow } from "@/components/ui";
+import type { BadgeVariant } from "@/components/ui";
+import type { UserManagementItem } from "../types/users.types";
 
 interface UserTableProps {
   users: UserManagementItem[];
@@ -30,11 +31,11 @@ export function UserTable({
   onDelete,
 }: UserTableProps) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
+    <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-600 uppercase">
+            <tr className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold uppercase tracking-wide text-[#5A6B65]">
               <th className="py-3.5 px-4">Akun & Profil</th>
               <th className="py-3.5 px-4">Role</th>
               <th className="py-3.5 px-4">Metode Autentikasi</th>
@@ -42,7 +43,7 @@ export function UserTable({
               <th className="py-3.5 px-4 text-right">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200 text-sm">
+          <tbody className="divide-y divide-[#E2E8E5] text-sm">
             {users.length === 0 ? (
               <EmptyTableRow
                 colSpan={5}
@@ -53,10 +54,10 @@ export function UserTable({
                 const isSelf =
                   currentUserId !== null && u.id_user === currentUserId;
                 return (
-                  <tr key={u.id_user} className="hover:bg-gray-50/70">
+                  <tr key={u.id_user} className="transition-colors hover:bg-[#F5F7F6]">
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-gray-900 font-mono">
+                        <span className="font-mono font-semibold text-[#13201C]">
                           {u.username}
                         </span>
                         {isSelf && (
@@ -66,12 +67,12 @@ export function UserTable({
                         )}
                       </div>
                       {u.email && (
-                        <p className="inline-flex items-center gap-1 text-xs text-gray-600 mt-0.5">
-                          <Mail className="w-3 h-3 text-gray-400" />
+                        <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-[#5A6B65]">
+                          <Mail className="h-3 w-3 text-[#5A6B65]" />
                           {u.email}
                         </p>
                       )}
-                      <p className="text-[11px] text-gray-500 mt-0.5">
+                      <p className="mt-0.5 text-[11px] text-[#5A6B65]">
                         {u.linked_name
                           ? `Profil Terkait: ${u.linked_name}`
                           : "Belum tertaut profil detail"}
@@ -105,7 +106,7 @@ export function UserTable({
                       </div>
                     </td>
 
-                    <td className="py-3.5 px-4 text-xs text-gray-600">
+                    <td className="px-4 py-3.5 text-xs text-[#5A6B65]">
                       {u.created_at}
                     </td>
 

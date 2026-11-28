@@ -1,9 +1,9 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getSidebarMenus } from "@/lib/rbac";
 import { DashboardShell } from "@/components/layout/DashboardShell";
-import { RoleName } from "@/features/auth/types/auth.types";
+import type { RoleName } from "@/features/auth/types/auth.types";
 
 export default async function DashboardLayout({
   children,

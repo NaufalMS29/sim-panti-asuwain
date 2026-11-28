@@ -19,15 +19,16 @@ export function PengurusFilterBar({
   jabatanOptions,
 }: PengurusFilterBarProps) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
+    <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#E2E8E5] bg-white p-4 md:grid-cols-12">
       <div className="relative md:col-span-8">
-        <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
         <input
           type="text"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
+          aria-label="Cari data pengurus"
           placeholder="Cari nama pengurus, jabatan, username, atau no. telepon..."
-          className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900! bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="w-full rounded-full border border-[#E2E8E5] bg-[#F5F7F6] py-2.5 pl-9 pr-4 text-sm text-[#13201C] placeholder:text-[#5A6B65] focus:border-[#1F4A3D]/40 focus:outline-none focus:ring-4 focus:ring-[#1F4A3D]/10"
         />
       </div>
 
@@ -35,15 +36,15 @@ export function PengurusFilterBar({
         <FormSelect
           value={jabatanFilter}
           onChange={(e) => onJabatanFilterChange(e.target.value)}
+          aria-label="Filter jabatan pengurus"
         >
-          <option value="semua" className="text-gray-900 bg-white">
+          <option value="semua">
             Semua Jabatan
           </option>
           {jabatanOptions.map((jabatan) => (
             <option
               key={jabatan}
               value={jabatan}
-              className="text-gray-900 bg-white"
             >
               {jabatan}
             </option>

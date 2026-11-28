@@ -10,7 +10,7 @@ import {
   Siren,
 } from "lucide-react";
 import { Button } from "@/components/ui";
-import { LogistikHabisPakaiItem } from "../../types/inventaris.types";
+import type { LogistikHabisPakaiItem } from "../../types/inventaris.types";
 import { LOW_STOCK_THRESHOLD } from "../../utils/inventaris.utils";
 
 interface LogistikStokAlertBannerProps {
@@ -42,20 +42,20 @@ export function LogistikStokAlertBanner({
   return (
     <div
       role="alert"
-      className={`rounded-2xl border p-4 shadow-2xs transition ${
+      className={`rounded-2xl border p-4 shadow-sm transition-all duration-200 ${
         hasOutOfStock
-          ? "bg-red-50/90 border-red-200 text-red-950"
-          : "bg-amber-50/90 border-amber-200 text-amber-950"
+          ? "border-[#B42318]/20 bg-[#FEF3F2] text-[#B42318]"
+          : "border-[#E2C47A] bg-[#FFF4DE] text-[#8A5A00]"
       }`}
     >
       {/* Baris Header Alert */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3">
           <div
-            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border ${
               hasOutOfStock
-                ? "bg-red-100 text-red-700 border-red-300"
-                : "bg-amber-100 text-amber-700 border-amber-300"
+                ? "border-[#B42318]/20 bg-white text-[#B42318]"
+                : "border-[#E2C47A] bg-white text-[#8A6A1F]"
             }`}
           >
             {hasOutOfStock ? (
@@ -70,8 +70,8 @@ export function LogistikStokAlertBanner({
               Peringatan Ketersediaan Stok Logistik
             </p>
             <p
-              className={`text-xs mt-0.5 ${
-                hasOutOfStock ? "text-red-800" : "text-amber-800"
+              className={`mt-0.5 text-xs ${
+                hasOutOfStock ? "text-[#B42318]" : "text-[#8A6A1F]"
               }`}
             >
               {habisItems.length > 0 && (
@@ -108,10 +108,10 @@ export function LogistikStokAlertBanner({
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition ${
+            className={`inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-2 text-xs font-semibold transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 ${
               hasOutOfStock
-                ? "bg-white/80 hover:bg-white text-red-800 border-red-200"
-                : "bg-white/80 hover:bg-white text-amber-800 border-amber-200"
+                ? "border-[#B42318]/20 bg-white text-[#B42318] hover:bg-[#FEF3F2]"
+                : "border-[#E2C47A] bg-white text-[#8A6A1F] hover:bg-[#FFF4DE]"
             }`}
           >
             {expanded ? (
@@ -130,24 +130,24 @@ export function LogistikStokAlertBanner({
 
       {/* Daftar Chip Barang Kritis */}
       {expanded && (
-        <div className="mt-3 pt-3 border-t border-black/10 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 border-t border-[#13201C]/10 pt-3">
           {habisItems.map((item) => (
             <div
               key={`habis-${item.id_logistik}`}
-              className="inline-flex items-center gap-2 bg-white border border-red-300 rounded-xl px-3 py-1.5 text-xs shadow-2xs"
+              className="inline-flex items-center gap-2 rounded-2xl border border-[#B42318]/20 bg-white px-3 py-1.5 text-xs shadow-sm"
             >
-              <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
-              <span className="font-semibold text-gray-900">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#B42318]" />
+              <span className="font-semibold text-[#13201C]">
                 {item.nama_barang}
               </span>
-              <span className="px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold text-[10px]">
+              <span className="rounded-full bg-[#FEF3F2] px-2 py-0.5 text-[10px] font-bold text-[#B42318]">
                 HABIS (0 {item.satuan})
               </span>
               {canManage && (
                 <button
                   type="button"
                   onClick={() => onQuickRestock(item.id_logistik)}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:underline ml-1 cursor-pointer"
+                  className="ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-[11px] font-bold text-[#1F4A3D] hover:bg-[#EAF1EE]"
                 >
                   <PackagePlus className="w-3 h-3" />
                   Restok
@@ -159,20 +159,20 @@ export function LogistikStokAlertBanner({
           {menipisItems.map((item) => (
             <div
               key={`menipis-${item.id_logistik}`}
-              className="inline-flex items-center gap-2 bg-white border border-amber-300 rounded-xl px-3 py-1.5 text-xs shadow-2xs"
+              className="inline-flex items-center gap-2 rounded-2xl border border-[#E2C47A] bg-white px-3 py-1.5 text-xs shadow-sm"
             >
-              <span className="w-2 h-2 rounded-full bg-amber-500" />
-              <span className="font-semibold text-gray-900">
+              <span className="h-2 w-2 rounded-full bg-[#C9A24A]" />
+              <span className="font-semibold text-[#13201C]">
                 {item.nama_barang}
               </span>
-              <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">
+              <span className="rounded-full bg-[#FFF4DE] px-2 py-0.5 text-[10px] font-bold text-[#8A6A1F]">
                 Sisa {item.stok_jumlah} {item.satuan}
               </span>
               {canManage && (
                 <button
                   type="button"
                   onClick={() => onQuickRestock(item.id_logistik)}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:underline ml-1 cursor-pointer"
+                  className="ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-[11px] font-bold text-[#1F4A3D] hover:bg-[#EAF1EE]"
                 >
                   <PackagePlus className="w-3 h-3" />
                   Restok

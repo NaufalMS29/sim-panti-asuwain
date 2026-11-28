@@ -21,19 +21,19 @@ const ALERT_STYLES: Record<
   { container: string; icon: typeof CheckCircle2 }
 > = {
   success: {
-    container: "bg-emerald-50 border-emerald-200 text-emerald-800",
+    container: "bg-[#EAF1EE] border-[#1F7A4D]/20 text-[#1F7A4D]",
     icon: CheckCircle2,
   },
   error: {
-    container: "bg-red-50 border-red-200 text-red-700",
+    container: "bg-[#FEF3F2] border-[#B42318]/20 text-[#B42318]",
     icon: AlertCircle,
   },
   warning: {
-    container: "bg-amber-50 border-amber-200 text-amber-800",
+    container: "bg-[#FFF4DE] border-[#E2C47A] text-[#8A5A00]",
     icon: AlertTriangle,
   },
   info: {
-    container: "bg-blue-50 border-blue-200 text-blue-800",
+    container: "bg-[#EAF1EE] border-[#1F4A3D]/15 text-[#1F4A3D]",
     icon: Info,
   },
 };
@@ -43,7 +43,7 @@ export function AlertBanner({ type, message, onClose }: AlertBannerProps) {
 
   return (
     <div
-      className={`p-4 rounded-xl border text-xs flex items-start justify-between gap-3 ${container}`}
+      className={`p-4 rounded-2xl border text-xs flex items-start justify-between gap-3 ${container}`}
     >
       <div className="flex items-start gap-2.5">
         <Icon className="w-4 h-4 shrink-0 mt-0.5" />

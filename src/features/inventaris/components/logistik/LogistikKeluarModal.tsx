@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { Button, FormInput, FormSelect, Modal } from "@/components/ui";
-import { LogistikKeluarFormInput } from "../../schemas/inventaris.schema";
-import { LogistikHabisPakaiItem } from "../../types/inventaris.types";
+import type { LogistikKeluarFormInput } from "../../schemas/inventaris.schema";
+import type { LogistikHabisPakaiItem } from "../../types/inventaris.types";
 
 interface LogistikKeluarModalProps {
   open: boolean;
@@ -108,7 +108,7 @@ export function LogistikKeluarModal({
           onChange={(e) => setForm({ ...form, peruntukan: e.target.value })}
         />
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
+        <div className="flex justify-end gap-2 border-t border-[#E2E8E5] pt-3">
           <Button type="button" variant="secondary" onClick={onClose}>
             Batal
           </Button>

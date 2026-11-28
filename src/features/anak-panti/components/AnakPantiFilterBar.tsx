@@ -3,7 +3,7 @@
 import { Search } from "lucide-react";
 import { FormSelect } from "@/components/ui";
 import { formatEnumLabel } from "../utils/anak-panti.utils";
-import { KepengasuhanFilterType } from "./AnakPantiStatsCards";
+import type { KepengasuhanFilterType } from "./AnakPantiStatsCards";
 
 export type BerkasFilterType = "semua" | "lengkap" | "belum_lengkap";
 
@@ -39,15 +39,16 @@ export function AnakPantiFilterBar({
   berkasLengkapCount,
 }: AnakPantiFilterBarProps) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col lg:flex-row gap-3">
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#E2E8E5] bg-white p-4 lg:flex-row">
       <div className="relative flex-1">
-        <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
         <input
           type="text"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
+          aria-label="Cari data anak panti"
           placeholder="Cari nama anak, NIK, tempat lahir, atau username..."
-          className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900! bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="w-full rounded-full border border-[#E2E8E5] bg-[#F5F7F6] py-2.5 pl-9 pr-4 text-sm text-[#13201C] placeholder:text-[#5A6B65] focus:border-[#1F4A3D]/40 focus:outline-none focus:ring-4 focus:ring-[#1F4A3D]/10"
         />
       </div>
 
@@ -59,13 +60,13 @@ export function AnakPantiFilterBar({
           }
           aria-label="Filter Status Kepengasuhan"
         >
-          <option value="semua" className="text-gray-900 bg-white">
+          <option value="semua">
             Semua Kepengasuhan
           </option>
-          <option value="aktif" className="text-gray-900 bg-white">
+          <option value="aktif">
             Anak Asuh Aktif ({aktifCount})
           </option>
-          <option value="alumni" className="text-gray-900 bg-white">
+          <option value="alumni">
             Alumni ({alumniCount})
           </option>
         </FormSelect>
@@ -77,11 +78,11 @@ export function AnakPantiFilterBar({
           onChange={(e) => onKategoriSosialFilterChange(e.target.value)}
           aria-label="Filter Kategori Sosial"
         >
-          <option value="semua" className="text-gray-900 bg-white">
+          <option value="semua">
             Semua Kategori
           </option>
           {statusAnakOptions.map((opt) => (
-            <option key={opt} value={opt} className="text-gray-900 bg-white">
+            <option key={opt} value={opt}>
               {formatEnumLabel(opt)}
             </option>
           ))}
@@ -96,13 +97,13 @@ export function AnakPantiFilterBar({
           }
           aria-label="Filter Kelengkapan Berkas"
         >
-          <option value="semua" className="text-gray-900 bg-white">
+          <option value="semua">
             Semua Status Berkas
           </option>
-          <option value="lengkap" className="text-gray-900 bg-white">
+          <option value="lengkap">
             Berkas Utama Lengkap ({berkasLengkapCount})
           </option>
-          <option value="belum_lengkap" className="text-gray-900 bg-white">
+          <option value="belum_lengkap">
             Berkas Belum Lengkap ({totalCount - berkasLengkapCount})
           </option>
         </FormSelect>

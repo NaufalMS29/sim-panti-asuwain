@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button, FormInput, FormTextarea, Modal } from "@/components/ui";
-import { PengurusActionResponse } from "../types/pengurus.types";
+import type { PengurusActionResponse } from "../types/pengurus.types";
 import { createPengurusAction } from "../actions/pengurus.actions";
 
 interface PengurusCreateModalProps {
@@ -46,7 +46,7 @@ export function PengurusCreateModal({
   return (
     <Modal open={open} title="Tambah Data Pengurus Panti" onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-800 leading-relaxed">
+        <div className="rounded-2xl border border-[#1F4A3D]/15 bg-[#EAF1EE] p-3 text-xs leading-relaxed text-[#1F4A3D]">
           Akun login dengan role <strong>Pengurus Panti</strong> akan dibuat
           otomatis menggunakan format username{" "}
           <span className="font-mono font-semibold">pgr_nama</span> dan password
@@ -88,7 +88,7 @@ export function PengurusCreateModal({
           onChange={(e) => setAlamat(e.target.value)}
         />
 
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex flex-col-reverse justify-end gap-2 pt-2 sm:flex-row">
           <Button variant="secondary" onClick={onClose}>
             Batal
           </Button>

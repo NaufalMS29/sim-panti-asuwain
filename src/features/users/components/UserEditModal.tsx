@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button, FormInput, FormSelect, Modal } from "@/components/ui";
-import {
+import type {
   RoleOption,
   UserActionResponse,
   UserManagementItem,
@@ -77,14 +77,13 @@ export function UserEditModal({
             <option
               key={r.id_role}
               value={String(r.id_role)}
-              className="text-gray-900 bg-white"
             >
               {r.nama_role}
             </option>
           ))}
         </FormSelect>
 
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex flex-col-reverse justify-end gap-2 pt-2 sm:flex-row">
           <Button variant="secondary" onClick={onClose}>
             Batal
           </Button>

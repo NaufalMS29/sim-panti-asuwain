@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
+import { useEffect } from "react";
+import type React from "react";
 import { X } from "lucide-react";
 
 type ModalMaxWidth = "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl";
@@ -48,21 +49,23 @@ export function Modal({
   return (
     <div
       onClick={closeOnBackdrop ? onClose : undefined}
-      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#0E1F1A]/60 backdrop-blur-2xs flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`bg-white rounded-2xl border border-gray-200 w-full ${MAX_WIDTH_CLASSES[maxWidth]} p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto`}
+        className={`bg-white rounded-3xl border border-[#E2E8E5] w-full ${MAX_WIDTH_CLASSES[maxWidth]} p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto`}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-gray-100 pb-3">
-          <h2 className="text-lg font-bold text-gray-900 truncate">{title}</h2>
+        <div className="flex items-center justify-between gap-3 border-b border-[#E2E8E5] pb-3">
+          <h2 className="font-editorial text-xl font-semibold text-[#13201C] truncate">
+            {title}
+          </h2>
           <div className="flex items-center gap-2 shrink-0">
             {headerActions}
             <button
               type="button"
               onClick={onClose}
               aria-label="Tutup dialog"
-              className="p-1 rounded-lg text-gray-500 hover:text-gray-800 hover:bg-gray-100 cursor-pointer"
+              className="p-1.5 rounded-full text-[#5A6B65] hover:text-[#13201C] hover:bg-[#F5F7F6] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

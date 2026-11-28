@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { FormTextarea } from "@/components/ui/FormTextarea";
 import { AlertBanner } from "@/components/ui/AlertBanner";
 import { verifyKunjunganAction } from "../../actions/kunjungan.actions";
-import { JadwalKunjunganDTO } from "../../types/kunjungan.types";
+import type { JadwalKunjunganDTO } from "../../types/kunjungan.types";
 
 interface KunjunganVerifyModalProps {
   item: JadwalKunjunganDTO | null;
@@ -66,9 +66,9 @@ export function KunjunganVerifyModal({
       onClose={isPending ? () => {} : onClose}
     >
       <div className="space-y-4">
-        <div className="space-y-2 rounded-xl border border-gray-200 bg-gray-50 p-4 text-xs text-gray-700">
+        <div className="space-y-2 rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6] p-4 text-sm text-[#5A6B65]">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-gray-900">
+            <span className="font-semibold text-[#13201C]">
               {item.nama_pengunjung}
             </span>
             <Badge
@@ -80,36 +80,40 @@ export function KunjunganVerifyModal({
                     : "amber"
               }
             >
-              {item.status_kunjungan.toUpperCase()}
+              {item.status_kunjungan === "pending"
+                ? "MENUNGGU VERIFIKASI"
+                : item.status_kunjungan === "disetujui"
+                  ? "DISETUJUI"
+                  : "DITOLAK"}
             </Badge>
           </div>
           <p>
-            <span className="text-gray-500">Instansi:</span>{" "}
+            <span className="text-[#5A6B65]">Instansi:</span>{" "}
             {item.instansi_organisasi || "Perorangan / Keluarga"}
           </p>
           <p>
-            <span className="text-gray-500">Kontak:</span>{" "}
+            <span className="text-[#5A6B65]">Kontak:</span>{" "}
             {item.email_pengunjung} &bull; {item.no_telepon}
           </p>
           <p>
-            <span className="text-gray-500">Jadwal:</span>{" "}
-            <strong className="text-gray-900">
+            <span className="text-[#5A6B65]">Jadwal:</span>{" "}
+            <strong className="text-[#13201C]">
               {item.tanggal_rencana} pukul {item.jam_rencana} WIB
             </strong>{" "}
             ({item.jumlah_rombongan} orang)
           </p>
-          <div className="border-t border-gray-200 pt-2">
-            <span className="block font-semibold text-gray-600">
+          <div className="border-t border-[#E2E8E5] pt-2">
+            <span className="block font-semibold text-[#13201C]">
               Tujuan Kunjungan:
             </span>
-            <p className="mt-0.5 leading-relaxed text-gray-800">
+            <p className="mt-0.5 leading-relaxed text-[#5A6B65]">
               {item.tujuan_kunjungan}
             </p>
           </div>
         </div>
 
         <FormTextarea
-          label="Catatan / Arahan Pengurus (Dikirim Otomatis ke Email Pengunjung)"
+          label="Catatan / Arahan Pengurus (dikirim otomatis ke email pengunjung)"
           rows={3}
           value={catatan}
           onChange={(e) => setCatatan(e.target.value)}
@@ -126,7 +130,7 @@ export function KunjunganVerifyModal({
           />
         )}
 
-        <div className="flex flex-wrap justify-end gap-2 border-t border-gray-100 pt-3">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-[#E2E8E5] pt-3">
           <Button variant="secondary" disabled={isPending} onClick={onClose}>
             Tutup
           </Button>
@@ -146,7 +150,7 @@ export function KunjunganVerifyModal({
             disabled={isPending}
             onClick={() => handleDecision("disetujui")}
           >
-            Setujui & Kirim E-Tiket
+            Setujui & kirim e-tiket
           </Button>
         </div>
       </div>

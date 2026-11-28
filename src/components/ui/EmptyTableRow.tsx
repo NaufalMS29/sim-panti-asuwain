@@ -11,9 +11,12 @@ export function EmptyTableRow({
 }: EmptyTableRowProps) {
   return (
     <tr>
-      <td colSpan={colSpan} className="py-10 text-center text-gray-500 text-sm">
+      <td
+        colSpan={colSpan}
+        className="py-10 text-center text-[#5A6B65] text-sm"
+      >
         <div className="flex flex-col items-center justify-center gap-2">
-          <Inbox className="w-6 h-6 text-gray-400" />
+          <Inbox className="w-6 h-6 text-[#5A6B65]/60" />
           <span>{message}</span>
         </div>
       </td>

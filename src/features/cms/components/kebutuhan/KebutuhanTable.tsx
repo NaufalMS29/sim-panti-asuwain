@@ -4,7 +4,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyTableRow } from "@/components/ui/EmptyTableRow";
-import { CmsKebutuhanDTO } from "../../types/cms.types";
+import type { CmsKebutuhanDTO } from "../../types/cms.types";
 import { formatEnumLabel } from "../../utils/format";
 
 interface KebutuhanTableProps {
@@ -19,10 +19,10 @@ export function KebutuhanTable({
   onDelete,
 }: KebutuhanTableProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xs">
+    <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-600 uppercase">
+          <thead className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold tracking-wide text-[#5A6B65] uppercase">
             <tr>
               <th className="px-4 py-3.5">Nama Kebutuhan</th>
               <th className="px-4 py-3.5">Jenis</th>
@@ -32,7 +32,7 @@ export function KebutuhanTable({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-[#E2E8E5]">
             {items.length === 0 ? (
               <EmptyTableRow
                 colSpan={5}
@@ -50,8 +50,8 @@ export function KebutuhanTable({
                 const isFulfilled = item.status === "terpenuhi";
 
                 return (
-                  <tr key={item.id_kebutuhan} className="hover:bg-gray-50/80">
-                    <td className="px-4 py-3.5 font-semibold text-gray-900">
+                  <tr key={item.id_kebutuhan} className="transition-colors hover:bg-[#F5F7F6]">
+                    <td className="px-4 py-3.5 font-semibold text-[#13201C]">
                       {item.nama_kebutuhan}
                     </td>
                     <td className="px-4 py-3.5">
@@ -60,7 +60,7 @@ export function KebutuhanTable({
                       </Badge>
                     </td>
                     <td className="w-64 px-4 py-3.5">
-                      <div className="flex justify-between text-xs text-gray-700">
+                      <div className="flex justify-between text-xs text-[#5A6B65]">
                         <span>
                           {item.jumlah_terkumpul.toLocaleString("id-ID")} /{" "}
                           {item.target_jumlah.toLocaleString("id-ID")}{" "}
@@ -68,10 +68,10 @@ export function KebutuhanTable({
                         </span>
                         <span className="font-semibold">{percent}%</span>
                       </div>
-                      <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-gray-100">
+                      <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#E2E8E5]">
                         <div
                           className={`h-full rounded-full ${
-                            isFulfilled ? "bg-emerald-600" : "bg-blue-700"
+                            isFulfilled ? "bg-[#1F7A4D]" : "bg-[#1F4A3D]"
                           }`}
                           style={{ width: `${percent}%` }}
                         />

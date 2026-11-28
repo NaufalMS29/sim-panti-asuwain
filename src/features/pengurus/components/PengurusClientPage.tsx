@@ -3,7 +3,10 @@
 import { useMemo, useState } from "react";
 import { UserPlus } from "lucide-react";
 import { AlertBanner, Button, ConfirmModal } from "@/components/ui";
-import { PengurusActionResponse, PengurusItem } from "../types/pengurus.types";
+import type {
+  PengurusActionResponse,
+  PengurusItem,
+} from "../types/pengurus.types";
 import {
   deletePengurusAction,
   resetPengurusPasswordAction,
@@ -15,12 +18,14 @@ import { PengurusEditModal } from "./PengurusEditModal";
 
 interface PengurusClientPageProps {
   initialPengurus: PengurusItem[];
-  canResetPassword?: boolean;
+  canManage: boolean;
+  canResetPassword: boolean;
 }
 
 export function PengurusClientPage({
   initialPengurus,
-  canResetPassword = false,
+  canManage,
+  canResetPassword,
 }: PengurusClientPageProps) {
   const [search, setSearch] = useState("");
   const [jabatanFilter, setJabatanFilter] = useState("semua");
@@ -87,23 +92,26 @@ export function PengurusClientPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
             Data Pengurus Panti
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Kelola profil pengurus, jabatan, kontak, serta akun login staf
-            panti.
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
+            {canManage
+              ? "Kelola profil pengurus, jabatan, kontak, serta akun login staf panti."
+              : "Lihat profil pengurus, jabatan, kontak, serta akun login staf panti."}
           </p>
         </div>
 
-        <Button
-          variant="primary"
-          size="md"
-          icon={<UserPlus className="w-4 h-4" />}
-          onClick={() => setCreateOpen(true)}
-        >
-          Tambah Pengurus
-        </Button>
+        {canManage && (
+          <Button
+            variant="primary"
+            size="md"
+            icon={<UserPlus className="w-4 h-4" />}
+            onClick={() => setCreateOpen(true)}
+          >
+            Tambah Pengurus
+          </Button>
+        )}
       </div>
 
       {banner && (
@@ -125,78 +133,87 @@ export function PengurusClientPage({
       <PengurusTable
         pengurusList={filteredPengurus}
         loading={loading}
+        canManage={canManage}
         canResetPassword={canResetPassword}
         onEdit={setEditTarget}
         onResetPassword={setResetTarget}
         onDelete={setDeleteTarget}
       />
 
-      <PengurusCreateModal
-        open={createOpen}
-        onClose={() => setCreateOpen(false)}
-        onResult={handleActionResult}
-      />
+      {canManage && (
+        <>
+          <PengurusCreateModal
+            open={createOpen}
+            onClose={() => setCreateOpen(false)}
+            onResult={handleActionResult}
+          />
 
-      <PengurusEditModal
-        key={editTarget?.id_pengurus ?? "closed"}
-        pengurus={editTarget}
-        onClose={() => setEditTarget(null)}
-        onResult={handleActionResult}
-      />
+          <PengurusEditModal
+            key={editTarget?.id_pengurus ?? "closed"}
+            pengurus={editTarget}
+            onClose={() => setEditTarget(null)}
+            onResult={handleActionResult}
+          />
+        </>
+      )}
 
-      <ConfirmModal
-        open={Boolean(resetTarget)}
-        title="Reset Password Pengurus"
-        variant="primary"
-        confirmLabel="Ya, Reset Password"
-        loading={loading}
-        onClose={() => setResetTarget(null)}
-        onConfirm={handleConfirmResetPassword}
-        description={
-          resetTarget && (
-            <>
-              Reset password akun{" "}
-              <span className="font-semibold font-mono text-gray-900">
-                {resetTarget.username}
-              </span>{" "}
-              milik{" "}
-              <span className="font-semibold text-gray-900">
-                {resetTarget.nama_pengurus}
-              </span>{" "}
-              kembali ke password default{" "}
-              <span className="font-semibold font-mono text-blue-700">
-                asuwain123
-              </span>
-              ?
-            </>
-          )
-        }
-      />
+      {canResetPassword && (
+        <ConfirmModal
+          open={Boolean(resetTarget)}
+          title="Reset Password Pengurus"
+          variant="primary"
+          confirmLabel="Ya, Reset Password"
+          loading={loading}
+          onClose={() => setResetTarget(null)}
+          onConfirm={handleConfirmResetPassword}
+          description={
+            resetTarget && (
+              <>
+                Reset password akun{" "}
+                <span className="font-mono font-semibold text-[#13201C]">
+                  {resetTarget.username}
+                </span>{" "}
+                milik{" "}
+                <span className="font-semibold text-[#13201C]">
+                  {resetTarget.nama_pengurus}
+                </span>{" "}
+                kembali ke password default{" "}
+                <span className="font-mono font-semibold text-[#1F4A3D]">
+                  asuwain123
+                </span>
+                ?
+              </>
+            )
+          }
+        />
+      )}
 
-      <ConfirmModal
-        open={Boolean(deleteTarget)}
-        title="Hapus Data Pengurus"
-        variant="danger"
-        confirmLabel="Ya, Hapus Pengurus"
-        loading={loading}
-        onClose={() => setDeleteTarget(null)}
-        onConfirm={handleConfirmDelete}
-        description={
-          deleteTarget && (
-            <>
-              Menghapus{" "}
-              <span className="font-semibold text-gray-900">
-                {deleteTarget.nama_pengurus}
-              </span>{" "}
-              akan menghapus permanen profil pengurus beserta akun login{" "}
-              <span className="font-semibold font-mono text-gray-900">
-                {deleteTarget.username}
-              </span>
-              . Lanjutkan?
-            </>
-          )
-        }
-      />
+      {canManage && (
+        <ConfirmModal
+          open={Boolean(deleteTarget)}
+          title="Hapus Data Pengurus"
+          variant="danger"
+          confirmLabel="Ya, Hapus Pengurus"
+          loading={loading}
+          onClose={() => setDeleteTarget(null)}
+          onConfirm={handleConfirmDelete}
+          description={
+            deleteTarget && (
+              <>
+                Menghapus{" "}
+                <span className="font-semibold text-[#13201C]">
+                  {deleteTarget.nama_pengurus}
+                </span>{" "}
+                akan menghapus permanen profil pengurus beserta akun login{" "}
+                <span className="font-mono font-semibold text-[#13201C]">
+                  {deleteTarget.username}
+                </span>
+                . Lanjutkan?
+              </>
+            )
+          }
+        />
+      )}
     </div>
   );
 }

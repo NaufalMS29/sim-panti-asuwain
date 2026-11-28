@@ -3,7 +3,7 @@
 import { useTransition } from "react";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { deleteCmsKebutuhanAction } from "../../actions/kebutuhan.actions";
-import { CmsKebutuhanDTO } from "../../types/cms.types";
+import type { CmsKebutuhanDTO } from "../../types/cms.types";
 
 interface KebutuhanDeleteModalProps {
   item: CmsKebutuhanDTO | null;

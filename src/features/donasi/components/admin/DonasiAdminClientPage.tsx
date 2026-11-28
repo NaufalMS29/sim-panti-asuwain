@@ -3,13 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { DonasiAdminTable } from "./DonasiAdminTable";
-import { Button, ConfirmModal } from "@/components/ui";
+import { AlertBanner, Button, ConfirmModal } from "@/components/ui";
 import { DonasiAdminStatsCards } from "./DonasiAdminStatsCards";
 import { DonasiOfflineFormModal } from "./DonasiOfflineFormModal";
 import { exportDonasiTransactionsCsv } from "../../utils/donasi.utils";
 import { DonasiInspectVerifyModal } from "./DonasiInspectVerifyModal";
-import { DonasiTransactionItem, DonaturItem } from "../../types/donasi.types";
-import { AlertCircle, CheckCircle2, Download, Plus, Users } from "lucide-react";
+import type {
+  DonasiTransactionItem,
+  DonaturItem,
+} from "../../types/donasi.types";
+import { Download, Plus, Users } from "lucide-react";
 import {
   verifyDonasiAction,
   submitDonasiUangAction,
@@ -18,8 +21,8 @@ import {
 } from "../../actions/donasi.actions";
 import {
   DonasiAdminFilterBar,
-  DonasiJenisFilter,
-  DonasiStatusFilter,
+  type DonasiJenisFilter,
+  type DonasiStatusFilter,
 } from "./DonasiAdminFilterBar";
 
 interface DonasiAdminClientPageProps {
@@ -165,13 +168,13 @@ export function DonasiAdminClientPage({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="max-w-7xl space-y-7">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
             Transaksi & Verifikasi Donasi
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
             Periksa bukti pembayaran masuk, verifikasi donasi barang, dan catat
             penerimaan donasi langsung.
           </p>
@@ -180,9 +183,9 @@ export function DonasiAdminClientPage({
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/dashboard/data-donatur"
-            className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 text-sm font-medium px-4 py-2.5 rounded-xl transition"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E2E8E5] bg-white px-4 py-2.5 text-sm font-medium text-[#13201C] transition-all duration-200 hover:bg-[#F5F7F6] active:scale-[0.99]"
           >
-            <Users className="w-4 h-4 text-blue-700" />
+            <Users className="w-4 h-4 text-[#1F4A3D]" />
             Data Donatur
           </Link>
 
@@ -190,7 +193,7 @@ export function DonasiAdminClientPage({
             type="button"
             variant="secondary"
             size="md"
-            icon={<Download className="w-4 h-4 text-emerald-700" />}
+            icon={<Download className="w-4 h-4 text-[#1F4A3D]" />}
             onClick={() => exportDonasiTransactionsCsv(filteredTransactions)}
             disabled={filteredTransactions.length === 0}
           >
@@ -224,20 +227,7 @@ export function DonasiAdminClientPage({
       />
 
       {banner && (
-        <div
-          className={`p-4 rounded-xl border text-xs flex items-start gap-2.5 ${
-            banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-red-50 border-red-200 text-red-700"
-          }`}
-        >
-          {banner.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-          ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-          )}
-          <span className="leading-relaxed">{banner.text}</span>
-        </div>
+        <AlertBanner type={banner.type} message={banner.text} />
       )}
 
       <DonasiAdminFilterBar
@@ -290,11 +280,11 @@ export function DonasiAdminClientPage({
           deleteTarget && (
             <>
               Hapus transaksi donasi dengan kode{" "}
-              <span className="font-mono font-bold text-blue-700">
+              <span className="font-mono font-bold text-[#1F4A3D]">
                 {deleteTarget.kode_donasi}
               </span>{" "}
               dari pengirim{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {deleteTarget.nama_pengirim}
               </span>{" "}
               secara permanen? Tindakan ini tidak dapat dibatalkan.

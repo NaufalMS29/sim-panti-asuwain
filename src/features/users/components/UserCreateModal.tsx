@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button, FormInput, FormSelect, Modal } from "@/components/ui";
-import { RoleOption, UserActionResponse } from "../types/users.types";
+import type { RoleOption, UserActionResponse } from "../types/users.types";
 import { createUserAction } from "../actions/users.actions";
 
 interface UserCreateModalProps {
@@ -57,7 +57,6 @@ export function UserCreateModal({
             <option
               key={r.id_role}
               value={String(r.id_role)}
-              className="text-gray-900 bg-white"
             >
               {r.nama_role}
             </option>
@@ -91,7 +90,7 @@ export function UserCreateModal({
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex flex-col-reverse justify-end gap-2 pt-2 sm:flex-row">
           <Button variant="secondary" onClick={onClose}>
             Batal
           </Button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { JadwalKunjunganDTO } from "../../types/kunjungan.types";
+import type { JadwalKunjunganDTO } from "../../types/kunjungan.types";
 import { KunjunganStatsCards } from "./KunjunganStatsCards";
 import {
   KunjunganFilterBar,
@@ -65,18 +65,18 @@ export function KunjunganClientPage({ initialData }: KunjunganClientPageProps) {
   }, [initialData, activeStatus, searchQuery]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
           Jadwal Kunjungan Tamu
         </h1>
-        <p className="mt-1 text-sm text-gray-500">
-          Kelola antrian permohonan kunjungan dan kirim e-tiket konfirmasi ke
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
+          Kelola antrean permohonan kunjungan dan kirim e-tiket konfirmasi ke
           email pengunjung.
         </p>
       </div>
 
-      <KunjunganStatsCards data={initialData} />
+      <KunjunganStatsCards counts={counts} />
 
       <KunjunganFilterBar
         activeStatus={activeStatus}

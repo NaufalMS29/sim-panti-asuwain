@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AlertCircle, ArrowLeft, CheckCircle2, Plus } from "lucide-react";
-import { Button, ConfirmModal } from "@/components/ui";
-import { DonaturFormInput } from "../../schemas/donasi.schema";
-import { DonaturItem } from "../../types/donasi.types";
+import { ArrowLeft, Plus } from "lucide-react";
+import { AlertBanner, Button, ConfirmModal } from "@/components/ui";
+import type { DonaturFormInput } from "../../schemas/donasi.schema";
+import type { DonaturItem } from "../../types/donasi.types";
 import {
   createDonaturAction,
   deleteDonaturAction,
@@ -98,20 +98,22 @@ export function DonaturClientPage({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div className="space-y-2">
         <Link
           href="/dashboard/donasi"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 hover:text-blue-700"
+          className="inline-flex items-center gap-1.5 rounded-full text-xs font-semibold text-[#5A6B65] transition-colors hover:text-[#1F4A3D]"
         >
           <ArrowLeft className="w-4 h-4" />
           Kembali ke Transaksi Donasi
         </Link>
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Data Donatur</h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
+              Data Donatur
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-[#5A6B65]">
               Kelola profil donatur tetap maupun tidak tetap beserta frekuensi
               dan rekap kontribusinya.
             </p>
@@ -131,20 +133,7 @@ export function DonaturClientPage({
       </div>
 
       {banner && (
-        <div
-          className={`p-4 rounded-xl border text-xs flex items-start gap-2.5 ${
-            banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-red-50 border-red-200 text-red-700"
-          }`}
-        >
-          {banner.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-          ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-          )}
-          <span>{banner.text}</span>
-        </div>
+        <AlertBanner type={banner.type} message={banner.text} />
       )}
 
       <DonaturFilterBar
@@ -185,7 +174,7 @@ export function DonaturClientPage({
           deleteTarget && (
             <>
               Hapus data donatur{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {deleteTarget.nama_donatur}
               </span>
               ? Riwayat donasi sebelumnya akan tetap tersimpan aman tanpa tautan

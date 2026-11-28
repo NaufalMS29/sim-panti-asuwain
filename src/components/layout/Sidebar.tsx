@@ -20,8 +20,8 @@ import {
   FileText,
   Scale,
 } from "lucide-react";
-import { NavMenuItem, SidebarIconKey } from "@/lib/rbac";
-import { RoleName } from "@/features/auth/types/auth.types";
+import type { NavMenuItem, SidebarIconKey } from "@/lib/rbac";
+import type { RoleName } from "@/features/auth/types/auth.types";
 
 const ICON_MAP: Record<
   SidebarIconKey,
@@ -60,26 +60,26 @@ export function Sidebar({ menus, role, isOpen, onClose }: SidebarProps) {
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-30 bg-black/40 lg:hidden"
+          className="fixed inset-0 z-30 bg-[#0E1F1A]/60 lg:hidden"
         />
       )}
 
       <aside
-        className={`fixed top-0 left-0 z-40 h-screen w-64 bg-white border-r border-gray-200 flex flex-col transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed top-0 left-0 z-40 h-screen w-64 bg-[radial-gradient(ellipse_at_top,_#2B5E4E_0%,_#0E1F1A_48%)] text-white border-r border-white/10 flex flex-col transition-transform duration-200 lg:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Header Brand Panti */}
-        <div className="h-16 px-5 border-b border-gray-200 flex items-center justify-between">
+        <div className="h-16 px-5 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-2xl bg-[#1F4A3D] text-white flex items-center justify-center shrink-0">
               <Building2 className="w-5 h-5" />
             </div>
             <div className="leading-tight">
-              <p className="text-sm font-bold text-gray-900">
+              <p className="font-editorial text-lg font-semibold text-white">
                 SIM Panti Asuhan
               </p>
-              <p className="text-[11px] font-medium text-blue-700">
+              <p className="text-[11px] font-medium text-[#E2C47A]">
                 Asuwain Timor
               </p>
             </div>
@@ -89,18 +89,18 @@ export function Sidebar({ menus, role, isOpen, onClose }: SidebarProps) {
             type="button"
             onClick={onClose}
             aria-label="Tutup menu"
-            className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 lg:hidden cursor-pointer"
+            className="p-1.5 rounded-full text-white/70 hover:bg-white/10 hover:text-white lg:hidden cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Badge Peran Aktif */}
-        <div className="px-4 py-3 border-b border-gray-100 bg-gray-50/70">
-          <p className="text-[10px] uppercase tracking-wider font-semibold text-gray-400">
+        <div className="px-4 py-3 border-b border-white/10 bg-[#0E1F1A]/35">
+          <p className="text-[10px] uppercase tracking-wider font-semibold text-white/55">
             Hak Akses Aktif
           </p>
-          <span className="mt-1 inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="mt-1 inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-[#C9A24A]/15 text-[#E2C47A] border border-[#C9A24A]/35">
             {role}
           </span>
         </div>
@@ -119,13 +119,13 @@ export function Sidebar({ menus, role, isOpen, onClose }: SidebarProps) {
                 onClick={onClose}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
                   isActive
-                    ? "bg-blue-700 text-white shadow-xs"
-                    : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                    ? "bg-[#1F4A3D] text-white shadow-sm"
+                    : "text-white/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? "text-white" : "text-gray-500"
+                    isActive ? "text-[#E2C47A]" : "text-white/55"
                   }`}
                 />
                 <span className="truncate">{item.label}</span>
@@ -135,7 +135,7 @@ export function Sidebar({ menus, role, isOpen, onClose }: SidebarProps) {
         </nav>
 
         {/* Footer Sidebar */}
-        <div className="p-4 border-t border-gray-200 text-[11px] text-gray-400 text-center">
+        <div className="p-4 border-t border-white/10 text-[11px] text-white/50 text-center">
           &copy; 2026 Panti Asuhan Asuwain Timor
         </div>
       </aside>

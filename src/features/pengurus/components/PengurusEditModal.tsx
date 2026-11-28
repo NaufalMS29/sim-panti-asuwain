@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { Button, FormInput, FormTextarea, Modal } from "@/components/ui";
-import { PengurusActionResponse, PengurusItem } from "../types/pengurus.types";
+import type {
+  PengurusActionResponse,
+  PengurusItem,
+} from "../types/pengurus.types";
 import { updatePengurusAction } from "../actions/pengurus.actions";
 
 interface PengurusEditModalProps {
@@ -81,7 +84,7 @@ export function PengurusEditModal({
           onChange={(e) => setAlamat(e.target.value)}
         />
 
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex flex-col-reverse justify-end gap-2 pt-2 sm:flex-row">
           <Button variant="secondary" onClick={onClose}>
             Batal
           </Button>

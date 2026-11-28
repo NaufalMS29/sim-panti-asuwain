@@ -9,7 +9,7 @@ import { FormInput } from "@/components/ui/FormInput";
 import { FormSelect } from "@/components/ui/FormSelect";
 import { AlertBanner } from "@/components/ui/AlertBanner";
 import { saveCmsKebutuhanAction } from "../../actions/kebutuhan.actions";
-import { CmsKebutuhanDTO } from "../../types/cms.types";
+import type { CmsKebutuhanDTO } from "../../types/cms.types";
 import { formatEnumLabel } from "../../utils/format";
 
 interface KebutuhanFormModalProps {
@@ -155,7 +155,7 @@ export function KebutuhanFormModal({
           ))}
         </FormSelect>
 
-        <div className="flex justify-end gap-2 border-t border-gray-100 pt-3">
+        <div className="flex flex-col-reverse justify-end gap-2 border-t border-[#E2E8E5] pt-3 sm:flex-row">
           <Button variant="secondary" disabled={isPending} onClick={onClose}>
             Batal
           </Button>

@@ -2,7 +2,7 @@
 
 import { Search } from "lucide-react";
 import { FormSelect } from "@/components/ui";
-import { RoleOption } from "../types/users.types";
+import type { RoleOption } from "../types/users.types";
 
 interface UserFilterBarProps {
   search: string;
@@ -24,15 +24,16 @@ export function UserFilterBar({
   roles,
 }: UserFilterBarProps) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
+    <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#E2E8E5] bg-white p-4 md:grid-cols-12">
       <div className="relative md:col-span-6">
-        <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
         <input
           type="text"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
+          aria-label="Cari akun pengguna"
           placeholder="Cari username, email, atau nama profil..."
-          className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900! bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="w-full rounded-full border border-[#E2E8E5] bg-[#F5F7F6] py-2.5 pl-9 pr-4 text-sm text-[#13201C] placeholder:text-[#5A6B65] focus:border-[#1F4A3D]/40 focus:outline-none focus:ring-4 focus:ring-[#1F4A3D]/10"
         />
       </div>
 
@@ -40,16 +41,11 @@ export function UserFilterBar({
         <FormSelect
           value={roleFilter}
           onChange={(e) => onRoleFilterChange(e.target.value)}
+          aria-label="Filter role pengguna"
         >
-          <option value="semua" className="text-gray-900 bg-white">
-            Semua Role
-          </option>
+          <option value="semua">Semua Role</option>
           {roles.map((r) => (
-            <option
-              key={r.id_role}
-              value={String(r.id_role)}
-              className="text-gray-900 bg-white"
-            >
+            <option key={r.id_role} value={String(r.id_role)}>
               {r.nama_role}
             </option>
           ))}
@@ -62,16 +58,11 @@ export function UserFilterBar({
           onChange={(e) =>
             onAuthFilterChange(e.target.value as "semua" | "google" | "lokal")
           }
+          aria-label="Filter metode login"
         >
-          <option value="semua" className="text-gray-900 bg-white">
-            Semua Metode Login
-          </option>
-          <option value="lokal" className="text-gray-900 bg-white">
-            Username / Password
-          </option>
-          <option value="google" className="text-gray-900 bg-white">
-            Tertaut Google OAuth
-          </option>
+          <option value="semua">Semua Metode Login</option>
+          <option value="lokal">Username / Password</option>
+          <option value="google">Tertaut Google OAuth</option>
         </FormSelect>
       </div>
     </div>

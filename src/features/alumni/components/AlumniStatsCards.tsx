@@ -1,7 +1,7 @@
 "use client";
 
 import { Briefcase, Calendar, GraduationCap } from "lucide-react";
-import { AktivitasFilterType } from "./AlumniFilterBar";
+import type { AktivitasFilterType } from "./AlumniFilterBar";
 
 interface AlumniStatsCardsProps {
   totalCount: number;
@@ -31,22 +31,22 @@ export function AlumniStatsCards({
     latestCohortYear !== null && tahunFilter === String(latestCohortYear);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       <button
         type="button"
         onClick={onResetAll}
-        className={`text-left bg-white border rounded-2xl p-5 flex items-center gap-4 transition cursor-pointer shadow-2xs ${
+        className={`flex cursor-pointer items-center gap-4 rounded-2xl border bg-white p-5 text-left shadow-sm transition-all duration-200 hover:shadow-md active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 ${
           isAllActive
-            ? "border-purple-600 ring-2 ring-purple-100"
-            : "border-gray-200 hover:border-gray-300"
+            ? "border-[#C9A24A] ring-2 ring-[#C9A24A]/15"
+            : "border-[#E2E8E5] hover:border-[#C9A24A]/60"
         }`}
       >
-        <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 flex items-center justify-center shrink-0">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#C9A24A]/30 bg-[#FBF6E8] text-[#8A6A1F]">
           <GraduationCap className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-xs font-medium text-gray-500">Total Alumni</p>
-          <p className="text-xl font-bold text-gray-900 mt-0.5">
+          <p className="text-xs font-medium text-[#5A6B65]">Total Alumni</p>
+          <p className="mt-0.5 font-editorial text-2xl font-semibold text-[#13201C]">
             {totalCount} Lulusan
           </p>
         </div>
@@ -57,20 +57,20 @@ export function AlumniStatsCards({
         onClick={() =>
           onSelectAktivitas(aktivitasFilter === "terdata" ? "semua" : "terdata")
         }
-        className={`text-left bg-white border rounded-2xl p-5 flex items-center gap-4 transition cursor-pointer shadow-2xs ${
+        className={`flex cursor-pointer items-center gap-4 rounded-2xl border bg-white p-5 text-left shadow-sm transition-all duration-200 hover:shadow-md active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 ${
           aktivitasFilter === "terdata"
-            ? "border-emerald-600 ring-2 ring-emerald-100"
-            : "border-gray-200 hover:border-gray-300"
+            ? "border-[#1F7A4D] ring-2 ring-[#1F7A4D]/10"
+            : "border-[#E2E8E5] hover:border-[#1F7A4D]/30"
         }`}
       >
-        <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#1F7A4D]/20 bg-[#EAF1EE] text-[#1F7A4D]">
           <Briefcase className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-xs font-medium text-gray-500">
+          <p className="text-xs font-medium text-[#5A6B65]">
             Pekerjaan / Kuliah Terdata
           </p>
-          <p className="text-xl font-bold text-gray-900 mt-0.5">
+          <p className="mt-0.5 font-editorial text-2xl font-semibold text-[#13201C]">
             {aktivitasTerdataCount} Orang
           </p>
         </div>
@@ -85,22 +85,22 @@ export function AlumniStatsCards({
             isLatestCohortActive ? "semua" : String(latestCohortYear),
           );
         }}
-        className={`text-left bg-white border rounded-2xl p-5 flex items-center gap-4 transition shadow-2xs disabled:cursor-default ${
+        className={`flex items-center gap-4 rounded-2xl border bg-white p-5 text-left shadow-sm transition-all duration-200 hover:shadow-md active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 disabled:cursor-default disabled:hover:shadow-sm disabled:active:scale-100 ${
           isLatestCohortActive
-            ? "border-blue-600 ring-2 ring-blue-100 cursor-pointer"
-            : "border-gray-200 hover:border-gray-300 cursor-pointer"
+            ? "border-[#1F4A3D] ring-2 ring-[#1F4A3D]/10"
+            : "border-[#E2E8E5] hover:border-[#1F4A3D]/30"
         }`}
       >
-        <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center shrink-0">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#1F4A3D]/15 bg-[#EAF1EE] text-[#1F4A3D]">
           <Calendar className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-xs font-medium text-gray-500">
+          <p className="text-xs font-medium text-[#5A6B65]">
             {latestCohortYear
               ? `Angkatan Terbaru (${latestCohortYear})`
               : "Angkatan Terbaru"}
           </p>
-          <p className="text-xl font-bold text-gray-900 mt-0.5">
+          <p className="mt-0.5 font-editorial text-2xl font-semibold text-[#13201C]">
             {latestCohortCount} Orang
           </p>
         </div>

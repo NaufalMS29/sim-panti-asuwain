@@ -10,7 +10,7 @@ import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { AlertBanner } from "@/components/ui/AlertBanner";
 import { EmptyTableRow } from "@/components/ui/EmptyTableRow";
 import { deleteKegiatanAction } from "../actions/kegiatan.actions";
-import { CmsKegiatanDTO } from "../types/kegiatan.types";
+import type { CmsKegiatanDTO } from "../types/kegiatan.types";
 import { KegiatanFormModal } from "./KegiatanFormModal";
 
 interface KegiatanClientPageProps {
@@ -63,12 +63,12 @@ export function KegiatanClientPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
             {isBerita
               ? "Berita & Artikel Panti"
               : "Jadwal & Dokumentasi Kegiatan"}
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
             {isBerita
               ? "Informasi kabar terbaru, prestasi anak asuh, dan pengumuman resmi panti."
               : "Agenda kegiatan sosial, pembinaan anak asuh, serta dokumentasi acara panti."}
@@ -99,28 +99,29 @@ export function KegiatanClientPage({
       )}
 
       {/* Pencarian */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xs">
+      <div className="rounded-2xl border border-[#E2E8E5] bg-white p-4 shadow-sm">
         <div className="relative max-w-md">
-          <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-gray-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label={isBerita ? "Cari berita" : "Cari kegiatan"}
             placeholder={
               isBerita
                 ? "Cari judul atau isi berita..."
                 : "Cari nama kegiatan..."
             }
-            className="w-full rounded-xl border border-gray-300 bg-white py-2 pr-3.5 pl-9 text-xs text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+            className="w-full rounded-full border border-[#E2E8E5] bg-[#F5F7F6] py-2.5 pl-9 pr-4 text-sm text-[#13201C] placeholder:text-[#5A6B65] focus:border-[#1F4A3D]/40 focus:outline-none focus:ring-4 focus:ring-[#1F4A3D]/10"
           />
         </div>
       </div>
 
       {/* Tabel Data */}
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xs">
+      <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold tracking-wider text-gray-600 uppercase">
+            <thead className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold tracking-wide text-[#5A6B65] uppercase">
               <tr>
                 <th className="w-24 px-4 py-3.5">Banner</th>
                 <th className="px-4 py-3.5">
@@ -131,7 +132,7 @@ export function KegiatanClientPage({
                 <th className="w-36 px-4 py-3.5 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-[#E2E8E5]">
               {filteredItems.length === 0 ? (
                 <EmptyTableRow
                   colSpan={5}
@@ -143,22 +144,22 @@ export function KegiatanClientPage({
                 />
               ) : (
                 filteredItems.map((item) => (
-                  <tr key={item.id_kegiatan} className="hover:bg-gray-50/80">
+                  <tr key={item.id_kegiatan} className="transition-colors hover:bg-[#F5F7F6]">
                     <td className="px-4 py-3">
                       {item.foto_banner ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
                           src={item.foto_banner}
                           alt={item.judul_kegiatan}
-                          className="h-12 w-20 rounded-lg border border-gray-200 object-cover"
+                          className="h-12 w-20 rounded-xl border border-[#E2E8E5] object-cover"
                         />
                       ) : (
-                        <div className="flex h-12 w-20 items-center justify-center rounded-lg border border-dashed border-gray-200 bg-gray-50 text-[10px] text-gray-400">
+                        <div className="flex h-12 w-20 items-center justify-center rounded-xl border border-dashed border-[#E2E8E5] bg-[#F5F7F6] text-[10px] text-[#5A6B65]">
                           Tanpa Foto
                         </div>
                       )}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-gray-900">
+                    <td className="px-4 py-3 font-semibold text-[#13201C]">
                       {item.judul_kegiatan}
                     </td>
                     <td className="px-4 py-3">
@@ -169,7 +170,7 @@ export function KegiatanClientPage({
                         {item.tanggal_pelaksanaan}
                       </Badge>
                     </td>
-                    <td className="max-w-md px-4 py-3 text-xs text-gray-600">
+                    <td className="max-w-md px-4 py-3 text-xs text-[#5A6B65]">
                       <p className="line-clamp-2">{item.isi_berita}</p>
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -231,10 +232,10 @@ export function KegiatanClientPage({
               <img
                 src={viewingItem.foto_banner}
                 alt={viewingItem.judul_kegiatan}
-                className="max-h-72 w-full rounded-xl border border-gray-200 object-cover"
+                className="max-h-72 w-full rounded-2xl border border-[#E2E8E5] object-cover"
               />
             )}
-            <div className="whitespace-pre-line text-sm leading-relaxed text-gray-700">
+            <div className="whitespace-pre-line text-sm leading-relaxed text-[#13201C]">
               {viewingItem.isi_berita}
             </div>
           </div>

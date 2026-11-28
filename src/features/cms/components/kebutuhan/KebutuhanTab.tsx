@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { AlertBanner } from "@/components/ui/AlertBanner";
-import { CmsKebutuhanDTO } from "../../types/cms.types";
+import type { CmsKebutuhanDTO } from "../../types/cms.types";
 import { KebutuhanTable } from "./KebutuhanTable";
 import { KebutuhanFormModal } from "./KebutuhanFormModal";
 import { KebutuhanDeleteModal } from "./KebutuhanDeleteModal";
@@ -27,7 +27,7 @@ export function KebutuhanTab({ items }: KebutuhanTabProps) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-gray-500">
+        <p className="text-xs leading-relaxed text-[#5A6B65]">
           Daftar kebutuhan logistik atau dana yang ditampilkan sebagai informasi
           prioritas bagi calon donatur.
         </p>

@@ -2,16 +2,14 @@
 
 import { useState } from "react";
 import {
-  AlertCircle,
   Banknote,
-  CheckCircle2,
   HeartHandshake,
   Package,
   UserCheck,
 } from "lucide-react";
-import { Badge } from "@/components/ui";
-import { DonaturFormInput } from "../../schemas/donasi.schema";
-import { DonaturPortalData } from "../../types/donasi.types";
+import { AlertBanner, Badge } from "@/components/ui";
+import type { DonaturFormInput } from "../../schemas/donasi.schema";
+import type { DonaturPortalData } from "../../types/donasi.types";
 import {
   submitDonasiBarangAction,
   submitDonasiUangAction,
@@ -93,20 +91,20 @@ export function DonasiSayaClientPage({
   ).length;
 
   return (
-    <div className="space-y-6 max-w-5xl">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="max-w-6xl space-y-7">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
             Portal Donasi Saya
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
             Salurkan bantuan dana maupun barang logistik untuk anak-anak Panti
             Asuhan Asuwain dan pantau status verifikasinya.
           </p>
         </div>
 
-        <Badge variant="blue" className="px-3.5 py-2 text-xs w-fit">
-          <HeartHandshake className="w-4 h-4 text-blue-700" />
+        <Badge variant="blue" className="w-fit px-3.5 py-2 text-xs">
+          <HeartHandshake className="w-4 h-4 text-[#1F4A3D]" />
           {profil.nama_donatur} ({formatEnumLabel(profil.tipe_donatur)})
         </Badge>
       </div>
@@ -118,31 +116,18 @@ export function DonasiSayaClientPage({
       />
 
       {banner && (
-        <div
-          className={`p-4 rounded-xl border text-xs flex items-start gap-2.5 ${
-            banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-red-50 border-red-200 text-red-700"
-          }`}
-        >
-          {banner.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-          ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-          )}
-          <span className="leading-relaxed">{banner.text}</span>
-        </div>
+        <AlertBanner type={banner.type} message={banner.text} />
       )}
 
-      <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
-        <div className="flex flex-wrap border-b border-gray-200 bg-gray-50/70">
+      <div className="overflow-hidden rounded-3xl border border-[#E2E8E5] bg-white shadow-sm">
+        <div className="flex flex-wrap gap-2 border-b border-[#E2E8E5] bg-[#F5F7F6] p-3">
           <button
             type="button"
             onClick={() => setActiveTab("uang")}
-            className={`inline-flex items-center gap-2 px-5 py-3.5 text-xs font-bold border-b-2 transition cursor-pointer ${
+            className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-semibold transition-all duration-200 cursor-pointer ${
               activeTab === "uang"
-                ? "border-blue-700 text-blue-700 bg-white"
-                : "border-transparent text-gray-600 hover:text-gray-900"
+                ? "bg-[#1F4A3D] text-white"
+                : "text-[#5A6B65] hover:bg-white hover:text-[#13201C]"
             }`}
           >
             <Banknote className="w-4 h-4" />
@@ -152,10 +137,10 @@ export function DonasiSayaClientPage({
           <button
             type="button"
             onClick={() => setActiveTab("barang")}
-            className={`inline-flex items-center gap-2 px-5 py-3.5 text-xs font-bold border-b-2 transition cursor-pointer ${
+            className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-semibold transition-all duration-200 cursor-pointer ${
               activeTab === "barang"
-                ? "border-blue-700 text-blue-700 bg-white"
-                : "border-transparent text-gray-600 hover:text-gray-900"
+                ? "bg-[#1F4A3D] text-white"
+                : "text-[#5A6B65] hover:bg-white hover:text-[#13201C]"
             }`}
           >
             <Package className="w-4 h-4" />
@@ -165,10 +150,10 @@ export function DonasiSayaClientPage({
           <button
             type="button"
             onClick={() => setActiveTab("profil")}
-            className={`inline-flex items-center gap-2 px-5 py-3.5 text-xs font-bold border-b-2 transition cursor-pointer ${
+            className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-semibold transition-all duration-200 cursor-pointer ${
               activeTab === "profil"
-                ? "border-blue-700 text-blue-700 bg-white"
-                : "border-transparent text-gray-600 hover:text-gray-900"
+                ? "bg-[#1F4A3D] text-white"
+                : "text-[#5A6B65] hover:bg-white hover:text-[#13201C]"
             }`}
           >
             <UserCheck className="w-4 h-4" />

@@ -4,7 +4,7 @@ import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { EmptyTableRow } from "@/components/ui/EmptyTableRow";
-import { DokumenLegalitasDTO } from "../types/legalitas.types";
+import type { DokumenLegalitasDTO } from "../types/legalitas.types";
 
 interface LegalitasTableProps {
   items: DokumenLegalitasDTO[];
@@ -39,10 +39,10 @@ export function LegalitasTable({
   onDelete,
 }: LegalitasTableProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xs">
+    <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold tracking-wider text-gray-600 uppercase">
+          <thead className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold tracking-wide text-[#5A6B65] uppercase">
             <tr>
               <th className="px-4 py-3.5">Nama Dokumen</th>
               <th className="px-4 py-3.5">Nomor & Penerbit</th>
@@ -52,7 +52,7 @@ export function LegalitasTable({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-[#E2E8E5]">
             {items.length === 0 ? (
               <EmptyTableRow
                 colSpan={5}
@@ -62,18 +62,18 @@ export function LegalitasTable({
               items.map((item) => (
                 <tr
                   key={item.id_legalitas}
-                  className="transition hover:bg-gray-50/80"
+                  className="transition-colors hover:bg-[#F5F7F6]"
                 >
-                  <td className="px-4 py-3.5 font-semibold text-gray-900">
+                  <td className="px-4 py-3.5 font-semibold text-[#13201C]">
                     {item.nama_dokumen}
                   </td>
                   <td className="px-4 py-3.5">
-                    <p className="font-mono text-xs font-semibold text-blue-700">
+                    <p className="font-mono text-xs font-semibold text-[#1F4A3D]">
                       {item.nomor_dokumen}
                     </p>
-                    <p className="text-xs text-gray-500">{item.penerbit}</p>
+                    <p className="text-xs text-[#5A6B65]">{item.penerbit}</p>
                   </td>
-                  <td className="px-4 py-3.5 text-xs text-gray-700">
+                  <td className="px-4 py-3.5 text-xs text-[#5A6B65]">
                     {item.tanggal_terbit || "-"}
                   </td>
                   <td className="px-4 py-3.5">
@@ -85,7 +85,7 @@ export function LegalitasTable({
                         href={item.file_path}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#1F4A3D]/15 bg-[#EAF1EE] px-3 py-2 text-xs font-semibold text-[#1F4A3D] transition-all duration-200 hover:bg-[#DCE8E2] active:scale-[0.99]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         Lihat File

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Building2, HandHeart, Users } from "lucide-react";
-import {
+import type {
   CmsKebutuhanDTO,
   CmsProfilPantiDTO,
   CmsStrukturDTO,
@@ -43,17 +43,21 @@ export function CmsPantiClientPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
           Profil & CMS Halaman Publik
         </h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
           Kelola identitas panti, nomor rekening & QRIS donasi, struktur
           organisasi, serta daftar kebutuhan mendesak.
         </p>
       </div>
 
       {/* Switcher Tab */}
-      <div className="flex flex-wrap gap-2 rounded-xl border border-gray-200 bg-gray-100 p-1">
+      <div
+        role="group"
+        aria-label="Bagian CMS panti"
+        className="flex flex-wrap gap-2 rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6] p-1.5"
+      >
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
@@ -61,11 +65,12 @@ export function CmsPantiClientPage({
             <button
               key={tab.key}
               type="button"
+              aria-pressed={isActive}
               onClick={() => setActiveTab(tab.key)}
-              className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+              className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 sm:text-sm ${
                 isActive
-                  ? "bg-blue-700 text-white shadow-2xs"
-                  : "text-gray-600 hover:bg-white/70 hover:text-gray-900"
+                  ? "bg-[#1F4A3D] text-white shadow-sm"
+                  : "text-[#5A6B65] hover:bg-white hover:text-[#13201C]"
               }`}
             >
               <Icon className="h-4 w-4" />

@@ -29,15 +29,16 @@ export function AlumniFilterBar({
   aktivitasTerdataCount,
 }: AlumniFilterBarProps) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col lg:flex-row gap-3">
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#E2E8E5] bg-white p-4 lg:flex-row">
       <div className="relative flex-1">
-        <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
         <input
           type="text"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
+          aria-label="Cari data alumni"
           placeholder="Cari nama alumni, NIK, pekerjaan, kontak, atau alamat domisili..."
-          className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900! bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="w-full rounded-full border border-[#E2E8E5] bg-[#F5F7F6] py-2.5 pl-9 pr-4 text-sm text-[#13201C] placeholder:text-[#5A6B65] focus:border-[#1F4A3D]/40 focus:outline-none focus:ring-4 focus:ring-[#1F4A3D]/10"
         />
       </div>
 
@@ -47,15 +48,9 @@ export function AlumniFilterBar({
           onChange={(e) => onTahunFilterChange(e.target.value)}
           aria-label="Filter Tahun Lulus"
         >
-          <option value="semua" className="text-gray-900 bg-white">
-            Semua Tahun Lulus
-          </option>
+          <option value="semua">Semua Tahun Lulus</option>
           {tahunLulusList.map((tahun) => (
-            <option
-              key={tahun}
-              value={String(tahun)}
-              className="text-gray-900 bg-white"
-            >
+            <option key={tahun} value={String(tahun)}>
               Lulusan {tahun}
             </option>
           ))}
@@ -70,15 +65,9 @@ export function AlumniFilterBar({
           }
           aria-label="Filter Kelengkapan Jejak Alumni"
         >
-          <option value="semua" className="text-gray-900 bg-white">
-            Semua Status Aktivitas
-          </option>
-          <option value="terdata" className="text-gray-900 bg-white">
-            Pekerjaan/Kuliah Terdata ({aktivitasTerdataCount})
-          </option>
-          <option value="belum_terdata" className="text-gray-900 bg-white">
-            Belum Diperbarui ({totalCount - aktivitasTerdataCount})
-          </option>
+          <option value="semua">Semua Status Aktivitas</option>
+          <option value="terdata">Pekerjaan/Kuliah Terdata ({aktivitasTerdataCount})</option>
+          <option value="belum_terdata">Belum Diperbarui ({totalCount - aktivitasTerdataCount})</option>
         </FormSelect>
       </div>
     </div>

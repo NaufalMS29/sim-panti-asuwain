@@ -3,7 +3,7 @@
 import { useTransition } from "react";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { deleteCmsStrukturAction } from "../../actions/struktur.actions";
-import { CmsStrukturDTO } from "../../types/cms.types";
+import type { CmsStrukturDTO } from "../../types/cms.types";
 
 interface StrukturDeleteModalProps {
   item: CmsStrukturDTO | null;

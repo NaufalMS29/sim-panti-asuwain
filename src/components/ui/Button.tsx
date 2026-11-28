@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import type React from "react";
 import { Loader2 } from "lucide-react";
 
 type ButtonVariant =
@@ -24,27 +24,27 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: "bg-blue-700 hover:bg-blue-800 text-white border border-transparent",
-  secondary: "bg-white hover:bg-gray-50 text-gray-700 border border-gray-300",
-  success:
-    "bg-emerald-700 hover:bg-emerald-800 text-white border border-transparent",
-  danger: "bg-red-700 hover:bg-red-800 text-white border border-transparent",
+  primary:
+    "bg-[#1F4A3D] hover:bg-[#2B5E4E] text-white border border-transparent",
+  secondary:
+    "bg-white hover:bg-[#F5F7F6] text-[#13201C] border border-[#E2E8E5]",
+  success: "bg-[#1F7A4D] hover:bg-[#17633D] text-white border border-transparent",
+  danger: "bg-[#B42318] hover:bg-[#912018] text-white border border-transparent",
   "outline-amber":
-    "bg-transparent hover:bg-amber-50 text-amber-700 border border-amber-200",
+    "bg-transparent hover:bg-[#FFF4DE] text-[#8A6A1F] border border-[#E2C47A]",
   "outline-blue":
-    "bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200",
+    "bg-[#EAF1EE] hover:bg-[#DCE8E2] text-[#1F4A3D] border border-[#1F4A3D]/15",
   "outline-red":
-    "bg-transparent hover:bg-red-50 text-red-700 border border-red-200",
+    "bg-transparent hover:bg-[#FEF3F2] text-[#B42318] border border-[#B42318]/20",
   "outline-slate":
-    "bg-transparent hover:bg-slate-100 text-slate-700 border border-slate-200",
-  ghost:
-    "bg-transparent hover:bg-gray-100 text-gray-600 border border-transparent",
+    "bg-transparent hover:bg-[#F5F7F6] text-[#5A6B65] border border-[#E2E8E5]",
+  ghost: "bg-transparent hover:bg-[#F5F7F6] text-[#5A6B65] border border-transparent",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  xs: "p-1.5 rounded-lg text-xs",
-  sm: "px-3.5 py-2 rounded-lg text-xs font-semibold",
-  md: "px-4 py-2.5 rounded-xl text-sm font-medium",
+  xs: "p-1.5 rounded-full text-xs",
+  sm: "px-3.5 py-2 rounded-full text-xs font-semibold",
+  md: "px-4 py-2.5 rounded-full text-sm font-medium",
 };
 
 export function Button({
@@ -62,7 +62,7 @@ export function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {loading ? <Loader2 className="w-4 h-4 animate-spin shrink-0" /> : icon}

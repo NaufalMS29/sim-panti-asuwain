@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, ExternalLink, XCircle } from "lucide-react";
 import { Button, FormInput, Modal } from "@/components/ui";
-import { DonasiTransactionItem } from "../../types/donasi.types";
+import type { DonasiTransactionItem } from "../../types/donasi.types";
 import {
   formatEnumLabel,
   formatRupiah,
@@ -44,24 +44,24 @@ export function DonasiInspectVerifyModal({
     >
       {transaction && (
         <div className="space-y-4">
-          <p className="text-xs text-gray-500 -mt-1">
+          <p className="-mt-1 text-sm text-[#5A6B65]">
             Pengirim: <strong>{transaction.nama_pengirim}</strong> •{" "}
             {transaction.tanggal_donasi_display}
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-                <p className="font-bold text-slate-800 uppercase">
+              <div className="space-y-2 rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6] p-4 text-xs">
+                <p className="font-bold text-[#13201C] uppercase">
                   Ringkasan Transaksi
                 </p>
                 {transaction.jenis_donasi === "uang" &&
                 transaction.donasi_uang ? (
                   <>
-                    <p className="text-lg font-bold text-emerald-700">
+                    <p className="font-editorial text-2xl font-semibold text-[#1F4A3D]">
                       {formatRupiah(transaction.donasi_uang.nominal)}
                     </p>
-                    <p className="text-gray-700">
+                    <p className="text-[#5A6B65]">
                       Metode:{" "}
                       <strong>
                         {formatEnumLabel(
@@ -72,12 +72,12 @@ export function DonasiInspectVerifyModal({
                   </>
                 ) : transaction.donasi_barang ? (
                   <>
-                    <p className="text-base font-bold text-gray-900">
+                    <p className="font-editorial text-xl font-semibold text-[#13201C]">
                       {transaction.donasi_barang.nama_barang} (
                       {transaction.donasi_barang.jumlah}{" "}
                       {transaction.donasi_barang.satuan})
                     </p>
-                    <p className="text-gray-700">
+                    <p className="text-[#5A6B65]">
                       Kategori:{" "}
                       <strong>
                         {formatEnumLabel(
@@ -85,7 +85,7 @@ export function DonasiInspectVerifyModal({
                         )}
                       </strong>
                     </p>
-                    <p className="text-gray-700">
+                    <p className="text-[#5A6B65]">
                       Nomor Resi:{" "}
                       <span className="font-mono">
                         {transaction.donasi_barang.nomor_resi_ekspedisi || "-"}
@@ -93,7 +93,7 @@ export function DonasiInspectVerifyModal({
                     </p>
                   </>
                 ) : null}
-                <p className="text-gray-700">
+                <p className="text-[#5A6B65]">
                   Publikasi:{" "}
                   <strong>
                     {transaction.is_anonim
@@ -101,14 +101,14 @@ export function DonasiInspectVerifyModal({
                       : transaction.nama_pengirim}
                   </strong>
                 </p>
-                <p className="text-gray-600 pt-1">
+                <p className="border-t border-[#E2E8E5] pt-2 text-[#5A6B65]">
                   Catatan: {transaction.catatan || "-"}
                 </p>
               </div>
 
               {canVerify && transaction.status_verifikasi === "pending" && (
-                <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/60 space-y-3">
-                  <p className="text-xs font-bold text-amber-900">
+                <div className="space-y-3 rounded-2xl border border-[#E2C47A] bg-[#E2C47A]/20 p-4">
+                  <p className="text-xs font-bold text-[#8A6A1F]">
                     Tindakan Verifikasi Pengurus
                   </p>
 
@@ -125,7 +125,7 @@ export function DonasiInspectVerifyModal({
                     Setujui & Verifikasi Donasi
                   </Button>
 
-                  <div className="border-t border-amber-200 pt-3 space-y-2">
+                  <div className="space-y-2 border-t border-[#E2C47A] pt-3">
                     <FormInput
                       label="Alasan Penolakan (Jika Bukti Tidak Valid / Barang Tidak Sesuai)"
                       type="text"
@@ -154,18 +154,18 @@ export function DonasiInspectVerifyModal({
               )}
             </div>
 
-            <div className="bg-slate-100 rounded-xl border border-gray-200 p-3 flex flex-col min-h-80">
+            <div className="flex min-h-80 flex-col rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6] p-3">
               {transaction.bukti_pembayaran ? (
                 <>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold text-gray-700">
+                    <span className="text-xs font-semibold text-[#13201C]">
                       Lampiran Bukti Pembayaran / Paket
                     </span>
                     <a
                       href={transaction.bukti_pembayaran}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#1F4A3D] hover:underline"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       Buka Penuh
@@ -176,20 +176,20 @@ export function DonasiInspectVerifyModal({
                       <iframe
                         src={transaction.bukti_pembayaran}
                         title="Lampiran Bukti"
-                        className="w-full h-80 rounded-lg border border-gray-300 bg-white"
+                        className="h-80 w-full rounded-2xl border border-[#E2E8E5] bg-white"
                       />
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={transaction.bukti_pembayaran}
                         alt="Lampiran Bukti"
-                        className="max-h-80 object-contain rounded-lg shadow-xs bg-white"
+                        className="max-h-80 rounded-2xl bg-white object-contain shadow-sm"
                       />
                     )}
                   </div>
                 </>
               ) : (
-                <div className="flex-1 flex items-center justify-center text-xs text-gray-500 text-center p-6">
+                <div className="flex flex-1 items-center justify-center p-6 text-center text-sm text-[#5A6B65]">
                   Transaksi ini tidak memiliki lampiran file bukti.
                 </div>
               )}

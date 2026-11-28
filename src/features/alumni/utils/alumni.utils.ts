@@ -1,4 +1,4 @@
-import { AlumniListItem } from "../types/alumni.types";
+import type { AlumniListItem } from "../types/alumni.types";
 
 function escapeCsvCell(value: string | number | null | undefined): string {
   const str = value === null || value === undefined ? "" : String(value);
@@ -6,24 +6,9 @@ function escapeCsvCell(value: string | number | null | undefined): string {
 }
 
 export function getBiodataSubline(item: AlumniListItem): string {
-  const rec = item as unknown as Record<string, unknown>;
-  const jk =
-    rec.jenis_kelamin === "L"
-      ? "Laki-laki"
-      : rec.jenis_kelamin === "P"
-        ? "Perempuan"
-        : typeof rec.jenis_kelamin === "string"
-          ? rec.jenis_kelamin
-          : "";
-  const tempat = typeof rec.tempat_lahir === "string" ? rec.tempat_lahir : "";
-  const tgl =
-    typeof rec.tanggal_lahir_display === "string"
-      ? rec.tanggal_lahir_display
-      : typeof rec.tanggal_lahir === "string"
-        ? rec.tanggal_lahir
-        : "";
-  const ttl = [tempat, tgl].filter(Boolean).join(", ");
-  return [jk, ttl].filter(Boolean).join(" • ");
+  if (item.jenis_kelamin === "L") return "Laki-laki";
+  if (item.jenis_kelamin === "P") return "Perempuan";
+  return item.jenis_kelamin;
 }
 
 export function exportAlumniToCsv(data: AlumniListItem[]): void {

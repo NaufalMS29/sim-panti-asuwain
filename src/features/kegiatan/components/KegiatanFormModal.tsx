@@ -13,7 +13,7 @@ import {
   createKegiatanAction,
   updateKegiatanAction,
 } from "../actions/kegiatan.actions";
-import { CmsKegiatanDTO } from "../types/kegiatan.types";
+import type { CmsKegiatanDTO } from "../types/kegiatan.types";
 
 interface KegiatanFormModalProps {
   open: boolean;
@@ -138,7 +138,7 @@ export function KegiatanFormModal({
           hint="Format JPG, PNG, atau WebP maksimal 5 MB."
         />
 
-        <div className="flex justify-end gap-2 border-t border-gray-100 pt-3">
+        <div className="flex flex-col-reverse justify-end gap-2 border-t border-[#E2E8E5] pt-3 sm:flex-row">
           <Button variant="secondary" disabled={isPending} onClick={onClose}>
             Batal
           </Button>

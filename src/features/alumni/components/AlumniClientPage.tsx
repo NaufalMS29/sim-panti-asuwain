@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Download, Plus } from "lucide-react";
 import { AlertBanner, Button, ConfirmModal } from "@/components/ui";
-import {
+import type {
   AlumniActionResponse,
   AlumniListItem,
   EligibleAnakOption,
@@ -11,7 +11,10 @@ import {
 import { deleteAlumniAction } from "../actions/alumni.actions";
 import { exportAlumniToCsv } from "../utils/alumni.utils";
 import { AlumniStatsCards } from "./AlumniStatsCards";
-import { AktivitasFilterType, AlumniFilterBar } from "./AlumniFilterBar";
+import {
+  type AktivitasFilterType,
+  AlumniFilterBar,
+} from "./AlumniFilterBar";
 import { AlumniTable } from "./AlumniTable";
 import { AlumniFormModal } from "./AlumniFormModal";
 
@@ -117,8 +120,10 @@ export function AlumniClientPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Data Alumni</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
+            Data Alumni
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
             Direktori lulusan panti asuhan beserta jejak pekerjaan dan kontak
             domisili terkini.
           </p>
@@ -130,7 +135,7 @@ export function AlumniClientPage({
             size="md"
             disabled={filteredData.length === 0}
             title="Unduh rekapitulasi direktori lulusan panti asuhan dalam format CSV"
-            icon={<Download className="w-4 h-4 text-emerald-700" />}
+            icon={<Download className="w-4 h-4 text-[#1F4A3D]" />}
             onClick={handleExportCsv}
           >
             Ekspor CSV ({filteredData.length})
@@ -228,11 +233,11 @@ export function AlumniClientPage({
           deleteTarget && (
             <>
               Hapus{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {deleteTarget.nama_anak}
               </span>{" "}
               dari daftar alumni dan kembalikan statusnya menjadi{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 Anak Asuh Aktif
               </span>
               ?

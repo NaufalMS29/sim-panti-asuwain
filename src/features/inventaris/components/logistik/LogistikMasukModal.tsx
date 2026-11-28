@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { Button, FormInput, FormSelect, Modal } from "@/components/ui";
-import { LogistikMasukFormInput } from "../../schemas/inventaris.schema";
-import { LogistikHabisPakaiItem } from "../../types/inventaris.types";
+import type { LogistikMasukFormInput } from "../../schemas/inventaris.schema";
+import type { LogistikHabisPakaiItem } from "../../types/inventaris.types";
 import { KATEGORI_LOGISTIK_PRESETS } from "../../utils/inventaris.utils";
 
 interface LogistikMasukModalProps {
@@ -66,10 +66,10 @@ export function LogistikMasukModal({
             type="button"
             disabled={!hasExisting}
             onClick={() => setMode("existing")}
-            className={`py-2 rounded-lg text-xs font-bold border cursor-pointer disabled:opacity-50 ${
+            className={`cursor-pointer rounded-full border px-3 py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 disabled:cursor-not-allowed disabled:opacity-50 ${
               mode === "existing"
-                ? "bg-emerald-700 text-white border-emerald-700"
-                : "bg-gray-50 text-gray-700 border-gray-200"
+                ? "border-[#1F4A3D] bg-[#1F4A3D] text-white"
+                : "border-[#E2E8E5] bg-[#F5F7F6] text-[#5A6B65] hover:bg-[#EAF1EE]"
             }`}
           >
             Tambah Stok Barang Ada
@@ -77,10 +77,10 @@ export function LogistikMasukModal({
           <button
             type="button"
             onClick={() => setMode("new")}
-            className={`py-2 rounded-lg text-xs font-bold border cursor-pointer ${
+            className={`cursor-pointer rounded-full border px-3 py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 ${
               mode === "new"
-                ? "bg-emerald-700 text-white border-emerald-700"
-                : "bg-gray-50 text-gray-700 border-gray-200"
+                ? "border-[#1F4A3D] bg-[#1F4A3D] text-white"
+                : "border-[#E2E8E5] bg-[#F5F7F6] text-[#5A6B65] hover:bg-[#EAF1EE]"
             }`}
           >
             Daftar Barang Baru
@@ -175,7 +175,7 @@ export function LogistikMasukModal({
             onChange={(e) => setForm({ ...form, keterangan: e.target.value })}
           />
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
+          <div className="flex justify-end gap-2 border-t border-[#E2E8E5] pt-3">
             <Button type="button" variant="secondary" onClick={onClose}>
               Batal
             </Button>

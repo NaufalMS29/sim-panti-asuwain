@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button, FormInput, FormSelect, Modal } from "@/components/ui";
-import {
+import type {
   AnakPantiActionResponse,
   AnakPantiItem,
 } from "../types/anak-panti.types";
@@ -66,7 +66,7 @@ export function AnakPantiFormModal({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {!editingItem && (
-          <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-800 leading-relaxed">
+          <div className="rounded-2xl border border-[#1F4A3D]/15 bg-[#EAF1EE] p-3 text-xs leading-relaxed text-[#1F4A3D]">
             Sistem akan otomatis membuatkan akun portal{" "}
             <strong>Anak Panti</strong> dengan awalan{" "}
             <code className="font-mono font-semibold">ank_</code> dan password
@@ -122,7 +122,7 @@ export function AnakPantiFormModal({
             }
           >
             {jenisKelaminOptions.map((jk) => (
-              <option key={jk} value={jk} className="text-gray-900 bg-white">
+              <option key={jk} value={jk}>
                 {formatEnumLabel(jk)}
               </option>
             ))}
@@ -134,7 +134,7 @@ export function AnakPantiFormModal({
             onChange={(e) => setForm({ ...form, status_anak: e.target.value })}
           >
             {statusAnakOptions.map((st) => (
-              <option key={st} value={st} className="text-gray-900 bg-white">
+              <option key={st} value={st}>
                 {formatEnumLabel(st)}
               </option>
             ))}
@@ -149,8 +149,8 @@ export function AnakPantiFormModal({
           onChange={(e) => setForm({ ...form, tanggal_masuk: e.target.value })}
         />
 
-        <div className="flex justify-end gap-2 pt-2">
-          <Button variant="secondary" onClick={onClose}>
+        <div className="flex flex-col-reverse justify-end gap-2 pt-2 sm:flex-row">
+          <Button variant="secondary" className="rounded-full" onClick={onClose}>
             Batal
           </Button>
           <Button type="submit" variant="primary" loading={loading}>

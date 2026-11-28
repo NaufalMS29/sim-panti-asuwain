@@ -16,12 +16,12 @@ interface BadgeProps {
 }
 
 const BADGE_CLASSES: Record<BadgeVariant, string> = {
-  purple: "bg-purple-50 text-purple-700 border-purple-200",
-  blue: "bg-blue-50 text-blue-700 border-blue-200",
-  amber: "bg-amber-50 text-amber-700 border-amber-200",
-  emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  red: "bg-red-50 text-red-700 border-red-200",
-  slate: "bg-slate-100 text-slate-700 border-slate-200",
+  purple: "bg-[#FBF6E8] text-[#8A6A1F] border-[#E2C47A]",
+  blue: "bg-[#EAF1EE] text-[#1F4A3D] border-[#1F4A3D]/15",
+  amber: "bg-[#FFF4DE] text-[#8A5A00] border-[#E2C47A]",
+  emerald: "bg-[#EAF1EE] text-[#1F7A4D] border-[#1F7A4D]/20",
+  red: "bg-[#FEF3F2] text-[#B42318] border-[#B42318]/20",
+  slate: "bg-[#F5F7F6] text-[#5A6B65] border-[#E2E8E5]",
 };
 
 export function Badge({

@@ -2,19 +2,16 @@
 
 import { useState } from "react";
 import {
-  AlertCircle,
-  AlertTriangle,
   Archive,
-  CheckCircle2,
   PackageOpen,
 } from "lucide-react";
-import { ConfirmModal } from "@/components/ui";
-import {
+import { AlertBanner, ConfirmModal } from "@/components/ui";
+import type {
   InventarisBarangFormInput,
   LogistikKeluarFormInput,
   LogistikMasukFormInput,
 } from "../schemas/inventaris.schema";
-import {
+import type {
   InventarisBarangItem,
   InventarisLogistikSummary,
   LogistikHabisPakaiItem,
@@ -224,10 +221,10 @@ export function InventarisLogistikClientPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
           Inventaris Aset & Logistik Panti
         </h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
           Kelola aset tetap, stok barang habis pakai, mutasi pemakaian harian,
           serta penerimaan otomatis dari donasi barang terverifikasi.
         </p>
@@ -244,35 +241,18 @@ export function InventarisLogistikClientPage({
       />
 
       {banner && (
-        <div
-          className={`p-4 rounded-xl border text-xs flex items-start gap-2.5 ${
-            banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : banner.type === "warning"
-                ? "bg-amber-50 border-amber-300 text-amber-900"
-                : "bg-red-50 border-red-200 text-red-700"
-          }`}
-        >
-          {banner.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-          ) : banner.type === "warning" ? (
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
-          ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-          )}
-          <span className="leading-relaxed">{banner.text}</span>
-        </div>
+        <AlertBanner type={banner.type} message={banner.text} />
       )}
 
       {/* Tab Navigasi Utama */}
-      <div className="flex flex-wrap gap-2 border-b border-gray-200 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#E2E8E5] pb-3">
         <button
           type="button"
           onClick={() => setActiveTab("inventaris")}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+          className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 ${
             activeTab === "inventaris"
-              ? "bg-blue-700 text-white border-blue-700 shadow-2xs"
-              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+              ? "border-[#1F4A3D] bg-[#1F4A3D] text-white shadow-sm"
+              : "border-[#E2E8E5] bg-white text-[#5A6B65] hover:bg-[#F5F7F6]"
           }`}
         >
           <Archive className="w-4 h-4" />
@@ -282,20 +262,20 @@ export function InventarisLogistikClientPage({
         <button
           type="button"
           onClick={() => setActiveTab("logistik")}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+          className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 ${
             activeTab === "logistik"
-              ? "bg-blue-700 text-white border-blue-700 shadow-2xs"
-              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+              ? "border-[#1F4A3D] bg-[#1F4A3D] text-white shadow-sm"
+              : "border-[#E2E8E5] bg-white text-[#5A6B65] hover:bg-[#F5F7F6]"
           }`}
         >
           <PackageOpen className="w-4 h-4" />
           Logistik Habis Pakai & Kartu Stok ({initialLogistik.length})
           {criticalStockCount > 0 && (
             <span
-              className={`ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              className={`ml-0.5 rounded-full px-2 py-0.5 text-[11px] font-bold ${
                 summary.stokHabisCount > 0
-                  ? "bg-red-600 text-white"
-                  : "bg-amber-500 text-white"
+                  ? "bg-[#B42318] text-white"
+                  : "bg-[#C9A24A] text-[#0E1F1A]"
               }`}
             >
               {criticalStockCount}
@@ -394,7 +374,7 @@ export function InventarisLogistikClientPage({
           deleteTarget?.type === "inventaris" ? (
             <>
               Hapus aset{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {deleteTarget.item.nama_barang}
               </span>{" "}
               (
@@ -406,7 +386,7 @@ export function InventarisLogistikClientPage({
           ) : deleteTarget?.type === "masuk" ? (
             <>
               Hapus riwayat masuk{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {deleteTarget.item.nama_barang} (+
                 {deleteTarget.item.jumlah_masuk} {deleteTarget.item.satuan})
               </span>
@@ -415,7 +395,7 @@ export function InventarisLogistikClientPage({
           ) : deleteTarget?.type === "keluar" ? (
             <>
               Batalkan pemakaian{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {deleteTarget.item.nama_barang} (-
                 {deleteTarget.item.jumlah_keluar} {deleteTarget.item.satuan})
               </span>

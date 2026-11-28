@@ -1,7 +1,7 @@
 "use client";
 
 import { RotateCcw, Search } from "lucide-react";
-import { Button } from "@/components/ui";
+import { Button, FormInput, FormSelect } from "@/components/ui";
 
 export type KeuanganJenisFilter = "semua" | "pemasukan" | "pengeluaran";
 export type KeuanganSumberFilter = "semua" | "otomatis" | "manual";
@@ -36,52 +36,56 @@ export function KeuanganFilterBar({
     monthFilter !== "";
 
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+    <div className="space-y-3 rounded-2xl border border-[#E2E8E5] bg-white p-4 shadow-sm">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
         <div className="relative md:col-span-5">
-          <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
+          <FormInput
             type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Cari kategori, keterangan, kode donasi, atau pengurus..."
-            className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            aria-label="Cari transaksi kas"
+            className="pl-9"
           />
         </div>
 
-        <select
-          value={jenisFilter}
-          onChange={(e) =>
-            onJenisFilterChange(e.target.value as KeuanganJenisFilter)
-          }
-          aria-label="Filter Jenis Kas"
-          className="md:col-span-2 px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-        >
-          <option value="semua">Semua Jenis</option>
-          <option value="pemasukan">Pemasukan</option>
-          <option value="pengeluaran">Pengeluaran</option>
-        </select>
+        <div className="md:col-span-2">
+          <FormSelect
+            value={jenisFilter}
+            onChange={(e) =>
+              onJenisFilterChange(e.target.value as KeuanganJenisFilter)
+            }
+            aria-label="Filter jenis kas"
+          >
+            <option value="semua">Semua Jenis</option>
+            <option value="pemasukan">Pemasukan</option>
+            <option value="pengeluaran">Pengeluaran</option>
+          </FormSelect>
+        </div>
 
-        <select
-          value={sumberFilter}
-          onChange={(e) =>
-            onSumberFilterChange(e.target.value as KeuanganSumberFilter)
-          }
-          aria-label="Filter Sumber Kas"
-          className="md:col-span-3 px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-        >
-          <option value="semua">Semua Sumber Kas</option>
-          <option value="otomatis">Otomatis dari Donasi</option>
-          <option value="manual">Input Manual Pengurus</option>
-        </select>
+        <div className="md:col-span-3">
+          <FormSelect
+            value={sumberFilter}
+            onChange={(e) =>
+              onSumberFilterChange(e.target.value as KeuanganSumberFilter)
+            }
+            aria-label="Filter sumber kas"
+          >
+            <option value="semua">Semua Sumber Kas</option>
+            <option value="otomatis">Otomatis dari Donasi</option>
+            <option value="manual">Input Manual Pengurus</option>
+          </FormSelect>
+        </div>
 
-        <input
-          type="month"
-          value={monthFilter}
-          onChange={(e) => onMonthFilterChange(e.target.value)}
-          aria-label="Filter Bulan"
-          className="md:col-span-2 px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-        />
+        <div className="md:col-span-2">
+          <FormInput
+            type="month"
+            value={monthFilter}
+            onChange={(e) => onMonthFilterChange(e.target.value)}
+            aria-label="Filter bulan"
+          />
+        </div>
       </div>
 
       {hasActiveFilter && (

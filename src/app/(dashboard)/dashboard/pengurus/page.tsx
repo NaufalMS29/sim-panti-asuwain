@@ -1,5 +1,6 @@
 import { Baby, HeartHandshake, Wallet, Package } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { DashboardSummaryCard } from "@/components/dashboard/DashboardSummaryCard";
 
 export default async function PengurusDashboardPage() {
   const [totalAnak, totalDonatur] = await Promise.all([
@@ -12,76 +13,64 @@ export default async function PengurusDashboardPage() {
       label: "Total Anak Asuh",
       value: totalAnak,
       icon: Baby,
-      accent: "bg-emerald-50 text-emerald-700 border-emerald-200",
+      tone: "success" as const,
     },
     {
       label: "Donatur Aktif",
       value: totalDonatur,
       icon: HeartHandshake,
-      accent: "bg-blue-50 text-blue-700 border-blue-200",
+      tone: "primary" as const,
     },
     {
       label: "Antrean Verifikasi Donasi",
       value: 0,
       icon: Wallet,
-      accent: "bg-amber-50 text-amber-700 border-amber-200",
+      tone: "gold" as const,
     },
     {
       label: "Item Inventaris Panti",
       value: 0,
       icon: Package,
-      accent: "bg-purple-50 text-purple-700 border-purple-200",
+      tone: "primary" as const,
     },
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
           Dashboard Pengurus Panti
         </h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
           Pantau perkembangan anak asuh, verifikasi donasi masuk, pencatatan
           kas, dan jadwal kegiatan panti.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((item) => {
-          const Icon = item.icon;
           return (
-            <div
+            <DashboardSummaryCard
               key={item.label}
-              className="bg-white border border-gray-200 rounded-2xl p-5 flex items-center justify-between shadow-2xs"
-            >
-              <div>
-                <p className="text-xs font-medium text-gray-500">
-                  {item.label}
-                </p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">
-                  {item.value}
-                </p>
-              </div>
-              <div
-                className={`w-11 h-11 rounded-xl border flex items-center justify-center ${item.accent}`}
-              >
-                <Icon className="w-5 h-5" />
-              </div>
-            </div>
+              label={item.label}
+              value={item.value}
+              icon={item.icon}
+              tone={item.tone}
+            />
           );
         })}
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-2xl p-6">
-        <h2 className="text-base font-bold text-gray-900">
+      <section className="rounded-3xl border border-[#E2E8E5] bg-white p-6 sm:p-8">
+        <h2 className="font-editorial text-2xl font-semibold text-[#13201C]">
           Ringkasan Tugas Operasional
         </h2>
-        <p className="text-sm text-gray-600 mt-1">
+        <p className="mt-2 text-sm leading-relaxed text-[#5A6B65]">
           Gunakan menu navigasi di sebelah kiri untuk memperbarui data
           perkembangan anak panti, memverifikasi bukti transfer donasi, serta
           mencatat arus kas dan stok barang panti.
         </p>
-      </div>
+      </section>
     </div>
   );
 }

@@ -10,13 +10,14 @@ export default async function DataPengurusPage() {
   const user = session?.user as { role?: RoleName } | undefined;
 
   if (!user) redirect("/login");
-  if (!can(user.role, "pengurus:manage")) redirect("/dashboard");
+  if (!can(user.role, "pengurus:view")) redirect("/dashboard");
 
   const pengurusList = await getAllPengurus();
 
   return (
     <PengurusClientPage
       initialPengurus={pengurusList}
+      canManage={can(user.role, "pengurus:manage")}
       canResetPassword={can(user.role, "users:manage")}
     />
   );

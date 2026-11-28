@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { AlertBanner } from "@/components/ui/AlertBanner";
-import { CmsStrukturDTO } from "../../types/cms.types";
+import type { CmsStrukturDTO } from "../../types/cms.types";
 import { StrukturTable } from "./StrukturTable";
 import { StrukturFormModal } from "./StrukturFormModal";
 import { StrukturDeleteModal } from "./StrukturDeleteModal";
@@ -25,7 +25,7 @@ export function StrukturTab({ items }: StrukturTabProps) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-gray-500">
+        <p className="text-xs leading-relaxed text-[#5A6B65]">
           Daftar pengurus yang ditampilkan pada halaman profil publik
           berdasarkan nomor urutan.
         </p>

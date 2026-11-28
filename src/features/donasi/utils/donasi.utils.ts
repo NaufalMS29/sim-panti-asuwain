@@ -1,5 +1,7 @@
 import { DonasiTransactionItem } from "../types/donasi.types";
 
+export { isPdfFile } from "@/lib/utils";
+
 export const REKENING_PANTI = [
   {
     bank: "Bank BRI",
@@ -25,10 +27,6 @@ export function formatRupiah(nominal: number): string {
 
 export function formatEnumLabel(val: string): string {
   return val.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-export function isPdfFile(filePath: string): boolean {
-  return filePath.toLowerCase().split("?")[0].endsWith(".pdf");
 }
 
 function escapeCsvCell(value: string | number | null | undefined): string {

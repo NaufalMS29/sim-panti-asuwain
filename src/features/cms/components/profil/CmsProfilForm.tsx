@@ -8,7 +8,7 @@ import { FormTextarea } from "@/components/ui/FormTextarea";
 import { FormFileInput } from "@/components/ui/FormFileInput";
 import { AlertBanner } from "@/components/ui/AlertBanner";
 import { saveCmsProfilAction } from "../../actions/profil.actions";
-import { CmsProfilPantiDTO } from "../../types/cms.types";
+import type { CmsProfilPantiDTO } from "../../types/cms.types";
 
 interface CmsProfilFormProps {
   initialProfil: CmsProfilPantiDTO | null;
@@ -63,7 +63,7 @@ export function CmsProfilForm({ initialProfil }: CmsProfilFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-2xs"
+      className="space-y-5 rounded-2xl border border-[#E2E8E5] bg-white p-6 shadow-sm"
     >
       {feedback && (
         <AlertBanner
@@ -138,7 +138,7 @@ export function CmsProfilForm({ initialProfil }: CmsProfilFormProps) {
         />
       </div>
 
-      <div className="grid items-start gap-4 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:grid-cols-2">
+      <div className="grid items-start gap-4 rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6] p-4 sm:grid-cols-2">
         <FormFileInput
           label="Gambar QR Code QRIS Donasi"
           accept="image/jpeg,image/png,image/webp"
@@ -149,11 +149,11 @@ export function CmsProfilForm({ initialProfil }: CmsProfilFormProps) {
         />
 
         <div>
-          <span className="mb-1.5 block text-xs font-semibold text-gray-700">
+          <span className="mb-1.5 block text-xs font-semibold text-[#13201C]">
             QRIS Aktif Saat Ini
           </span>
           {initialProfil?.qr_code_qris ? (
-            <div className="inline-block rounded-xl border border-gray-200 bg-white p-2">
+            <div className="inline-block rounded-2xl border border-[#E2E8E5] bg-white p-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={initialProfil.qr_code_qris}
@@ -162,14 +162,14 @@ export function CmsProfilForm({ initialProfil }: CmsProfilFormProps) {
               />
             </div>
           ) : (
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-[#5A6B65]">
               Belum ada gambar QRIS yang diunggah.
             </p>
           )}
         </div>
       </div>
 
-      <div className="flex justify-end border-t border-gray-100 pt-4">
+      <div className="flex justify-end border-t border-[#E2E8E5] pt-4">
         <Button
           type="submit"
           variant="primary"

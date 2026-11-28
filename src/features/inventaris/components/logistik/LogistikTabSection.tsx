@@ -11,8 +11,8 @@ import {
   Search,
   Trash2,
 } from "lucide-react";
-import { Badge, Button } from "@/components/ui";
-import {
+import { Badge, Button, FormInput, FormSelect } from "@/components/ui";
+import type {
   LogistikHabisPakaiItem,
   LogistikKeluarItem,
   LogistikMasukItem,
@@ -91,16 +91,16 @@ export function LogistikTabSection({
   return (
     <div className="space-y-4">
       {/* Sub-navigation Kartu Stok & Toolbar */}
-      <div className="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
+      <div className="space-y-3 rounded-2xl border border-[#E2E8E5] bg-white p-4 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setSubTab("stok")}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+              className={`cursor-pointer rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 ${
                 subTab === "stok"
-                  ? "bg-blue-700 text-white border-blue-700"
-                  : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
+                  ? "border-[#1F4A3D] bg-[#1F4A3D] text-white"
+                  : "border-[#E2E8E5] bg-[#F5F7F6] text-[#5A6B65] hover:bg-[#EAF1EE]"
               }`}
             >
               Saldo Stok Gudang ({logistikList.length})
@@ -108,10 +108,10 @@ export function LogistikTabSection({
             <button
               type="button"
               onClick={() => setSubTab("masuk")}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 ${
                 subTab === "masuk"
-                  ? "bg-emerald-700 text-white border-emerald-700"
-                  : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
+                  ? "border-[#1F4A3D] bg-[#1F4A3D] text-white"
+                  : "border-[#E2E8E5] bg-[#F5F7F6] text-[#5A6B65] hover:bg-[#EAF1EE]"
               }`}
             >
               <ArrowDownLeft className="w-3.5 h-3.5" />
@@ -120,10 +120,10 @@ export function LogistikTabSection({
             <button
               type="button"
               onClick={() => setSubTab("keluar")}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/10 ${
                 subTab === "keluar"
-                  ? "bg-amber-700 text-white border-amber-700"
-                  : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
+                  ? "border-[#1F4A3D] bg-[#1F4A3D] text-white"
+                  : "border-[#E2E8E5] bg-[#F5F7F6] text-[#5A6B65] hover:bg-[#EAF1EE]"
               }`}
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -136,7 +136,7 @@ export function LogistikTabSection({
               type="button"
               variant="secondary"
               size="sm"
-              icon={<Download className="w-4 h-4 text-emerald-700" />}
+              icon={<Download className="w-4 h-4 text-[#1F4A3D]" />}
               onClick={() => exportLogistikCsv(filteredStok)}
               disabled={filteredStok.length === 0}
             >
@@ -171,15 +171,16 @@ export function LogistikTabSection({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2 border-t border-gray-100">
+        <div className="grid grid-cols-1 gap-3 border-t border-[#E2E8E5] pt-3 sm:grid-cols-12">
           <div
             className={`relative ${subTab === "stok" ? "sm:col-span-9" : "sm:col-span-12"}`}
           >
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
+            <FormInput
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              aria-label="Cari data logistik"
               placeholder={
                 subTab === "stok"
                   ? "Cari nama barang atau kategori logistik..."
@@ -187,38 +188,39 @@ export function LogistikTabSection({
                     ? "Cari nama barang, keterangan, atau kode donasi..."
                     : "Cari nama barang, peruntukan, atau pengurus..."
               }
-              className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="pl-9"
             />
           </div>
 
           {subTab === "stok" && (
-            <select
-              value={statusStokFilter}
-              onChange={(e) =>
-                onStatusStokFilterChange(
-                  e.target.value as LogistikStatusStokFilter,
-                )
-              }
-              aria-label="Filter Status Stok"
-              className="sm:col-span-3 px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-            >
-              <option value="semua">Semua Status Stok</option>
-              <option value="menipis">
-                Stok Menipis (&le;{LOW_STOCK_THRESHOLD})
-              </option>
-              <option value="habis">Stok Habis (0)</option>
-            </select>
+            <div className="sm:col-span-3">
+              <FormSelect
+                value={statusStokFilter}
+                onChange={(e) =>
+                  onStatusStokFilterChange(
+                    e.target.value as LogistikStatusStokFilter,
+                  )
+                }
+                aria-label="Filter status stok"
+              >
+                <option value="semua">Semua Status Stok</option>
+                <option value="menipis">
+                  Stok Menipis (&le;{LOW_STOCK_THRESHOLD})
+                </option>
+                <option value="habis">Stok Habis (0)</option>
+              </FormSelect>
+            </div>
           )}
         </div>
       </div>
 
       {/* Konten Sub-Tab 1: Saldo Stok Gudang */}
       {subTab === "stok" && (
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
+        <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-600 uppercase">
+                <tr className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold text-[#5A6B65] uppercase">
                   <th className="py-3.5 px-4">Nama Barang</th>
                   <th className="py-3.5 px-4">Kategori</th>
                   <th className="py-3.5 px-4 text-right">Sisa Stok</th>
@@ -229,12 +231,12 @@ export function LogistikTabSection({
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 text-sm">
+              <tbody className="divide-y divide-[#E2E8E5] text-sm">
                 {filteredStok.length === 0 ? (
                   <tr>
                     <td
                       colSpan={canManage ? 6 : 5}
-                      className="py-10 text-center text-gray-500 text-sm"
+                      className="py-10 text-center text-sm text-[#5A6B65]"
                     >
                       Belum ada data barang logistik habis pakai yang sesuai
                       dengan filter.
@@ -252,25 +254,25 @@ export function LogistikTabSection({
                         key={item.id_logistik}
                         className={
                           isHabis
-                            ? "bg-red-50/40 hover:bg-red-50/70"
+                            ? "bg-[#FEF3F2]/50 hover:bg-[#FEF3F2]"
                             : isMenipis
-                              ? "bg-amber-50/40 hover:bg-amber-50/70"
-                              : "hover:bg-gray-50/70"
+                              ? "bg-[#FFF4DE]/50 hover:bg-[#FFF4DE]"
+                              : "hover:bg-[#F5F7F6]"
                         }
                       >
-                        <td className="py-3.5 px-4 font-semibold text-gray-900">
+                        <td className="py-3.5 px-4 font-semibold text-[#13201C]">
                           {item.nama_barang}
                         </td>
-                        <td className="py-3.5 px-4 text-xs text-gray-600">
+                        <td className="py-3.5 px-4 text-xs text-[#5A6B65]">
                           {item.kategori}
                         </td>
                         <td
                           className={`py-3.5 px-4 text-right font-bold whitespace-nowrap ${
                             isHabis
-                              ? "text-red-700"
+                              ? "text-[#B42318]"
                               : isMenipis
-                                ? "text-amber-700"
-                                : "text-gray-900"
+                                ? "text-[#8A6A1F]"
+                                : "text-[#13201C]"
                           }`}
                         >
                           {item.stok_jumlah} {item.satuan}
@@ -284,7 +286,7 @@ export function LogistikTabSection({
                             <Badge variant="emerald">Tersedia</Badge>
                           )}
                         </td>
-                        <td className="py-3.5 px-4 text-xs text-gray-500">
+                        <td className="py-3.5 px-4 text-xs text-[#5A6B65]">
                           {item.updated_at_display}
                         </td>
                         {canManage && (
@@ -324,11 +326,11 @@ export function LogistikTabSection({
 
       {/* Konten Sub-Tab 2: Riwayat Barang Masuk */}
       {subTab === "masuk" && (
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
+        <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-600 uppercase">
+                <tr className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold text-[#5A6B65] uppercase">
                   <th className="py-3.5 px-4">Tanggal & Sumber</th>
                   <th className="py-3.5 px-4">Nama Barang</th>
                   <th className="py-3.5 px-4">Keterangan</th>
@@ -338,12 +340,12 @@ export function LogistikTabSection({
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 text-sm">
+              <tbody className="divide-y divide-[#E2E8E5] text-sm">
                 {filteredMasuk.length === 0 ? (
                   <tr>
                     <td
                       colSpan={canManage ? 5 : 4}
-                      className="py-10 text-center text-gray-500 text-sm"
+                      className="py-10 text-center text-sm text-[#5A6B65]"
                     >
                       Belum ada riwayat penerimaan logistik.
                     </td>
@@ -352,10 +354,10 @@ export function LogistikTabSection({
                   filteredMasuk.map((m) => (
                     <tr
                       key={m.id_logistik_masuk}
-                      className="hover:bg-gray-50/70"
+                      className="transition-colors duration-200 hover:bg-[#F5F7F6]"
                     >
                       <td className="py-3.5 px-4 text-xs">
-                        <p className="font-semibold text-gray-900">
+                        <p className="font-semibold text-[#13201C]">
                           {m.tanggal_masuk_display}
                         </p>
                         <div className="mt-1">
@@ -375,20 +377,20 @@ export function LogistikTabSection({
                         </div>
                       </td>
                       <td className="py-3.5 px-4 text-xs">
-                        <p className="font-semibold text-gray-900 text-sm">
+                        <p className="text-sm font-semibold text-[#13201C]">
                           {m.nama_barang}
                         </p>
-                        <p className="text-gray-500">{m.kategori}</p>
+                        <p className="text-[#5A6B65]">{m.kategori}</p>
                       </td>
                       <td className="py-3.5 px-4 text-xs max-w-md">
-                        <p className="text-gray-800">{m.keterangan}</p>
+                        <p className="text-[#13201C]">{m.keterangan}</p>
                         {m.pencatat_nama && (
-                          <p className="text-[11px] text-gray-500 mt-0.5">
+                          <p className="mt-0.5 text-[11px] text-[#5A6B65]">
                             Dicatat oleh: {m.pencatat_nama}
                           </p>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-bold text-emerald-700 whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-right font-bold text-[#1F7A4D] whitespace-nowrap">
                         + {m.jumlah_masuk} {m.satuan}
                       </td>
                       {canManage && (
@@ -418,11 +420,11 @@ export function LogistikTabSection({
 
       {/* Konten Sub-Tab 3: Riwayat Barang Keluar */}
       {subTab === "keluar" && (
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
+        <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-600 uppercase">
+                <tr className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold text-[#5A6B65] uppercase">
                   <th className="py-3.5 px-4">Tanggal Keluar</th>
                   <th className="py-3.5 px-4">Nama Barang</th>
                   <th className="py-3.5 px-4">Peruntukan Pemakaian</th>
@@ -432,12 +434,12 @@ export function LogistikTabSection({
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 text-sm">
+              <tbody className="divide-y divide-[#E2E8E5] text-sm">
                 {filteredKeluar.length === 0 ? (
                   <tr>
                     <td
                       colSpan={canManage ? 5 : 4}
-                      className="py-10 text-center text-gray-500 text-sm"
+                      className="py-10 text-center text-sm text-[#5A6B65]"
                     >
                       Belum ada catatan pemakaian logistik keluar.
                     </td>
@@ -446,26 +448,26 @@ export function LogistikTabSection({
                   filteredKeluar.map((k) => (
                     <tr
                       key={k.id_logistik_keluar}
-                      className="hover:bg-gray-50/70"
+                      className="transition-colors duration-200 hover:bg-[#F5F7F6]"
                     >
-                      <td className="py-3.5 px-4 text-xs font-semibold text-gray-900">
+                      <td className="py-3.5 px-4 text-xs font-semibold text-[#13201C]">
                         {k.tanggal_keluar_display}
                       </td>
                       <td className="py-3.5 px-4 text-xs">
-                        <p className="font-semibold text-gray-900 text-sm">
+                        <p className="text-sm font-semibold text-[#13201C]">
                           {k.nama_barang}
                         </p>
-                        <p className="text-gray-500">{k.kategori}</p>
+                        <p className="text-[#5A6B65]">{k.kategori}</p>
                       </td>
                       <td className="py-3.5 px-4 text-xs max-w-md">
-                        <p className="text-gray-800">{k.peruntukan}</p>
+                        <p className="text-[#13201C]">{k.peruntukan}</p>
                         {k.pencatat_nama && (
-                          <p className="text-[11px] text-gray-500 mt-0.5">
+                          <p className="mt-0.5 text-[11px] text-[#5A6B65]">
                             Dicatat oleh: {k.pencatat_nama}
                           </p>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-bold text-red-700 whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-right font-bold text-[#B42318] whitespace-nowrap">
                         - {k.jumlah_keluar} {k.satuan}
                       </td>
                       {canManage && (

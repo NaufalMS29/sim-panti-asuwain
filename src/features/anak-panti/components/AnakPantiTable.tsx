@@ -12,7 +12,7 @@ import {
   Minus,
 } from "lucide-react";
 import { Badge, Button, EmptyTableRow } from "@/components/ui";
-import { AnakPantiItem } from "../types/anak-panti.types";
+import type { AnakPantiItem } from "../types/anak-panti.types";
 import { formatEnumLabel } from "../utils/anak-panti.utils";
 
 interface AnakPantiTableProps {
@@ -37,11 +37,11 @@ export function AnakPantiTable({
   onDelete,
 }: AnakPantiTableProps) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
+    <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-600 uppercase">
+            <tr className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold uppercase tracking-wide text-[#5A6B65]">
               <th className="py-3.5 px-4">Nama Anak & Akun</th>
               <th className="py-3.5 px-4">Tempat, Tanggal Lahir</th>
               <th className="py-3.5 px-4">Kategori Sosial</th>
@@ -51,7 +51,7 @@ export function AnakPantiTable({
               <th className="py-3.5 px-4 text-right">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200 text-sm">
+          <tbody className="divide-y divide-[#E2E8E5] text-sm">
             {data.length === 0 ? (
               <EmptyTableRow
                 colSpan={7}
@@ -85,19 +85,19 @@ export function AnakPantiTable({
                 ).length;
 
                 return (
-                  <tr key={item.id_anak} className="hover:bg-gray-50/70">
+                  <tr key={item.id_anak} className="transition-colors hover:bg-[#F5F7F6]">
                     <td className="py-3.5 px-4">
-                      <p className="font-semibold text-gray-900">
+                      <p className="font-semibold text-[#13201C]">
                         {item.nama_anak}
                       </p>
-                      <p className="text-xs text-gray-500 mt-0.5">
+                      <p className="mt-0.5 text-xs text-[#5A6B65]">
                         NIK:{" "}
                         <span className="font-mono">{item.nik || "-"}</span>
                         {item.username && (
                           <>
                             {" "}
                             •{" "}
-                            <span className="font-mono text-gray-700">
+                            <span className="font-mono text-[#13201C]">
                               {item.username}
                             </span>
                           </>
@@ -105,11 +105,11 @@ export function AnakPantiTable({
                       </p>
                     </td>
 
-                    <td className="py-3.5 px-4 text-xs text-gray-700">
-                      <p className="font-medium text-gray-900">
+                    <td className="px-4 py-3.5 text-xs text-[#5A6B65]">
+                      <p className="font-medium text-[#13201C]">
                         {item.tempat_lahir}, {item.tanggal_lahir_display}
                       </p>
-                      <p className="text-gray-500 mt-0.5">
+                      <p className="mt-0.5 text-[#5A6B65]">
                         {formatEnumLabel(item.jenis_kelamin)}
                       </p>
                     </td>
@@ -133,7 +133,7 @@ export function AnakPantiTable({
                           <div>
                             <Link
                               href="/dashboard/data-alumni"
-                              className="text-[11px] font-medium text-purple-700 hover:underline"
+                              className="text-[11px] font-medium text-[#8A6A1F] hover:underline"
                             >
                               Lihat di Data Alumni
                             </Link>
@@ -161,10 +161,10 @@ export function AnakPantiTable({
                             title={`${doc.title}: ${
                               doc.ready ? "Sudah diunggah" : "Belum ada"
                             }`}
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition ${
+                            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold transition-colors ${
                               doc.ready
-                                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                : "bg-gray-50 text-gray-400 border-gray-200 border-dashed group-hover:border-gray-300"
+                                ? "border-[#1F7A4D]/20 bg-[#EAF1EE] text-[#1F7A4D]"
+                                : "border-dashed border-[#E2E8E5] bg-[#F5F7F6] text-[#5A6B65] group-hover:border-[#1F4A3D]/30"
                             }`}
                           >
                             {doc.ready ? (
@@ -176,7 +176,7 @@ export function AnakPantiTable({
                           </span>
                         ))}
                       </Link>
-                      <p className="text-[11px] text-gray-500 mt-1">
+                      <p className="mt-1 text-[11px] text-[#5A6B65]">
                         {completedPrimaryCount === 3
                           ? "Dokumen utama lengkap"
                           : `${completedPrimaryCount}/3 dokumen utama`}
@@ -186,7 +186,7 @@ export function AnakPantiTable({
                       </p>
                     </td>
 
-                    <td className="py-3.5 px-4 text-xs text-gray-600">
+                    <td className="px-4 py-3.5 text-xs text-[#5A6B65]">
                       {item.tanggal_masuk_display}
                     </td>
 
@@ -195,7 +195,7 @@ export function AnakPantiTable({
                         <Link
                           href={`/dashboard/data-anak-panti/${item.id_anak}`}
                           title="Kelola Berkas Dokumen Anak"
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#1F4A3D]/20 bg-[#EAF1EE] px-3 py-1.5 text-xs font-semibold text-[#1F4A3D] transition-all duration-200 hover:bg-[#1F4A3D] hover:text-white active:scale-[0.99]"
                         >
                           <FileText className="w-3.5 h-3.5" />
                           Berkas ({item.berkas_count})

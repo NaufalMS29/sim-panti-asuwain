@@ -10,8 +10,8 @@ import {
   Search,
   Trash2,
 } from "lucide-react";
-import { Badge, Button } from "@/components/ui";
-import {
+import { Badge, Button, FormInput, FormSelect } from "@/components/ui";
+import type {
   InventarisBarangItem,
   KondisiInventarisType,
 } from "../../types/inventaris.types";
@@ -79,55 +79,60 @@ export function InventarisTabSection({
   return (
     <div className="space-y-4">
       {/* Filter & Action Toolbar */}
-      <div className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 flex-1">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E2E8E5] bg-white p-4 shadow-sm lg:flex-row lg:items-center">
+        <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-12">
           <div className="relative sm:col-span-6">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#5A6B65]" />
+            <FormInput
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari kode aset, nama barang, lokasi, atau kode donasi..."
-              className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              aria-label="Cari aset inventaris"
+              className="pl-9"
             />
           </div>
 
-          <select
-            value={kondisiFilter}
-            onChange={(e) =>
-              setKondisiFilter(
-                e.target.value as "semua" | KondisiInventarisType,
-              )
-            }
-            aria-label="Filter Kondisi"
-            className="sm:col-span-3 px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-          >
-            <option value="semua">Semua Kondisi</option>
-            <option value="baik">Baik</option>
-            <option value="rusak_ringan">Rusak Ringan</option>
-            <option value="rusak_berat">Rusak Berat</option>
-          </select>
+          <div className="sm:col-span-3">
+            <FormSelect
+              value={kondisiFilter}
+              onChange={(e) =>
+                setKondisiFilter(
+                  e.target.value as "semua" | KondisiInventarisType,
+                )
+              }
+              aria-label="Filter kondisi inventaris"
+            >
+              <option value="semua">Semua Kondisi</option>
+              <option value="baik">Baik</option>
+              <option value="rusak_ringan">Rusak Ringan</option>
+              <option value="rusak_berat">Rusak Berat</option>
+            </FormSelect>
+          </div>
 
-          <select
-            value={sumberFilter}
-            onChange={(e) =>
-              setSumberFilter(e.target.value as "semua" | "donasi" | "manual")
-            }
-            aria-label="Filter Sumber Aset"
-            className="sm:col-span-3 px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-          >
-            <option value="semua">Semua Sumber</option>
-            <option value="donasi">Otomatis dari Donasi</option>
-            <option value="manual">Pengadaan Mandiri</option>
-          </select>
+          <div className="sm:col-span-3">
+            <FormSelect
+              value={sumberFilter}
+              onChange={(e) =>
+                setSumberFilter(
+                  e.target.value as "semua" | "donasi" | "manual",
+                )
+              }
+              aria-label="Filter sumber aset"
+            >
+              <option value="semua">Semua Sumber</option>
+              <option value="donasi">Otomatis dari Donasi</option>
+              <option value="manual">Pengadaan Mandiri</option>
+            </FormSelect>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Button
             type="button"
             variant="secondary"
             size="sm"
-            icon={<Download className="w-4 h-4 text-emerald-700" />}
+            icon={<Download className="w-4 h-4 text-[#1F4A3D]" />}
             onClick={() => exportInventarisCsv(filteredItems)}
             disabled={filteredItems.length === 0}
           >
@@ -149,11 +154,11 @@ export function InventarisTabSection({
       </div>
 
       {/* Tabel Inventaris Barang */}
-      <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
+      <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-600 uppercase">
+              <tr className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold text-[#5A6B65] uppercase">
                 <th className="py-3.5 px-4">Kode & Sumber</th>
                 <th className="py-3.5 px-4">Nama Barang & Keterangan</th>
                 <th className="py-3.5 px-4">Lokasi & Tgl Perolehan</th>
@@ -162,21 +167,24 @@ export function InventarisTabSection({
                 {canManage && <th className="py-3.5 px-4 text-right">Aksi</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200 text-sm">
+            <tbody className="divide-y divide-[#E2E8E5] text-sm">
               {filteredItems.length === 0 ? (
                 <tr>
                   <td
                     colSpan={canManage ? 6 : 5}
-                    className="py-10 text-center text-gray-500 text-sm"
+                    className="py-10 text-center text-sm text-[#5A6B65]"
                   >
                     Belum ada data aset inventaris yang sesuai dengan filter.
                   </td>
                 </tr>
               ) : (
                 filteredItems.map((item) => (
-                  <tr key={item.id_inventaris} className="hover:bg-gray-50/70">
+                  <tr
+                    key={item.id_inventaris}
+                    className="transition-colors duration-200 hover:bg-[#F5F7F6]"
+                  >
                     <td className="py-3.5 px-4 text-xs">
-                      <p className="font-mono font-bold text-gray-900">
+                      <p className="font-mono font-bold text-[#13201C]">
                         {item.kode_inventaris}
                       </p>
                       <div className="mt-1">
@@ -197,27 +205,27 @@ export function InventarisTabSection({
                     </td>
 
                     <td className="py-3.5 px-4 text-xs max-w-sm">
-                      <p className="font-semibold text-gray-900 text-sm">
+                      <p className="text-sm font-semibold text-[#13201C]">
                         {item.nama_barang}
                       </p>
                       {item.keterangan && (
-                        <p className="text-gray-500 mt-0.5 leading-relaxed">
+                        <p className="mt-0.5 leading-relaxed text-[#5A6B65]">
                           {item.keterangan}
                         </p>
                       )}
                     </td>
 
                     <td className="py-3.5 px-4 text-xs">
-                      <p className="inline-flex items-center gap-1 font-medium text-gray-800">
-                        <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      <p className="inline-flex items-center gap-1 font-medium text-[#13201C]">
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#1F4A3D]" />
                         {item.lokasi_penyimpanan}
                       </p>
-                      <p className="text-[11px] text-gray-500 mt-0.5">
+                      <p className="mt-0.5 text-[11px] text-[#5A6B65]">
                         Perolehan: {item.tgl_perolehan_display}
                       </p>
                     </td>
 
-                    <td className="py-3.5 px-4 text-center font-bold text-gray-900 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-center font-bold text-[#13201C] whitespace-nowrap">
                       {item.jumlah} Unit
                     </td>
 

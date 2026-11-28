@@ -8,7 +8,7 @@ import {
   FormTextarea,
   Modal,
 } from "@/components/ui";
-import {
+import type {
   AlumniActionResponse,
   AlumniListItem,
   EligibleAnakOption,
@@ -86,7 +86,7 @@ export function AlumniFormModal({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {editingItem ? (
-          <div className="p-3 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-900">
+          <div className="rounded-2xl border border-[#C9A24A]/30 bg-[#FBF6E8] p-3 text-xs text-[#8A6A1F]">
             Alumni: <strong>{editingItem.nama_anak}</strong>
           </div>
         ) : (
@@ -100,7 +100,6 @@ export function AlumniFormModal({
               <option
                 key={anak.id_anak}
                 value={String(anak.id_anak)}
-                className="text-gray-900 bg-white"
               >
                 {anak.nama_anak}
                 {anak.nik ? ` (${anak.nik})` : ""}

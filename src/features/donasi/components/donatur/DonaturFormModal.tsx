@@ -8,8 +8,8 @@ import {
   FormTextarea,
   Modal,
 } from "@/components/ui";
-import { DonaturFormInput } from "../../schemas/donasi.schema";
-import { DonaturItem } from "../../types/donasi.types";
+import type { DonaturFormInput } from "../../schemas/donasi.schema";
+import type { DonaturItem } from "../../types/donasi.types";
 import { formatEnumLabel } from "../../utils/donasi.utils";
 
 interface DonaturFormModalProps {

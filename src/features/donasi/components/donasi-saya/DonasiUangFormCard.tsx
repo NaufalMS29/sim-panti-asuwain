@@ -9,7 +9,7 @@ import {
   FormSelect,
   FormTextarea,
 } from "@/components/ui";
-import { MetodePembayaranType } from "../../types/donasi.types";
+import type { MetodePembayaranType } from "../../types/donasi.types";
 import {
   formatRupiah,
   NOMINAL_PRESETS,
@@ -68,13 +68,13 @@ export function DonasiUangFormCard({
   };
 
   return (
-    <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div className="space-y-3 bg-slate-50 border border-slate-200 rounded-xl p-4 h-fit">
-        <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
-          <Building2 className="w-4 h-4 text-blue-700" />
+    <div className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-3">
+      <div className="h-fit space-y-3 rounded-2xl border border-[#E2E8E5] bg-[#F5F7F6] p-4">
+        <div className="flex items-center gap-2 text-xs font-bold text-[#13201C]">
+          <Building2 className="w-4 h-4 text-[#1F4A3D]" />
           Rekening Resmi Panti Asuhan
         </div>
-        <p className="text-xs text-slate-600 leading-relaxed">
+        <p className="text-xs leading-relaxed text-[#5A6B65]">
           Lakukan transfer atau pembayaran QRIS ke rekening berikut, kemudian
           unggah bukti pembayarannya pada formulir di samping.
         </p>
@@ -83,13 +83,13 @@ export function DonasiUangFormCard({
           {REKENING_PANTI.map((rek) => (
             <div
               key={rek.bank}
-              className="p-3 rounded-lg bg-white border border-slate-200 text-xs space-y-0.5"
+              className="space-y-0.5 rounded-xl border border-[#E2E8E5] bg-white p-3 text-xs"
             >
-              <p className="font-bold text-blue-800">{rek.bank}</p>
-              <p className="font-mono font-semibold text-gray-900 text-sm">
+              <p className="font-bold text-[#1F4A3D]">{rek.bank}</p>
+              <p className="text-sm font-mono font-semibold text-[#13201C]">
                 {rek.nomor}
               </p>
-              <p className="text-gray-500">a.n. {rek.atasNama}</p>
+              <p className="text-[#5A6B65]">a.n. {rek.atasNama}</p>
             </div>
           ))}
         </div>
@@ -97,10 +97,10 @@ export function DonasiUangFormCard({
 
       <form onSubmit={handleSubmit} className="lg:col-span-2 space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+          <label className="mb-1.5 block text-xs font-semibold text-[#13201C]">
             Pilih Nominal Cepat atau Ketik Nominal (Rp)
           </label>
-          <div className="flex flex-wrap gap-2 mb-2.5">
+          <div className="mb-2.5 flex flex-wrap gap-2">
             {NOMINAL_PRESETS.map((preset) => (
               <button
                 key={preset}
@@ -108,10 +108,10 @@ export function DonasiUangFormCard({
                 onClick={() =>
                   setUangForm({ ...uangForm, nominal: String(preset) })
                 }
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.99] ${
                   Number(uangForm.nominal) === preset
-                    ? "bg-blue-700 text-white border-blue-700"
-                    : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
+                    ? "border-[#1F4A3D] bg-[#1F4A3D] text-white"
+                    : "border-[#E2E8E5] bg-[#F5F7F6] text-[#5A6B65] hover:bg-[#EAF1EE] hover:text-[#13201C]"
                 }`}
               >
                 {formatRupiah(preset)}
@@ -177,14 +177,14 @@ export function DonasiUangFormCard({
           onChange={(e) => setUangFile(e.target.files?.[0] ?? null)}
         />
 
-        <label className="flex items-center gap-2 text-xs text-gray-700 cursor-pointer">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-[#5A6B65]">
           <input
             type="checkbox"
             checked={uangForm.is_anonim}
             onChange={(e) =>
               setUangForm({ ...uangForm, is_anonim: e.target.checked })
             }
-            className="rounded border-gray-300"
+            className="rounded border-[#E2E8E5] accent-[#1F4A3D]"
           />
           Sembunyikan nama saya pada laporan publik (tampilkan sebagai{" "}
           <strong>Hamba Allah</strong>)

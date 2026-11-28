@@ -214,12 +214,6 @@ export async function getAllJadwalKunjungan(): Promise<JadwalKunjunganDTO[]> {
   });
 }
 
-export async function getPendingKunjunganCount(): Promise<number> {
-  return prisma.jadwal_kunjungan.count({
-    where: { status_kunjungan: "pending" },
-  });
-}
-
 export async function verifyJadwalKunjungan(params: {
   id_kunjungan: number;
   status_kunjungan: "disetujui" | "ditolak";

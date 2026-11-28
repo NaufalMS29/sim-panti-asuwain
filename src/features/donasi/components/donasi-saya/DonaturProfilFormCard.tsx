@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { Button, FormInput, FormSelect, FormTextarea } from "@/components/ui";
-import { DonaturFormInput } from "../../schemas/donasi.schema";
-import { DonaturItem } from "../../types/donasi.types";
+import type { DonaturFormInput } from "../../schemas/donasi.schema";
+import type { DonaturItem } from "../../types/donasi.types";
 import { formatEnumLabel } from "../../utils/donasi.utils";
 
 interface DonaturProfilFormCardProps {
@@ -34,7 +34,7 @@ export function DonaturProfilFormCard({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 space-y-4 max-w-2xl">
+    <form onSubmit={handleSubmit} className="max-w-2xl space-y-5 p-6 sm:p-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <FormInput
           label="Nama Lengkap / Instansi Donatur"

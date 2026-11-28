@@ -1,48 +1,50 @@
 "use client";
 
 import { CalendarDays, Clock, CheckCircle2, XCircle } from "lucide-react";
-import { JadwalKunjunganDTO } from "../../types/kunjungan.types";
+
+type StatTone = "primary" | "warning" | "success" | "danger";
+
+const TONE_CLASSES: Record<StatTone, string> = {
+  primary: "bg-[#EAF1EE] text-[#1F4A3D] border-[#1F4A3D]/15",
+  warning: "bg-[#FFF4DE] text-[#8A5A00] border-[#E2C47A]",
+  success: "bg-[#EAF1EE] text-[#1F7A4D] border-[#1F7A4D]/20",
+  danger: "bg-[#FEF3F2] text-[#B42318] border-[#B42318]/20",
+};
 
 interface KunjunganStatsCardsProps {
-  data: JadwalKunjunganDTO[];
+  counts: {
+    all: number;
+    pending: number;
+    disetujui: number;
+    ditolak: number;
+  };
 }
 
-export function KunjunganStatsCards({ data }: KunjunganStatsCardsProps) {
-  const totalCount = data.length;
-  const pendingCount = data.filter(
-    (item) => item.status_kunjungan === "pending",
-  ).length;
-  const approvedCount = data.filter(
-    (item) => item.status_kunjungan === "disetujui",
-  ).length;
-  const rejectedCount = data.filter(
-    (item) => item.status_kunjungan === "ditolak",
-  ).length;
-
+export function KunjunganStatsCards({ counts }: KunjunganStatsCardsProps) {
   const cards = [
     {
       label: "Total Pengajuan",
-      value: totalCount,
+      value: counts.all,
       icon: CalendarDays,
-      iconBg: "bg-blue-50 text-blue-700 border-blue-200",
+      tone: "primary" as const,
     },
     {
       label: "Menunggu Verifikasi",
-      value: pendingCount,
+      value: counts.pending,
       icon: Clock,
-      iconBg: "bg-amber-50 text-amber-700 border-amber-200",
+      tone: "warning" as const,
     },
     {
       label: "Jadwal Disetujui",
-      value: approvedCount,
+      value: counts.disetujui,
       icon: CheckCircle2,
-      iconBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
+      tone: "success" as const,
     },
     {
       label: "Ditolak",
-      value: rejectedCount,
+      value: counts.ditolak,
       icon: XCircle,
-      iconBg: "bg-red-50 text-red-700 border-red-200",
+      tone: "danger" as const,
     },
   ];
 
@@ -53,15 +55,18 @@ export function KunjunganStatsCards({ data }: KunjunganStatsCardsProps) {
         return (
           <div
             key={card.label}
-            className="flex items-center justify-between rounded-2xl border border-gray-200 bg-white p-5 shadow-2xs"
+            className="flex items-center justify-between gap-4 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-sm"
           >
-            <div>
-              <p className="text-xs font-medium text-gray-500">{card.label}</p>
-              <p className="mt-1 text-2xl font-bold text-gray-900">
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-[#5A6B65]">{card.label}</p>
+              <p className="mt-1 font-editorial text-3xl font-semibold text-[#13201C]">
                 {card.value}
               </p>
             </div>
-            <div className={`rounded-xl border p-3 ${card.iconBg}`}>
+            <div
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${TONE_CLASSES[card.tone]}`}
+              aria-hidden="true"
+            >
               <Icon className="h-5 w-5" />
             </div>
           </div>

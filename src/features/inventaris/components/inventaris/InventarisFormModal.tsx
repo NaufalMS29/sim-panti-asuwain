@@ -9,8 +9,8 @@ import {
   FormTextarea,
   Modal,
 } from "@/components/ui";
-import { InventarisBarangFormInput } from "../../schemas/inventaris.schema";
-import {
+import type { InventarisBarangFormInput } from "../../schemas/inventaris.schema";
+import type {
   InventarisBarangItem,
   KondisiInventarisType,
 } from "../../types/inventaris.types";
@@ -73,8 +73,8 @@ export function InventarisFormModal({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {isFromDonasi && (
-          <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-800 flex items-start gap-2">
-            <Info className="w-4 h-4 shrink-0 mt-0.5 text-blue-700" />
+          <div className="flex items-start gap-2 rounded-2xl border border-[#1F4A3D]/15 bg-[#EAF1EE] p-3 text-xs text-[#1F4A3D]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4A3D]" />
             <span>
               Aset ini tercatat otomatis dari donasi{" "}
               <strong className="font-mono">{editingItem?.kode_donasi}</strong>.
@@ -161,7 +161,7 @@ export function InventarisFormModal({
           onChange={(e) => setForm({ ...form, keterangan: e.target.value })}
         />
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
+        <div className="flex justify-end gap-2 border-t border-[#E2E8E5] pt-3">
           <Button type="button" variant="secondary" onClick={onClose}>
             Batal
           </Button>

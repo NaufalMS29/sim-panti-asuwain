@@ -11,7 +11,7 @@ import {
   createCmsStrukturAction,
   updateCmsStrukturAction,
 } from "../../actions/struktur.actions";
-import { CmsStrukturDTO } from "../../types/cms.types";
+import type { CmsStrukturDTO } from "../../types/cms.types";
 
 interface StrukturFormModalProps {
   open: boolean;
@@ -121,7 +121,7 @@ export function StrukturFormModal({
           onChange={(e) => setFotoFile(e.target.files?.[0] ?? null)}
         />
 
-        <div className="flex justify-end gap-2 border-t border-gray-100 pt-3">
+        <div className="flex flex-col-reverse justify-end gap-2 border-t border-[#E2E8E5] pt-3 sm:flex-row">
           <Button variant="secondary" disabled={isPending} onClick={onClose}>
             Batal
           </Button>

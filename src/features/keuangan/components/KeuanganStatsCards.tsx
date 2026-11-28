@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarRange, TrendingDown, TrendingUp, Wallet } from "lucide-react";
-import { KeuanganSummary } from "../types/keuangan.types";
+import type { KeuanganSummary } from "../types/keuangan.types";
 import { formatRupiah } from "../utils/keuangan.utils";
 
 interface KeuanganStatsCardsProps {
@@ -12,81 +12,81 @@ export function KeuanganStatsCards({ summary }: KeuanganStatsCardsProps) {
   const arusBulanIni = summary.pemasukanBulanIni - summary.pengeluaranBulanIni;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs space-y-2">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="space-y-2 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-gray-500">
+          <p className="text-xs font-medium text-[#5A6B65]">
             Saldo Kas Saat Ini
           </p>
-          <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#1F4A3D]/15 bg-[#EAF1EE] text-[#1F4A3D]">
             <Wallet className="w-4 h-4" />
           </div>
         </div>
         <p
-          className={`text-xl font-bold ${
-            summary.saldoAkhir < 0 ? "text-red-600" : "text-gray-900"
+          className={`font-editorial text-2xl font-semibold ${
+            summary.saldoAkhir < 0 ? "text-[#B42318]" : "text-[#13201C]"
           }`}
         >
           {formatRupiah(summary.saldoAkhir)}
         </p>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-[11px] text-[#5A6B65]">
           Akumulasi seluruh pemasukan dikurangi pengeluaran
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs space-y-2">
+      <div className="space-y-2 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-gray-500">
+          <p className="text-xs font-medium text-[#5A6B65]">
             Total Pemasukan Kas
           </p>
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#1F7A4D]/20 bg-[#EAF1EE] text-[#1F7A4D]">
             <TrendingUp className="w-4 h-4" />
           </div>
         </div>
-        <p className="text-xl font-bold text-emerald-700">
+        <p className="font-editorial text-2xl font-semibold text-[#1F7A4D]">
           {formatRupiah(summary.totalPemasukan)}
         </p>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-[11px] text-[#5A6B65]">
           Dari Donasi:{" "}
           <strong>{formatRupiah(summary.pemasukanDariDonasi)}</strong>
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs space-y-2">
+      <div className="space-y-2 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-gray-500">
+          <p className="text-xs font-medium text-[#5A6B65]">
             Total Pengeluaran Kas
           </p>
-          <div className="w-9 h-9 rounded-xl bg-red-50 text-red-700 border border-red-200 flex items-center justify-center">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#B42318]/20 bg-[#FEF3F2] text-[#B42318]">
             <TrendingDown className="w-4 h-4" />
           </div>
         </div>
-        <p className="text-xl font-bold text-red-700">
+        <p className="font-editorial text-2xl font-semibold text-[#B42318]">
           {formatRupiah(summary.totalPengeluaran)}
         </p>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-[11px] text-[#5A6B65]">
           Operasional, pendidikan, konsumsi & kebutuhan anak
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs space-y-2">
+      <div className="space-y-2 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-gray-500">
+          <p className="text-xs font-medium text-[#5A6B65]">
             Surplus / Defisit Bulan Ini
           </p>
-          <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center justify-center">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#C9A24A]/30 bg-[#FBF6E8] text-[#8A6A1F]">
             <CalendarRange className="w-4 h-4" />
           </div>
         </div>
         <p
-          className={`text-xl font-bold ${
-            arusBulanIni >= 0 ? "text-emerald-700" : "text-red-600"
+          className={`font-editorial text-2xl font-semibold ${
+            arusBulanIni >= 0 ? "text-[#1F7A4D]" : "text-[#B42318]"
           }`}
         >
           {arusBulanIni >= 0 ? "+" : ""}
           {formatRupiah(arusBulanIni)}
         </p>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-[11px] text-[#5A6B65]">
           Masuk {formatRupiah(summary.pemasukanBulanIni)} • Keluar{" "}
           {formatRupiah(summary.pengeluaranBulanIni)}
         </p>

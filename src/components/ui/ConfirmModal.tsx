@@ -20,9 +20,9 @@ interface ConfirmModalProps {
 }
 
 const ICON_WRAPPER_CLASSES: Record<ConfirmVariant, string> = {
-  danger: "bg-red-50 text-red-600 border-red-200",
-  primary: "bg-blue-50 text-blue-600 border-blue-200",
-  success: "bg-emerald-50 text-emerald-600 border-emerald-200",
+  danger: "bg-[#FEF3F2] text-[#B42318] border-[#B42318]/20",
+  primary: "bg-[#EAF1EE] text-[#1F4A3D] border-[#1F4A3D]/15",
+  success: "bg-[#EAF1EE] text-[#1F7A4D] border-[#1F7A4D]/20",
 };
 
 export function ConfirmModal({
@@ -51,12 +51,12 @@ export function ConfirmModal({
           >
             <AlertTriangle className="w-5 h-5" />
           </div>
-          <div className="text-sm text-gray-600 leading-relaxed pt-0.5">
+          <div className="text-sm text-[#5A6B65] leading-relaxed pt-0.5">
             {description}
           </div>
         </div>
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
+        <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E8E5]">
           <Button variant="secondary" disabled={loading} onClick={onClose}>
             {cancelLabel}
           </Button>

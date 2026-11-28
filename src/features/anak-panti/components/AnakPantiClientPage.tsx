@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Plus, Download } from "lucide-react";
 import { can } from "@/lib/rbac";
 import { AlertBanner, Button, ConfirmModal } from "@/components/ui";
-import { RoleName } from "@/features/auth/types/auth.types";
-import {
+import type { RoleName } from "@/features/auth/types/auth.types";
+import type {
   AnakPantiActionResponse,
   AnakPantiItem,
 } from "../types/anak-panti.types";
@@ -19,9 +19,12 @@ import {
 } from "../utils/anak-panti.utils";
 import {
   AnakPantiStatsCards,
-  KepengasuhanFilterType,
+  type KepengasuhanFilterType,
 } from "./AnakPantiStatsCards";
-import { AnakPantiFilterBar, BerkasFilterType } from "./AnakPantiFilterBar";
+import {
+  AnakPantiFilterBar,
+  type BerkasFilterType,
+} from "./AnakPantiFilterBar";
 import { AnakPantiTable } from "./AnakPantiTable";
 import { AnakPantiFormModal } from "./AnakPantiFormModal";
 
@@ -140,8 +143,10 @@ export function AnakPantiClientPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Data Anak Panti</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
+            Data Anak Panti
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
             Kelola biodata anak asuh, pantau status kepengasuhan aktif maupun
             alumni, serta cek kelengkapan berkas utama.
           </p>
@@ -153,7 +158,7 @@ export function AnakPantiClientPage({
             size="md"
             disabled={filteredData.length === 0}
             title="Unduh rekapitulasi biodata dan kelengkapan berkas dalam format CSV"
-            icon={<Download className="w-4 h-4 text-emerald-700" />}
+            icon={<Download className="w-4 h-4 text-[#1F4A3D]" />}
             onClick={handleExportCsv}
           >
             Ekspor CSV ({filteredData.length})
@@ -253,15 +258,15 @@ export function AnakPantiClientPage({
           resetTarget && (
             <>
               Reset password akun{" "}
-              <span className="font-semibold font-mono text-gray-900">
+              <span className="font-mono font-semibold text-[#13201C]">
                 {resetTarget.username}
               </span>{" "}
               milik{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {resetTarget.nama_anak}
               </span>{" "}
               kembali ke password default{" "}
-              <span className="font-semibold font-mono text-blue-700">
+              <span className="font-mono font-semibold text-[#1F4A3D]">
                 asuwain123
               </span>
               ?
@@ -282,7 +287,7 @@ export function AnakPantiClientPage({
           deleteTarget && (
             <>
               Hapus data anak{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {deleteTarget.nama_anak}
               </span>{" "}
               beserta seluruh berkas dokumen dan akun loginnya secara permanen?

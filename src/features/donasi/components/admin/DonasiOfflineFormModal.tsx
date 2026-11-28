@@ -8,7 +8,7 @@ import {
   FormSelect,
   Modal,
 } from "@/components/ui";
-import {
+import type {
   DonaturItem,
   KategoriBarangDonasiType,
   MetodePembayaranType,
@@ -111,10 +111,10 @@ export function DonasiOfflineFormModal({
             <button
               type="button"
               onClick={() => setCreateType("uang")}
-              className={`flex-1 py-2 rounded-lg text-xs font-bold border cursor-pointer ${
+              className={`flex-1 cursor-pointer rounded-full border px-4 py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.99] ${
                 createType === "uang"
-                  ? "bg-blue-700 text-white border-blue-700"
-                  : "bg-gray-50 text-gray-700 border-gray-200"
+                  ? "border-[#1F4A3D] bg-[#1F4A3D] text-white"
+                  : "border-[#E2E8E5] bg-[#F5F7F6] text-[#5A6B65] hover:bg-[#EAF1EE]"
               }`}
             >
               Donasi Uang
@@ -122,10 +122,10 @@ export function DonasiOfflineFormModal({
             <button
               type="button"
               onClick={() => setCreateType("barang")}
-              className={`flex-1 py-2 rounded-lg text-xs font-bold border cursor-pointer ${
+              className={`flex-1 cursor-pointer rounded-full border px-4 py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.99] ${
                 createType === "barang"
-                  ? "bg-blue-700 text-white border-blue-700"
-                  : "bg-gray-50 text-gray-700 border-gray-200"
+                  ? "border-[#1F4A3D] bg-[#1F4A3D] text-white"
+                  : "border-[#E2E8E5] bg-[#F5F7F6] text-[#5A6B65] hover:bg-[#EAF1EE]"
               }`}
             >
               Donasi Barang
@@ -282,27 +282,27 @@ export function DonasiOfflineFormModal({
               onChange={(e) => setForm({ ...form, catatan: e.target.value })}
             />
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-gray-700">
-              <label className="flex items-center gap-2 cursor-pointer">
+            <div className="flex flex-col justify-between gap-2 text-sm text-[#5A6B65] sm:flex-row sm:items-center">
+              <label className="flex cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"
                   checked={form.is_anonim}
                   onChange={(e) =>
                     setForm({ ...form, is_anonim: e.target.checked })
                   }
-                  className="rounded border-gray-300"
+                  className="rounded border-[#E2E8E5] accent-[#1F4A3D]"
                 />
                 Tandai sebagai Anonim
               </label>
 
-              <label className="flex items-center gap-2 cursor-pointer">
+              <label className="flex cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"
                   checked={form.auto_verify}
                   onChange={(e) =>
                     setForm({ ...form, auto_verify: e.target.checked })
                   }
-                  className="rounded border-gray-300"
+                  className="rounded border-[#E2E8E5] accent-[#1F4A3D]"
                 />
                 Langsung <strong>Terverifikasi</strong>
               </label>

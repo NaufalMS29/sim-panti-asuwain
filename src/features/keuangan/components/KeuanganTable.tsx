@@ -9,7 +9,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Badge, Button } from "@/components/ui";
-import { TransaksiKasItem } from "../types/keuangan.types";
+import type { TransaksiKasItem } from "../types/keuangan.types";
 import { formatRupiah } from "../utils/keuangan.utils";
 
 interface KeuanganTableProps {
@@ -30,11 +30,11 @@ export function KeuanganTable({
   onDelete,
 }: KeuanganTableProps) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
+    <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-600 uppercase">
+            <tr className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold text-[#5A6B65] uppercase">
               <th className="py-3.5 px-4">Tanggal & Sumber</th>
               <th className="py-3.5 px-4">Jenis & Kategori</th>
               <th className="py-3.5 px-4">Keterangan</th>
@@ -42,21 +42,24 @@ export function KeuanganTable({
               <th className="py-3.5 px-4 text-right">Nota & Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200 text-sm">
+          <tbody className="divide-y divide-[#E2E8E5] text-sm">
             {transactions.length === 0 ? (
               <tr>
                 <td
                   colSpan={5}
-                  className="py-10 text-center text-gray-500 text-sm"
+                  className="py-10 text-center text-sm text-[#5A6B65]"
                 >
                   Belum ada catatan transaksi kas yang sesuai dengan filter.
                 </td>
               </tr>
             ) : (
               transactions.map((tx) => (
-                <tr key={tx.id_transaksi_kas} className="hover:bg-gray-50/70">
+                <tr
+                  key={tx.id_transaksi_kas}
+                  className="transition-colors duration-200 hover:bg-[#F5F7F6]"
+                >
                   <td className="py-3.5 px-4 text-xs">
-                    <p className="font-semibold text-gray-900">
+                    <p className="font-semibold text-[#13201C]">
                       {tx.tanggal_transaksi_display}
                     </p>
                     <div className="mt-1">
@@ -92,19 +95,19 @@ export function KeuanganTable({
                         Pengeluaran
                       </Badge>
                     )}
-                    <p className="font-semibold text-gray-800 mt-1">
+                    <p className="mt-1 font-semibold text-[#13201C]">
                       {tx.nama_kategori}
                     </p>
                   </td>
 
                   <td className="py-3.5 px-4 text-xs max-w-md">
-                    <p className="text-gray-800 leading-relaxed">
+                    <p className="leading-relaxed text-[#13201C]">
                       {tx.keterangan}
                     </p>
                     {tx.pencatat_nama && (
-                      <p className="text-[11px] text-gray-500 mt-1">
+                      <p className="mt-1 text-[11px] text-[#5A6B65]">
                         {tx.is_auto_donasi ? "Diverifikasi" : "Dicatat"} oleh:{" "}
-                        <span className="font-medium text-gray-700">
+                        <span className="font-medium text-[#5A6B65]">
                           {tx.pencatat_nama}
                         </span>
                       </p>
@@ -115,8 +118,8 @@ export function KeuanganTable({
                     <span
                       className={`font-bold text-sm ${
                         tx.jenis_transaksi === "pemasukan"
-                          ? "text-emerald-700"
-                          : "text-red-700"
+                          ? "text-[#1F7A4D]"
+                          : "text-[#B42318]"
                       }`}
                     >
                       {tx.jenis_transaksi === "pemasukan" ? "+ " : "- "}

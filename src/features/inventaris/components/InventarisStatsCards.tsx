@@ -6,7 +6,7 @@ import {
   CheckCircle2,
   PackageOpen,
 } from "lucide-react";
-import { InventarisLogistikSummary } from "../types/inventaris.types";
+import type { InventarisLogistikSummary } from "../types/inventaris.types";
 
 interface InventarisStatsCardsProps {
   summary: InventarisLogistikSummary;
@@ -14,79 +14,79 @@ interface InventarisStatsCardsProps {
 
 export function InventarisStatsCards({ summary }: InventarisStatsCardsProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs space-y-2">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="space-y-2 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-gray-500">
+          <p className="text-xs font-medium text-[#5A6B65]">
             Total Aset Inventaris
           </p>
-          <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#1F4A3D]/15 bg-[#EAF1EE] text-[#1F4A3D]">
             <Archive className="w-4 h-4" />
           </div>
         </div>
-        <p className="text-xl font-bold text-gray-900">
+        <p className="font-editorial text-2xl font-semibold text-[#13201C]">
           {summary.totalUnitAset} Unit
         </p>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-[11px] text-[#5A6B65]">
           Tersebar dalam <strong>{summary.totalJenisAset}</strong> nomor kode
           aset
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs space-y-2">
+      <div className="space-y-2 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-gray-500">Aset Kondisi Baik</p>
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
+          <p className="text-xs font-medium text-[#5A6B65]">Aset Kondisi Baik</p>
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#1F7A4D]/20 bg-[#EAF1EE] text-[#1F7A4D]">
             <CheckCircle2 className="w-4 h-4" />
           </div>
         </div>
-        <p className="text-xl font-bold text-emerald-700">
+        <p className="font-editorial text-2xl font-semibold text-[#1F7A4D]">
           {summary.asetBaikUnit} Unit
         </p>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-[11px] text-[#5A6B65]">
           Perlu Perbaikan / Rusak:{" "}
-          <strong className="text-amber-700">
+          <strong className="text-[#8A6A1F]">
             {summary.asetRusakUnit} Unit
           </strong>
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs space-y-2">
+      <div className="space-y-2 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-gray-500">
+          <p className="text-xs font-medium text-[#5A6B65]">
             Jenis Logistik Habis Pakai
           </p>
-          <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center justify-center">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#C9A24A]/30 bg-[#FBF6E8] text-[#8A6A1F]">
             <PackageOpen className="w-4 h-4" />
           </div>
         </div>
-        <p className="text-xl font-bold text-gray-900">
+        <p className="font-editorial text-2xl font-semibold text-[#13201C]">
           {summary.totalJenisLogistik} Item
         </p>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-[11px] text-[#5A6B65]">
           Sembako, kebersihan, kesehatan & ATK harian
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs space-y-2">
+      <div className="space-y-2 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-gray-500">
+          <p className="text-xs font-medium text-[#5A6B65]">
             Peringatan Stok Logistik
           </p>
-          <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#E2C47A] bg-[#FFF4DE] text-[#8A6A1F]">
             <AlertTriangle className="w-4 h-4" />
           </div>
         </div>
         <p
-          className={`text-xl font-bold ${
+          className={`font-editorial text-2xl font-semibold ${
             summary.stokHabisCount + summary.stokMenipisCount > 0
-              ? "text-amber-700"
-              : "text-emerald-700"
+              ? "text-[#8A6A1F]"
+              : "text-[#1F7A4D]"
           }`}
         >
           {summary.stokHabisCount + summary.stokMenipisCount} Item
         </p>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-[11px] text-[#5A6B65]">
           Habis: <strong>{summary.stokHabisCount}</strong> • Menipis (&le;5):{" "}
           <strong>{summary.stokMenipisCount}</strong>
         </p>

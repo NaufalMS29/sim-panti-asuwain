@@ -13,7 +13,7 @@ import {
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { EmptyTableRow } from "@/components/ui/EmptyTableRow";
-import { JadwalKunjunganDTO } from "../../types/kunjungan.types";
+import type { JadwalKunjunganDTO } from "../../types/kunjungan.types";
 
 interface KunjunganTableProps {
   items: JadwalKunjunganDTO[];
@@ -27,10 +27,10 @@ export function KunjunganTable({
   onSelectVerify,
 }: KunjunganTableProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xs">
+    <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-white shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold tracking-wider text-gray-600 uppercase">
+          <thead className="border-b border-[#E2E8E5] bg-[#F5F7F6] text-xs font-semibold tracking-wider text-[#5A6B65] uppercase">
             <tr>
               <th className="px-4 py-3.5">Tiket & Antrian</th>
               <th className="px-4 py-3.5">Pengunjung</th>
@@ -41,7 +41,7 @@ export function KunjunganTable({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-[#E2E8E5]">
             {items.length === 0 ? (
               <EmptyTableRow
                 colSpan={6}
@@ -54,16 +54,16 @@ export function KunjunganTable({
                 return (
                   <tr
                     key={item.id_kunjungan}
-                    className="transition hover:bg-gray-50/80"
+                    className="transition-colors duration-200 hover:bg-[#F5F7F6]"
                   >
                     <td className="px-4 py-3.5 align-top">
-                      <span className="font-mono text-xs font-bold text-blue-700">
+                      <span className="font-mono text-xs font-bold text-[#1F4A3D]">
                         {item.kode_tiket}
                       </span>
 
                       {queueNumber !== undefined && (
-                        <p className="mt-1 text-[11px] font-medium text-gray-500">
-                          Antrian #{queueNumber}
+                        <p className="mt-1 text-[11px] font-medium text-[#5A6B65]">
+                          Antrean #{queueNumber}
                         </p>
                       )}
 
@@ -80,40 +80,40 @@ export function KunjunganTable({
                     </td>
 
                     <td className="px-4 py-3.5 align-top">
-                      <p className="font-semibold text-gray-900">
+                      <p className="font-semibold text-[#13201C]">
                         {item.nama_pengunjung}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-[#5A6B65]">
                         {item.instansi_organisasi || "Perorangan / Keluarga"}
                       </p>
-                      <div className="mt-1.5 space-y-0.5 text-xs text-gray-600">
+                      <div className="mt-1.5 space-y-0.5 text-xs text-[#5A6B65]">
                         <div className="flex items-center gap-1.5">
-                          <Mail className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+                          <Mail className="h-3.5 w-3.5 shrink-0 text-[#5A6B65]" />
                           <span className="truncate">
                             {item.email_pengunjung}
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <Phone className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+                          <Phone className="h-3.5 w-3.5 shrink-0 text-[#5A6B65]" />
                           <span>{item.no_telepon}</span>
                         </div>
                       </div>
                     </td>
 
                     <td className="px-4 py-3.5 align-top">
-                      <p className="font-semibold text-gray-900">
+                      <p className="font-semibold text-[#13201C]">
                         {item.tanggal_rencana}
                       </p>
-                      <p className="text-xs text-gray-600">
+                      <p className="text-xs text-[#5A6B65]">
                         Pukul {item.jam_rencana} WIB
                       </p>
-                      <div className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-gray-700">
-                        <Users className="h-3.5 w-3.5 text-gray-400" />
+                      <div className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[#5A6B65]">
+                        <Users className="h-3.5 w-3.5 text-[#5A6B65]" />
                         <span>{item.jumlah_rombongan} orang</span>
                       </div>
                     </td>
 
-                    <td className="max-w-xs px-4 py-3.5 align-top text-xs leading-relaxed text-gray-700">
+                    <td className="max-w-xs px-4 py-3.5 align-top text-xs leading-relaxed text-[#5A6B65]">
                       <p className="line-clamp-3">{item.tujuan_kunjungan}</p>
                     </td>
 
@@ -123,7 +123,7 @@ export function KunjunganTable({
                           variant="amber"
                           icon={<Clock className="h-3 w-3" />}
                         >
-                          Pending
+                          Menunggu
                         </Badge>
                       )}
                       {item.status_kunjungan === "disetujui" && (

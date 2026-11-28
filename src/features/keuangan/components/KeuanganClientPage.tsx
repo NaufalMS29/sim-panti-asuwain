@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Download, Plus } from "lucide-react";
-import { Button, ConfirmModal } from "@/components/ui";
-import {
+import { Download, Plus } from "lucide-react";
+import { AlertBanner, Button, ConfirmModal } from "@/components/ui";
+import type {
   JenisKasType,
   KategoriKasOption,
   KeuanganSummary,
@@ -167,10 +167,10 @@ export function KeuanganClientPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
             Keuangan & Buku Kas Panti
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
             Rekap pemasukan otomatis dari donasi uang terverifikasi dan
             pencatatan operasional kas panti asuhan.
           </p>
@@ -181,7 +181,7 @@ export function KeuanganClientPage({
             type="button"
             variant="secondary"
             size="md"
-            icon={<Download className="w-4 h-4 text-emerald-700" />}
+            icon={<Download className="w-4 h-4 text-[#1F4A3D]" />}
             onClick={() => exportKeuanganCsv(filteredTransactions)}
             disabled={filteredTransactions.length === 0}
           >
@@ -217,20 +217,7 @@ export function KeuanganClientPage({
       <KeuanganStatsCards summary={summary} />
 
       {banner && (
-        <div
-          className={`p-4 rounded-xl border text-xs flex items-start gap-2.5 ${
-            banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-red-50 border-red-200 text-red-700"
-          }`}
-        >
-          {banner.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-          ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-          )}
-          <span className="leading-relaxed">{banner.text}</span>
-        </div>
+        <AlertBanner type={banner.type} message={banner.text} />
       )}
 
       <KeuanganFilterBar
@@ -284,11 +271,11 @@ export function KeuanganClientPage({
           deleteTarget && (
             <>
               Hapus transaksi kas kategori{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {deleteTarget.nama_kategori}
               </span>{" "}
               sebesar{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#13201C]">
                 {formatRupiah(deleteTarget.nominal)}
               </span>
               ? Tindakan ini tidak dapat dibatalkan.

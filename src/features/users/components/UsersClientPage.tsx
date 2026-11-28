@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
 import { AlertBanner, Button, ConfirmModal } from "@/components/ui";
-import {
+import type {
   RoleOption,
   UserActionResponse,
   UserManagementItem,
@@ -98,10 +98,10 @@ export function UsersClientPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="font-editorial text-3xl font-semibold text-[#13201C] sm:text-4xl">
             Manajemen Akun & Hak Akses
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#5A6B65]">
             Kelola akun Admin, Pengurus Panti, Anak Panti, dan Donatur.
           </p>
         </div>
@@ -170,11 +170,11 @@ export function UsersClientPage({
           resetTarget && (
             <>
               Apakah Anda yakin ingin mereset password akun{" "}
-              <span className="font-semibold font-mono text-gray-900">
+              <span className="font-mono font-semibold text-[#13201C]">
                 {resetTarget.username}
               </span>{" "}
               menjadi password default{" "}
-              <span className="font-semibold font-mono text-blue-700">
+              <span className="font-mono font-semibold text-[#1F4A3D]">
                 asuwain123
               </span>
               ?
@@ -195,7 +195,7 @@ export function UsersClientPage({
           deleteTarget && (
             <>
               Apakah Anda yakin ingin menghapus permanen akun{" "}
-              <span className="font-semibold font-mono text-gray-900">
+              <span className="font-mono font-semibold text-[#13201C]">
                 {deleteTarget.username}
               </span>
               ? Tindakan ini tidak dapat dibatalkan.

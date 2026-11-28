@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, ReactNode } from "react";
+import { useState } from "react";
+import type { ReactNode } from "react";
 import { Sidebar } from "./Sidebar";
 import { Navbar } from "./Navbar";
-import { NavMenuItem } from "@/lib/rbac";
-import { RoleName } from "@/features/auth/types/auth.types";
+import type { NavMenuItem } from "@/lib/rbac";
+import type { RoleName } from "@/features/auth/types/auth.types";
 
 interface DashboardShellProps {
   menus: NavMenuItem[];
@@ -20,7 +21,7 @@ export function DashboardShell({ menus, user, children }: DashboardShellProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
+    <div className="min-h-screen bg-[#F5F7F6] text-[#13201C]">
       <Sidebar
         menus={menus}
         role={user.role}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { StatusKunjunganType } from "../../types/kunjungan.types";
+import type { StatusKunjunganType } from "../../types/kunjungan.types";
 
 export type KunjunganFilterStatus = "all" | StatusKunjunganType;
 
@@ -26,16 +26,15 @@ export function KunjunganFilterBar({
   counts,
 }: KunjunganFilterBarProps) {
   const tabs: { key: KunjunganFilterStatus; label: string; count: number }[] = [
-    { key: "pending", label: "Antrian Pending", count: counts.pending },
+    { key: "pending", label: "Menunggu Verifikasi", count: counts.pending },
     { key: "disetujui", label: "Disetujui", count: counts.disetujui },
     { key: "ditolak", label: "Ditolak", count: counts.ditolak },
     { key: "all", label: "Semua", count: counts.all },
   ];
 
   return (
-    <div className="flex flex-col justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-2xs lg:flex-row lg:items-center">
-      {/* Tab Filter Status */}
-      <div className="flex flex-wrap gap-1.5 rounded-xl bg-gray-100 p-1">
+    <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E2E8E5] bg-white p-4 shadow-sm lg:flex-row lg:items-center">
+      <div className="flex flex-wrap gap-1.5 rounded-full border border-[#E2E8E5] bg-[#F5F7F6] p-1">
         {tabs.map((tab) => {
           const isActive = activeStatus === tab.key;
           return (
@@ -43,10 +42,10 @@ export function KunjunganFilterBar({
               key={tab.key}
               type="button"
               onClick={() => onStatusChange(tab.key)}
-              className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4A3D]/20 ${
                 isActive
-                  ? "bg-blue-700 text-white shadow-2xs"
-                  : "text-gray-600 hover:bg-white/70 hover:text-gray-900"
+                  ? "bg-[#1F4A3D] text-white shadow-sm"
+                  : "text-[#5A6B65] hover:bg-white hover:text-[#13201C]"
               }`}
             >
               {tab.label} ({tab.count})
@@ -55,15 +54,15 @@ export function KunjunganFilterBar({
         })}
       </div>
 
-      {/* Input Pencarian */}
       <div className="relative w-full lg:w-80">
-        <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-gray-400" />
+        <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#5A6B65]" />
         <input
           type="text"
+          aria-label="Cari tiket kunjungan"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Cari kode tiket, nama, atau instansi..."
-          className="w-full rounded-xl border border-gray-300 bg-white py-2 pr-3.5 pl-9 text-xs text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+          className="w-full rounded-xl border border-[#E2E8E5] bg-white py-2 pr-3.5 pl-9 text-sm text-[#13201C] placeholder:text-[#5A6B65]/70 focus:border-[#1F4A3D] focus:outline-none focus:ring-2 focus:ring-[#1F4A3D]/10"
         />
       </div>
     </div>

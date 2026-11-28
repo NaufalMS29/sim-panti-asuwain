@@ -1,16 +1,6 @@
-import { TransaksiKasItem } from "../types/keuangan.types";
+import type { TransaksiKasItem } from "../types/keuangan.types";
 
-export function formatRupiah(nominal: number): string {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(nominal);
-}
-
-export function isPdfFile(filePath: string): boolean {
-  return filePath.toLowerCase().split("?")[0].endsWith(".pdf");
-}
+export { formatRupiah, isPdfFile } from "@/lib/utils";
 
 function escapeCsvCell(value: string | number | null | undefined): string {
   const str = value === null || value === undefined ? "" : String(value);

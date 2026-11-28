@@ -11,7 +11,7 @@ import {
   createLegalitasAction,
   updateLegalitasAction,
 } from "../actions/legalitas.actions";
-import { DokumenLegalitasDTO } from "../types/legalitas.types";
+import type { DokumenLegalitasDTO } from "../types/legalitas.types";
 
 interface LegalitasFormModalProps {
   open: boolean;
@@ -147,7 +147,7 @@ export function LegalitasFormModal({
           hint="Maksimal 8 MB. Disimpan sebagai arsip internal pengurus."
         />
 
-        <div className="flex justify-end gap-2 border-t border-gray-100 pt-3">
+        <div className="flex flex-col-reverse justify-end gap-2 border-t border-[#E2E8E5] pt-3 sm:flex-row">
           <Button variant="secondary" disabled={isPending} onClick={onClose}>
             Batal
           </Button>
