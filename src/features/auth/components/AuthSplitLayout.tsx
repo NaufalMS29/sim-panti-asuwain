@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, CalendarCheck, ShieldCheck } from "lucide-react";
 
@@ -27,29 +28,17 @@ export function AuthSplitLayout({
         {/* Header Brand & Tombol Kembali */}
         <div className="relative z-10 flex items-center justify-between gap-4">
           <Link href="/" className="group flex items-center gap-3 text-white">
-            <svg
-              width="40"
-              height="40"
-              viewBox="0 0 42 42"
-              aria-hidden="true"
-              className="shrink-0 transition-transform duration-300 group-hover:scale-105"
-            >
-              <circle
-                cx="21"
-                cy="21"
-                r="20"
-                fill="none"
-                stroke="#C9A24A"
-                strokeWidth="1.5"
+            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#C9A24A]/60 bg-white p-1 transition-transform duration-300 group-hover:scale-105">
+              <Image
+                src="/images/Logo-Panti-1.png"
+                alt="Logo Panti Asuhan Asuwain Timor"
+                fill
+                sizes="48px"
+                unoptimized
+                priority
+                className="object-contain"
               />
-              <path
-                d="M21 8 34 21 21 34 8 21Z"
-                fill="none"
-                stroke="#C9A24A"
-                strokeWidth="2"
-              />
-              <path d="M21 15 27 21 21 27 15 21Z" fill="#fff" />
-            </svg>
+            </div>
             <div className="leading-tight">
               <span className="font-editorial block text-xl font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-[#E2C47A]">
                 Panti Asuhan Asuwain Timor
@@ -150,23 +139,17 @@ export function AuthSplitLayout({
         {/* Header Mobile */}
         <div className="flex items-center justify-between border-b border-[#E2E8E5] pb-4 lg:hidden">
           <Link href="/" className="flex items-center gap-2.5 text-[#13201C]">
-            <svg width="36" height="36" viewBox="0 0 42 42" aria-hidden="true">
-              <circle
-                cx="21"
-                cy="21"
-                r="20"
-                fill="none"
-                stroke="#C9A24A"
-                strokeWidth="1.5"
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#C9A24A]/40 bg-white p-0.5">
+              <Image
+                src="/images/Logo-Panti-1.png"
+                alt="Logo Panti Asuhan Asuwain Timor"
+                fill
+                sizes="40px"
+                unoptimized
+                priority
+                className="object-contain"
               />
-              <path
-                d="M21 8 34 21 21 34 8 21Z"
-                fill="none"
-                stroke="#1F4A3D"
-                strokeWidth="2"
-              />
-              <path d="M21 15 27 21 21 27 15 21Z" fill="#1F4A3D" />
-            </svg>
+            </div>
             <span className="font-editorial text-lg font-bold text-[#13201C]">
               Panti Asuhan Asuwain Timor
             </span>

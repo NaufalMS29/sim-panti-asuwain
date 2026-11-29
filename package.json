@@ -7,7 +7,12 @@
     "build": "next build",
     "start": "next start",
     "migrate:private-berkas": "node scripts/migrate-private-berkas.mjs",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:unit": "vitest run --config vitest.config.ts tests/unit",
+    "test:integration": "node scripts/verify-test-database.mjs && vitest run --config vitest.config.ts tests/integration",
+    "test:api": "node scripts/run-playwright-tests.mjs api",
+    "test:e2e": "node scripts/run-playwright-tests.mjs e2e",
+    "test:all": "npm run test:unit && npm run test:integration && npm run test:api && npm run test:e2e"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -26,6 +31,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/bcrypt": "^6.0.0",
     "@types/node": "^20",
@@ -37,6 +43,7 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   }
 }

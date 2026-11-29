@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -72,8 +73,16 @@ export function Sidebar({ menus, role, isOpen, onClose }: SidebarProps) {
         {/* Header Brand Panti */}
         <div className="h-16 px-5 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-[#1F4A3D] text-white flex items-center justify-center shrink-0">
-              <Building2 className="w-5 h-5" />
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#C9A24A]/50 bg-white p-0.5">
+              <Image
+                src="/images/Logo-Panti-1.png"
+                alt="Logo Panti Asuhan Asuwain Timor"
+                fill
+                sizes="40px"
+                unoptimized
+                priority
+                className="object-contain"
+              />
             </div>
             <div className="leading-tight">
               <p className="font-editorial text-lg font-semibold text-white">

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { LogIn, Menu, X } from "lucide-react";
 
@@ -85,29 +86,17 @@ export function PublicNavbar({ namaPanti }: PublicNavbarProps) {
           title="Kembali ke Beranda"
           className="group flex items-center gap-3 text-[#13201C]"
         >
-          <svg
-            width="40"
-            height="40"
-            viewBox="0 0 42 42"
-            aria-hidden="true"
-            className="shrink-0 transition-transform duration-300 group-hover:scale-105"
-          >
-            <circle
-              cx="21"
-              cy="21"
-              r="20"
-              fill="none"
-              stroke="#C9A24A"
-              strokeWidth="1.5"
+          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#C9A24A]/40 bg-white p-1 transition-transform duration-300 group-hover:scale-105">
+            <Image
+              src="/images/Logo-Panti-1.png"
+              alt={`Logo ${namaPanti}`}
+              fill
+              sizes="56px"
+              unoptimized
+              priority
+              className="object-contain"
             />
-            <path
-              d="M21 8 34 21 21 34 8 21Z"
-              fill="none"
-              stroke="#1F4A3D"
-              strokeWidth="2"
-            />
-            <path d="M21 15 27 21 21 27 15 21Z" fill="#1F4A3D" />
-          </svg>
+          </div>
           <span className="leading-tight">
             <b className="font-editorial block text-xl font-bold tracking-tight text-[#13201C]">
               {namaPanti}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
@@ -64,29 +65,16 @@ export function PublicFooter({
             title="Kembali ke Beranda"
             className="group inline-flex items-center gap-3 text-white"
           >
-            <svg
-              width="40"
-              height="40"
-              viewBox="0 0 42 42"
-              aria-hidden="true"
-              className="shrink-0 transition-transform duration-300 group-hover:scale-105"
-            >
-              <circle
-                cx="21"
-                cy="21"
-                r="20"
-                fill="none"
-                stroke="#C9A24A"
-                strokeWidth="1.5"
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#C9A24A]/60 bg-white p-1 transition-transform duration-300 group-hover:scale-105">
+              <Image
+                src="/images/Logo-Panti-1.png"
+                alt={`Logo ${namaPanti}`}
+                fill
+                sizes="56px"
+                unoptimized
+                className="object-contain"
               />
-              <path
-                d="M21 8 34 21 21 34 8 21Z"
-                fill="none"
-                stroke="#C9A24A"
-                strokeWidth="2"
-              />
-              <path d="M21 15 27 21 21 27 15 21Z" fill="#fff" />
-            </svg>
+            </div>
             <span className="leading-tight">
               <b className="font-editorial block text-xl font-bold text-white transition-colors group-hover:text-[#E2C47A]">
                 {namaPanti}

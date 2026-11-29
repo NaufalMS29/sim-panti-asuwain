@@ -102,9 +102,6 @@ export function LandingHeroSection({
                     />
                   ) : (
                     <div className="flex aspect-[4/5] w-full flex-col justify-between bg-[radial-gradient(circle_at_50%_30%,#2B5E4E,#1F4A3D_72%)] p-8 text-white">
-                      <span className="text-xs font-bold tracking-widest text-[#E2C47A] uppercase">
-                        Layanan Terbuka
-                      </span>
                       <div className="my-auto space-y-3">
                         <p className="font-editorial text-3xl leading-snug font-semibold italic text-white">
                           &ldquo;Anak-anak ini tidak butuh dikasihani. Mereka

@@ -19,6 +19,10 @@ export const metadata: Metadata = {
   title: "Panti Asuhan Asuwain Timor",
   description:
     "Lembaga Kesejahteraan Sosial Anak — rumah, pendidikan, dan pembinaan anak asuh yang transparan.",
+  icons: {
+    icon: "/images/Logo-Panti-1.png?v=3",
+    apple: "/images/Logo-Panti-1.png?v=3",
+  },
 };
 
 export default function RootLayout({
