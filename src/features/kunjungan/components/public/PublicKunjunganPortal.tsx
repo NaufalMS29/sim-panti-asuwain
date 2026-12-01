@@ -114,7 +114,7 @@ export function PublicKunjunganPortal({
               </div>
               <p className="text-[#5A6B65]">
                 Senin – Minggu, pukul{" "}
-                <strong className="text-[#13201C]">08.00 – 17.00 WITA</strong>.
+                <strong className="text-[#13201C]">08.00 – 17.00 WIB</strong>.
               </p>
               <div className="flex items-center gap-2 pt-1 text-[11px] font-medium text-[#1F4A3D]">
                 <MailCheck className="h-3.5 w-3.5 shrink-0" />
